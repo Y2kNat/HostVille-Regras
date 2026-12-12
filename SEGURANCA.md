@@ -52,4 +52,4 @@ git diff --cached | grep -E 'sk_[a-f0-9]{20,}|nvapi-[A-Za-z0-9_-]{20,}'  # não 
 
 ## Flag da IA
 
-`IA_ATIVA` controla o módulo (padrão `true`). Com `false`, o cliente exibe o texto pré-definido e as APIs recusam chamadas com `503`.
+`IA_ATIVA` controla o módulo (padrão `true`; aceita `1`/`true`/`sim`/`yes` e `0`/`false`/`no`/`nao`). Com `0`, `false`, `no` ou `nao`, o cliente exibe o texto pré-definido e as APIs recusam chamadas com `503`.

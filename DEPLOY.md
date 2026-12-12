@@ -38,7 +38,7 @@ git push -u origin main
 | `NVIDIA_MODEL` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | não |
 | `NVIDIA_BASE_URL` | `https://integrate.api.nvidia.com/v1` | não |
 | `IA_THINKING` | `auto` (ou `none` / `low` / `high`) | não |
-| `IA_ATIVA` | `true` (`false` desliga o chat) | não |
+| `IA_ATIVA` | `true` (`0`/`false`/`no`/`nao` desligam; `1`/`true`/`sim`/`yes` ligam) | não |
 | `IA_MAX_TOKENS` | `500` | não |
 | `IA_RATE_LIMIT` | `20` | não |
 | `ELEVENLABS_API_KEY` | chave da API de voz | não (para TTS) |

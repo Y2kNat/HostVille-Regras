@@ -1,9 +1,10 @@
-const VALORES_OFF = new Set(["false", "off", "0", "no", "nao"]);
-
 function iaAtiva() {
   const valor = String(process.env.IA_ATIVA || "true").trim().toLowerCase();
-  return !VALORES_OFF.has(valor);
+  if (["0", "false", "no", "nao", "off", "n"].includes(valor)) return false;
+  if (["1", "true", "sim", "yes", "on", "s", "y"].includes(valor)) return true;
+  return true;
 }
+
 
 module.exports = async function handler(req, res) {
   res.statusCode = 200;

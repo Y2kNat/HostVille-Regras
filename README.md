@@ -85,4 +85,4 @@ Veja `SEGURANCA.md` — rotação de chaves, endpoints protegidos, rate limit e 
 
 ## Liga/desliga da IA
 
-`IA_ATIVA=false` no `.env` desliga o módulo: o painel mostra um aviso pré-definido e as APIs `/api/chat` e `/api/tts` retornam `503`.
+`IA_ATIVA=0` / `false` / `no` / `nao` no `.env` desliga o módulo: o painel mostra um aviso pré-definido e as APIs `/api/chat` e `/api/tts` retornam `503`.

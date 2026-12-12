@@ -38,8 +38,11 @@ function tipoJson(req) {
 
 function iaAtiva() {
   const valor = String(process.env.IA_ATIVA || "true").trim().toLowerCase();
-  return !["false", "off", "0", "no", "nao"].includes(valor);
+  if (["0", "false", "no", "nao", "off", "n"].includes(valor)) return false;
+  if (["1", "true", "sim", "yes", "on", "s", "y"].includes(valor)) return true;
+  return true;
 }
+
 
 function json(res, status, corpo) {
   res.statusCode = status;
