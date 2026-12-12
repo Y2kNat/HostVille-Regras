@@ -2573,7 +2573,7 @@
     };
     const animarSidebar = () => {
       if (!temGSAP || reduzir) return;
-      gsap.fromTo($$(".grupo"), { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.06, delay: 0.1, ease: EASE, clearProps: "transform,opacity" });
+      gsap.fromTo($$(".grupo, .item-ia"), { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.06, delay: 0.1, ease: EASE, clearProps: "transform,opacity" });
     };
     const animarGrupo = (grupo) => {
       if (!temGSAP || reduzir) return;
