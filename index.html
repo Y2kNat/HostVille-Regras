@@ -2386,44 +2386,111 @@
     const CHEVRON=()=>'<svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
 
     const montarTOC=()=>{};
+    let rotaAtual={aba:"inicio",alvo:null};
+    let overlayNaPilha=[];
+    let ignorarProximoPopstate=false;
+    try{history.scrollRestoration="manual";}catch{}
+    const normalizarRota=(rota)=>{
+      const aba=rota&&INFOS[rota.aba]?rota.aba:"inicio";
+      let alvo=rota&&rota.alvo?String(rota.alvo):null;
+      if(alvo){
+        const el=document.getElementById(alvo);
+        if(!el||el.closest(".painel")?.id!=="painel-"+aba)alvo=null;
+      }
+      return{aba,alvo};
+    };
+    const rotaParaHash=(rota)=>"#/"+rota.aba+(rota.alvo?"/"+encodeURIComponent(rota.alvo):"");
+    const rotaDoHash=()=>{
+      const bruto=location.hash.replace(/^#\/?/,"");
+      if(!bruto)return{aba:"inicio",alvo:null};
+      const partes=bruto.split("/");
+      try{return normalizarRota({aba:decodeURIComponent(partes[0]||""),alvo:partes[1]?decodeURIComponent(partes.slice(1).join("/")):null});}catch{return{aba:"inicio",alvo:null};}
+    };
+    const salvarRolagemAtual=()=>{
+      try{history.replaceState({...(history.state||{}),rota:rotaAtual,rolagem:window.scrollY},"",location.href);}catch{}
+    };
+    const empurrarOverlay=(tipo)=>{
+      if(overlayNaPilha.includes(tipo))return;
+      salvarRolagemAtual();
+      overlayNaPilha.push(tipo);
+      try{history.pushState({overlay:true,tipo,rota:rotaAtual,rolagem:window.scrollY},"",location.href);}catch{overlayNaPilha=overlayNaPilha.filter((t)=>t!==tipo);}
+    };
+    const removerOverlayDaPilha=(tipo)=>{overlayNaPilha=overlayNaPilha.filter((t)=>t!==tipo);};
+    const sincronizarFechamentoOverlay=(tipo)=>{
+      const eraTopo=overlayNaPilha[overlayNaPilha.length-1]===tipo;
+      removerOverlayDaPilha(tipo);
+      if(!eraTopo)return;
+      if(history.state&&history.state.overlay){
+        ignorarProximoPopstate=true;
+        try{history.back();}catch{ignorarProximoPopstate=false;}
+      }
+    };
+    const fecharOverlayInterno=(tipo)=>{
+      if(tipo==="ia")fecharIaInterna();
+      else if(tipo==="busca")fecharBuscaInterna();
+      else if(tipo==="drawer")fecharDrawerInterna();
+    };
+    const registrarRota=(destinoBruto)=>{
+      const destino=normalizarRota(destinoBruto);
+      const hash=rotaParaHash(destino);
+      salvarRolagemAtual();
+      try{
+        if(history.state&&history.state.overlay){
+          overlayNaPilha=[];
+          history.replaceState({rota:destino,rolagem:0},"",hash);
+        }else if(location.hash!==hash){
+          history.pushState({rota:destino,rolagem:0},"",hash);
+        }else{
+          history.replaceState({rota:destino,rolagem:window.scrollY},"",hash);
+        }
+      }catch{}
+      rotaAtual=destino;
+      return destino;
+    };
     const montarPaginas=()=>{
       const i=ORDEM.indexOf(abaAtiva), anterior=ORDEM[i-1], proxima=ORDEM[i+1];
       $("#paginas").innerHTML=`${anterior?`<button type="button" class="pagina-link" data-aba="${anterior}"><span>← Anterior</span><strong>${INFOS[anterior].rotulo}</strong></button>`:""}${proxima?`<button type="button" class="pagina-link proximo" data-aba="${proxima}"><span>Próximo →</span><strong>${INFOS[proxima].rotulo}</strong></button>`:""}`;
     };
-    const trocarAba=(aba,{rolar=true}={})=>{
+    const trocarAba=(aba,{rolar=true,registrar=true,alvo=null,rolagemRestaurar=null}={})=>{
       if(!INFOS[aba])return;
-      const mudou=aba!==abaAtiva;
-      abaAtiva=aba;
-      $$(".painel").forEach((p)=>{p.hidden=p.id!=="painel-"+aba});document.querySelector(".conteudo-grade").classList.toggle("home",aba==="inicio");
-      $$(".grupo").forEach((g)=>g.classList.toggle("aberto",g.dataset.grupo===aba));
-      $$(".grupo-titulo").forEach((b)=>b.setAttribute("aria-selected",String(b.dataset.aba===aba)));
-      $$(".barra-mobile button").forEach((b)=>b.setAttribute("aria-current",b.dataset.aba===aba?"page":"false"));
-      const info=INFOS[aba];
+      const destino=normalizarRota({aba,alvo});
+      if(registrar)registrarRota(destino);else rotaAtual=destino;
+      const mudou=destino.aba!==abaAtiva;
+      abaAtiva=destino.aba;
+      $$(".painel").forEach((p)=>{p.hidden=p.id!=="painel-"+destino.aba});document.querySelector(".conteudo-grade").classList.toggle("home",destino.aba==="inicio");
+      $$(".grupo").forEach((g)=>g.classList.toggle("aberto",g.dataset.grupo===destino.aba));
+      $$(".grupo-titulo").forEach((b)=>b.setAttribute("aria-selected",String(b.dataset.aba===destino.aba)));
+      $$(".barra-mobile button").forEach((b)=>b.setAttribute("aria-current",b.dataset.aba===destino.aba?"page":"false"));
+      const info=INFOS[destino.aba];
       $("#migalha-atual").textContent=info.rotulo;
       $("#cabecalho-titulo").textContent=info.meta.titulo;
       $("#cabecalho-intro").textContent=info.meta.resumo;
       montarTOC();montarPaginas();
-      if(mudou){const painel=document.getElementById("painel-"+aba);painel.classList.remove("animando");void painel.offsetWidth;painel.classList.add("animando");if(aba==="inicio")animarEntradaHome();else animarEntradaAba(aba)}
+      if(mudou){const painel=document.getElementById("painel-"+destino.aba);painel.classList.remove("animando");void painel.offsetWidth;painel.classList.add("animando");if(destino.aba==="inicio")animarEntradaHome();else animarEntradaAba(destino.aba)}
       if(rolar)window.scrollTo({top:0,behavior:reduzir?"auto":"smooth"});
-      if(ehMobile())fecharDrawer();
+      else if(rolagemRestaurar!==null)requestAnimationFrame(()=>window.scrollTo({top:rolagemRestaurar,behavior:"auto"}));
+      if(ehMobile())fecharDrawerInterna();
       atualizarScrollspy();
     };
-    const irPara=(aba,alvo)=>{
-      trocarAba(aba,{rolar:false});fecharBusca();
+    const irPara=(aba,alvo,opcoes={})=>{
       const el=alvo?document.getElementById(alvo):null;
-      if(el){
+      const restaurar=opcoes.rolagemRestaurar??null;
+      trocarAba(aba,{rolar:false,registrar:opcoes.registrar!==false,alvo:el?alvo:null,rolagemRestaurar:restaurar});
+      fecharBuscaInterna();
+      if(el&&restaurar===null){
         el.scrollIntoView({behavior:reduzir?"auto":"smooth",block:"start"});
         $$(".alvo-destaque.flash").forEach((n)=>n.classList.remove("flash"));
         el.classList.add("alvo-destaque");
         el.classList.add("flash");
         setTimeout(()=>el.classList.remove("flash"),1400);
-      }else{window.scrollTo({top:0,behavior:reduzir?"auto":"smooth"})}
+      }else if(!el&&restaurar===null){window.scrollTo({top:0,behavior:reduzir?"auto":"smooth"})}
     };
 
     const dialogo=$("#dialogo-busca"),campoBusca=$("#campo-busca"),painelBusca=$("#painel-busca");
     let selBusca=-1,timerBusca;
-    const abrirBusca=()=>{dialogo.hidden=false;document.body.style.overflow="hidden";if(campoBusca.value.trim())atualizarBusca(campoBusca.value);requestAnimationFrame(()=>{campoBusca.focus();animarResultadosBusca()})};
-    const fecharBusca=()=>{dialogo.hidden=true;document.body.style.overflow=$("#sidebar").classList.contains("aberto")?"hidden":"";campoBusca.setAttribute("aria-activedescendant","");selBusca=-1};
+    const abrirBusca=()=>{dialogo.hidden=false;document.body.style.overflow="hidden";empurrarOverlay("busca");if(campoBusca.value.trim())atualizarBusca(campoBusca.value);requestAnimationFrame(()=>{campoBusca.focus();animarResultadosBusca()})};
+    const fecharBuscaInterna=()=>{dialogo.hidden=true;document.body.style.overflow=$("#sidebar").classList.contains("aberto")?"hidden":"";campoBusca.setAttribute("aria-activedescendant","");selBusca=-1};
+    const fecharBusca=()=>{fecharBuscaInterna();sincronizarFechamentoOverlay("busca")};
     const statusComando=(bruto)=>{
       const termo=normalizar(bruto.trim());
       if(!/^[/$;'!]/.test(termo))return null;
@@ -2494,8 +2561,9 @@
     aplicarTema(mqMovel.matches?"auto":lerTema());
 
     const sidebar=$("#sidebar"),overlay=$("#overlay-drawer"),btnMenu=$("#btn-menu");
-    const abrirDrawer=()=>{sidebar.classList.add("aberto");overlay.classList.add("aberto");btnMenu.setAttribute("aria-expanded","true");document.body.style.overflow="hidden";if(typeof barra!=="undefined"){barraOculta=true;barra.classList.add("oculta");sincronizarMenu()}$("#btn-fechar-drawer").focus()};
-    const fecharDrawer=()=>{if(!sidebar.classList.contains("aberto"))return;sidebar.classList.remove("aberto");overlay.classList.remove("aberto");btnMenu.setAttribute("aria-expanded","false");document.body.style.overflow="";btnMenu.focus();if(typeof sincronizarMenu==="function")sincronizarMenu()};
+    const abrirDrawer=()=>{sidebar.classList.add("aberto");overlay.classList.add("aberto");btnMenu.setAttribute("aria-expanded","true");document.body.style.overflow="hidden";empurrarOverlay("drawer");if(typeof barra!=="undefined"){barraOculta=true;barra.classList.add("oculta");sincronizarMenu()}$("#btn-fechar-drawer").focus()};
+    const fecharDrawerInterna=()=>{if(!sidebar.classList.contains("aberto"))return;sidebar.classList.remove("aberto");overlay.classList.remove("aberto");btnMenu.setAttribute("aria-expanded","false");document.body.style.overflow="";btnMenu.focus({preventScroll:true});if(typeof sincronizarMenu==="function")sincronizarMenu()};
+    const fecharDrawer=()=>{fecharDrawerInterna();sincronizarFechamentoOverlay("drawer")};
     btnMenu.addEventListener("click",()=>sidebar.classList.contains("aberto")?fecharDrawer():abrirDrawer());
     $("#btn-fechar-drawer").addEventListener("click",fecharDrawer);
     overlay.addEventListener("click",fecharDrawer);
@@ -2924,12 +2992,12 @@
       iaFocoAnterior = document.activeElement;
       iaPainel.hidden = false;
       document.body.style.overflow = "hidden";
+      empurrarOverlay("ia");
       posicionarIA();
       animarIAEntrar();
-      
       $("#ia-fechar").focus({ preventScroll: true });
     };
-    const iaFechar = () => {
+    const fecharIaInterna = () => {
       animarIASair().then(() => {
         iaPainel.hidden = true;
         document.body.style.overflow = $("#sidebar").classList.contains("aberto") ? "hidden" : "";
@@ -2937,6 +3005,7 @@
         if (temGSAP) gsap.set([iaOverlay, iaCaixa], { clearProps: "transform,opacity" });
       });
     };
+    const iaFechar = () => { fecharIaInterna(); sincronizarFechamentoOverlay("ia"); };
     window.addEventListener("resize", () => { if (!iaPainel.hidden) posicionarIA(); });
     const iaLimpar = () => {
       if (IA_ATIVA === false) { iaMostrarDesligada(); return; }
@@ -3325,11 +3394,46 @@
     
     
     
+    const fecharTopoOverlayDoHistorico=()=>{
+      if(!overlayNaPilha.length)return false;
+      const tipo=overlayNaPilha[overlayNaPilha.length-1];
+      removerOverlayDaPilha(tipo);
+      fecharOverlayInterno(tipo);
+      return true;
+    };
+    const aplicarRotaDoHistorico=(estado)=>{
+      if(!iaPainel.hidden)fecharIaInterna();
+      if(!dialogo.hidden)fecharBuscaInterna();
+      if(ehMobile()&&sidebar.classList.contains("aberto"))fecharDrawerInterna();
+      overlayNaPilha=[];
+      const rota=estado&&estado.rota?normalizarRota(estado.rota):rotaDoHash();
+      const rolagem=estado&&Number.isFinite(estado.rolagem)?estado.rolagem:null;
+      if(rota.alvo)irPara(rota.aba,rota.alvo,{registrar:false,rolagemRestaurar:rolagem});
+      else trocarAba(rota.aba,{rolar:false,registrar:false,rolagemRestaurar:rolagem});
+      const hash=rotaParaHash(rotaAtual);
+      if(location.hash!==hash){try{history.replaceState({rota:rotaAtual,rolagem:rolagem??window.scrollY},"",hash);}catch{}}
+    };
+    window.addEventListener("popstate",(e)=>{
+      if(ignorarProximoPopstate){ignorarProximoPopstate=false;return;}
+      if(fecharTopoOverlayDoHistorico())return;
+      aplicarRotaDoHistorico(e.state);
+    });
+    window.addEventListener("hashchange",()=>{
+      if(ignorarProximoPopstate||overlayNaPilha.length)return;
+      const rota=rotaDoHash();
+      if(rota.aba===rotaAtual.aba&&rota.alvo===rotaAtual.alvo)return;
+      aplicarRotaDoHistorico(null);
+    });
     $("#btn-ia-mobile").addEventListener("click", iaAbrir);
     ligarArrastoIA();
     carregarConfigIA();
     renderHome();renderRegras();renderComandos();renderAjuda();
-    montarArvore();trocarAba("inicio",{rolar:false});atualizarScrollspy();
+    montarArvore();
+    const rotaInicial=rotaDoHash();
+    try{history.replaceState({rota:rotaInicial,rolagem:window.scrollY},"",rotaParaHash(rotaInicial));}catch{}
+    if(rotaInicial.alvo)irPara(rotaInicial.aba,rotaInicial.alvo,{registrar:false});
+    else trocarAba(rotaInicial.aba,{rolar:false,registrar:false});
+    atualizarScrollspy();
     limparSkeleton();animarSidebar();animarEntradaHome();ligarHoverCards();ligarRevealScroll();
   </script>
 </body>
