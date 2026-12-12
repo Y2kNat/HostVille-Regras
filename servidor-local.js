@@ -32,6 +32,8 @@ const handlerChat = require("./api/chat.js");
 const handlerTts = require("./api/tts.js");
 const handlerConfig = require("./api/config.js");
 
+const ARQUIVOS_PUBLICOS = new Set(["index.html", "favicon.ico", "favicon.svg", "favicon-dark.svg", "apple-touch-icon.png"]);
+
 const TIPOS = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -101,23 +103,62 @@ const servidor = http.createServer((req, res) => {
     return;
   }
 
-  let arquivo = path.join(RAIZ, decodeURIComponent(url === "/" ? "index.html" : url));
-  if (!arquivo.startsWith(RAIZ)) {
-    res.statusCode = 403;
-    return res.end("403");
+  let caminho;
+  try {
+    caminho = decodeURIComponent(url);
+  } catch {
+    res.statusCode = 400;
+    return res.end("400");
   }
-  if (!fs.existsSync(arquivo) || fs.statSync(arquivo).isDirectory()) {
+
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    res.statusCode = 405;
+    res.setHeader("Allow", "GET, HEAD");
+    return res.end("405");
+  }
+
+  const nome = caminho === "/" ? "index.html" : caminho.replace(/^\/+/, "");
+  if (!ARQUIVOS_PUBLICOS.has(nome)) {
     res.statusCode = 404;
     return res.end("404");
   }
+
+  const arquivo = path.join(RAIZ, nome);
+  if (path.relative(RAIZ, arquivo).startsWith("..")) {
+    res.statusCode = 404;
+    return res.end("404");
+  }
+
+  let existe = false;
+  try {
+    existe = fs.existsSync(arquivo) && !fs.statSync(arquivo).isDirectory();
+  } catch {
+    existe = false;
+  }
+  if (!existe) {
+    res.statusCode = 404;
+    return res.end("404");
+  }
+
   res.statusCode = 200;
   res.setHeader("Content-Type", TIPOS[path.extname(arquivo)] || "application/octet-stream");
-  fs.createReadStream(arquivo).pipe(res);
+  if (req.method === "HEAD") return res.end();
+  const leitura = fs.createReadStream(arquivo);
+  leitura.on("error", () => {
+    if (!res.headersSent) {
+      res.statusCode = 404;
+      res.end("404");
+    } else {
+      res.destroy();
+    }
+  });
+  leitura.pipe(res);
 });
 
 const porta = Number(process.env.PORT || 8080);
-servidor.listen(porta, "0.0.0.0", () => {
-  console.log(`HostVille Docs em http://localhost:${porta}`);
+const host = process.env.HOST || "127.0.0.1";
+servidor.listen(porta, host, () => {
+  console.log(`HostVille Docs em http://${host}:${porta}`);
   console.log(
     process.env.NVIDIA_API_KEY
       ? "NVIDIA NIM configurado — chat com IA real."

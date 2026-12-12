@@ -2979,7 +2979,7 @@
 
     let iaAudioAtual = null;
 
-    const iaFalar = async (texto, botao) => {
+    const iaFalar = async (texto, botao, meta = {}) => {
       if (!texto) return;
       const tituloOriginal = botao.title;
       if (iaAudioAtual) {
@@ -2995,7 +2995,7 @@
         const resposta = await fetch("/api/tts", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: texto }),
+          body: JSON.stringify({ text: texto, assinatura: meta.assinatura || "", expira: Number(meta.expira || 0) }),
         });
         if (!resposta.ok) throw new Error("tts");
         const blob = await resposta.blob();
@@ -3069,7 +3069,6 @@
         $$(".ia-acao", iaMensagens).forEach((b) => { b.disabled = true; });
         const ultimaIa = $$(".msg.ia", iaMensagens).pop();
         ultimaIa?.remove();
-        if (iaHistorico[iaHistorico.length - 1]?.role === "assistant") iaHistorico.pop();
       } else {
         iaAdicionar("user", esc(pergunta));
         iaHistorico.push({ role: "user", content: pergunta });
@@ -3174,6 +3173,10 @@
                 }
               }
               if (ev.pensamento) acumuladoPensamento += ev.pensamento;
+              if (ev.assinatura) {
+                respostaEl.dataset.assinatura = ev.assinatura;
+                respostaEl.dataset.expira = String(ev.expira || "");
+              }
             } catch {}
           }
           if (acumuladoPensamento) {
@@ -3201,7 +3204,6 @@
           if (!acumuladoPensamento.trim()) pensamentoEl.remove();
           acoes.hidden = false;
           $$(".ia-acao", acoes).forEach((b) => { b.disabled = false; });
-          iaHistorico.push({ role: "assistant", content: acumulado });
         }
       } catch {
         pensamentoEl.classList.remove("gerando", "finalizado");
@@ -3255,7 +3257,8 @@
         } else if (tipo === "copiar-pensamento") {
           iaCopiar($(".ia-pensamento", msg)?.dataset.bruto || $(".ia-pensamento-texto", msg)?.textContent.trim() || "", acao);
         } else if (tipo === "ouvir") {
-          iaFalar($(".ia-resposta", msg)?.dataset.bruto || $(".ia-resposta", msg)?.textContent.trim() || "", acao);
+          const respostaMsg = $(".ia-resposta", msg);
+          iaFalar(respostaMsg?.dataset.bruto || respostaMsg?.textContent.trim() || "", acao, { assinatura: respostaMsg?.dataset.assinatura || "", expira: respostaMsg?.dataset.expira || 0 });
         } else if (tipo === "regerar") {
           const ultima = [...iaHistorico].reverse().find((m) => m.role === "user");
           if (ultima) iaEnviarMensagem(ultima.content, { regerar: true });

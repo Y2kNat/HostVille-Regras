@@ -10,12 +10,37 @@
  *   ELEVENLABS_OUTPUT_FORMAT  padrão: mp3_44100_128
  */
 
+const crypto = require("crypto");
+
 const CHAVE = process.env.ELEVENLABS_API_KEY || "";
 const BASE = (process.env.ELEVENLABS_BASE_URL || "https://api.elevenlabs.io").replace(/\/$/, "");
 const MODELO = process.env.ELEVENLABS_MODEL || "eleven_v4";
 const VOZ = process.env.ELEVENLABS_VOICE_ID || "SAz9YHcvj6GT2YYXdXww";
 const FORMATO = process.env.ELEVENLABS_OUTPUT_FORMAT || "mp3_44100_128";
 const LIMITE_TTS = Number(process.env.TTS_RATE_LIMIT || 10);
+const LIMITE_DIARIO_TTS = Math.max(1, Math.floor(Number(process.env.TTS_DAILY_LIMIT || 150)) || 150);
+const SEGREDO = process.env.IA_SIGNING_SECRET || "";
+const UPSTASH_URL = (process.env.UPSTASH_REDIS_REST_URL || "").replace(/\/$/, "");
+const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || "";
+const UPSTASH_CONFIGURADO = Boolean(UPSTASH_URL && UPSTASH_TOKEN);
+
+function ehProducao() {
+  return process.env.NODE_ENV === "production" || process.env.VERCEL_ENV === "production";
+}
+
+function mascararSegredos(texto) {
+  return String(texto || "")
+    .replace(/nvapi-[A-Za-z0-9_-]+/gi, "[chave]")
+    .replace(/sk_[A-Za-z0-9_-]+/gi, "[chave]");
+}
+
+function assinaturaValida(texto, assinatura, expira) {
+  if (!SEGREDO || !assinatura || !Number.isFinite(expira) || expira < Date.now()) return false;
+  const esperado = crypto.createHmac("sha256", SEGREDO).update(`${expira}.${String(texto || "").trim()}`).digest("base64url");
+  const a = Buffer.from(esperado);
+  const b = Buffer.from(String(assinatura));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
 
 function mesmaOrigem(req) {
   const origem = String(req.headers.origin || "");
@@ -53,23 +78,74 @@ function json(res, status, corpo) {
 
 
 const janelasTts = new Map();
-function rateLimitTts(ip) {
+const janelasDiariasTts = new Map();
+
+function rateLimitMemoriaTts(ip) {
   const agora = Date.now();
   const hora = 60 * 60 * 1000;
   let j = janelasTts.get(ip);
   if (!j || agora - j.inicio > hora) { j = { inicio: agora, count: 0 }; janelasTts.set(ip, j); }
   j.count += 1;
+  const dia = new Date().toISOString().slice(0, 10);
+  const diario = (janelasDiariasTts.get(dia) || 0) + 1;
+  janelasDiariasTts.set(dia, diario);
+  if (janelasDiariasTts.size > 2) {
+    for (const chaveDia of janelasDiariasTts.keys()) if (chaveDia !== dia) janelasDiariasTts.delete(chaveDia);
+  }
   if (janelasTts.size > 2000) {
     for (const [k, v] of janelasTts) if (agora - v.inicio > hora) janelasTts.delete(k);
   }
-  return j.count <= LIMITE_TTS;
+  return j.count <= LIMITE_TTS && diario <= LIMITE_DIARIO_TTS;
 }
+
+async function upstashPipeline(comandos) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
+  try {
+    const resposta = await fetch(`${UPSTASH_URL}/pipeline`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${UPSTASH_TOKEN}`, "Content-Type": "application/json" },
+      body: JSON.stringify(comandos),
+      signal: controller.signal,
+    });
+    if (!resposta.ok) throw new Error(`Upstash ${resposta.status}`);
+    const dados = await resposta.json();
+    if (!Array.isArray(dados)) throw new Error("Upstash resposta invalida");
+    return dados;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function consumirLimitesTts(ip) {
+  if (!UPSTASH_CONFIGURADO) {
+    if (ehProducao()) throw new Error("Upstash nao configurado");
+    return rateLimitMemoriaTts(ip);
+  }
+  try {
+    const dia = new Date().toISOString().slice(0, 10);
+    const chaveIp = `hv:tts:ip:${encodeURIComponent(ip)}`;
+    const chaveDia = `hv:tts:daily:${dia}`;
+    const dados = await upstashPipeline([
+      ["SET", chaveIp, "0", "NX", "EX", "3600"],
+      ["INCR", chaveIp],
+      ["SET", chaveDia, "0", "NX", "EX", "172800"],
+      ["INCR", chaveDia],
+    ]);
+    const porIp = Number(dados[1]?.result || 0);
+    const porDia = Number(dados[3]?.result || 0);
+    return porIp <= LIMITE_TTS && porDia <= LIMITE_DIARIO_TTS;
+  } catch (e) {
+    if (ehProducao()) throw e;
+    return rateLimitMemoriaTts(ip);
+  }
+}
+
 function ipTts(req) {
   const xff = req.headers["x-forwarded-for"];
   if (typeof xff === "string") return xff.split(",")[0].trim();
   return String(req.headers["x-real-ip"] || "") || "anon";
 }
-
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -78,11 +154,22 @@ module.exports = async function handler(req, res) {
   if (!mesmaOrigem(req)) return json(res, 403, { erro: "Origem não permitida." });
   if (!iaAtiva()) return json(res, 503, { erro: " A Inteligência Artificial está desligada." });
   if (!tipoJson(req)) return json(res, 415, { erro: "Content-Type deve ser application/json." });
-  if (!rateLimitTts(ipTts(req))) {
+  let limitesOk;
+  try {
+    limitesOk = await consumirLimitesTts(ipTts(req));
+  } catch (e) {
+    console.error("Upstash tts:", mascararSegredos(e.message));
+    return json(res, 503, { erro: " Narração indisponível no momento." });
+  }
+  if (!limitesOk) {
     res.setHeader("Retry-After", "3600");
     return json(res, 429, { erro: " Muitas narrações. Aguarde um pouco." });
   }
-  if (!CHAVE) return json(res, 503, { erro: " Narração não configurada.", detalhe: "ELEVENLABS_API_KEY vazia." });
+  if (!CHAVE) {
+    const corpoSemChave = { erro: " Narração não configurada." };
+    if (!ehProducao()) corpoSemChave.detalhe = "ELEVENLABS_API_KEY vazia.";
+    return json(res, 503, corpoSemChave);
+  }
 
   let body;
   try {
@@ -95,6 +182,14 @@ module.exports = async function handler(req, res) {
 
   const texto = String(body.text || "").trim();
   if (!texto || texto.length > 2000) return json(res, 400, { erro: " Texto inválido (máx. 2000 caracteres)." });
+  if (!SEGREDO) {
+    const corpoSemSegredo = { erro: " Narração não configurada." };
+    if (!ehProducao()) corpoSemSegredo.detalhe = "IA_SIGNING_SECRET vazia.";
+    return json(res, 503, corpoSemSegredo);
+  }
+  if (!assinaturaValida(texto, String(body.assinatura || ""), Number(body.expira || 0))) {
+    return json(res, 403, { erro: " Resposta expirada para narração." });
+  }
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 30000);
@@ -118,22 +213,25 @@ module.exports = async function handler(req, res) {
 
     if (!resposta.ok) {
       const cru = await resposta.text().catch(() => "");
-      let detalhe = cru.replace(/\s+/g, " ").trim().slice(0, 160);
+      let detalhe = mascararSegredos(cru.replace(/\s+/g, " ")).trim().slice(0, 160);
       try {
         const d = JSON.parse(cru);
         detalhe = (d.detail && (d.detail.message || d.detail)) || d.message || detalhe;
       } catch {}
-      console.error("ElevenLabs:", resposta.status, detalhe.slice(0, 120));
-      return json(res, resposta.status === 429 ? 429 : 502, {
-        erro: " Não foi possível narrar a resposta.",
-        detalhe: `${resposta.status}${detalhe ? " · " + String(detalhe).slice(0, 120) : ""}`,
-      });
+      console.error("ElevenLabs:", resposta.status, mascararSegredos(detalhe).slice(0, 120));
+      const corpoErroTts = { erro: " Não foi possível narrar a resposta." };
+      if (!ehProducao()) {
+        corpoErroTts.detalhe = `${resposta.status}${detalhe ? " · " + mascararSegredos(String(detalhe)).slice(0, 120) : ""}`;
+        corpoErroTts.codigo = resposta.status;
+      }
+      return json(res, resposta.status === 429 ? 429 : 502, corpoErroTts);
     }
 
     res.statusCode = 200;
     res.setHeader("Content-Type", "audio/mpeg");
     res.setHeader("Cache-Control", "no-store");
-    res.setHeader("Content-Length", resposta.headers.get("content-length") || "");
+    const tamanho = resposta.headers.get("content-length");
+    if (tamanho) res.setHeader("Content-Length", tamanho);
     const buffer = Buffer.from(await resposta.arrayBuffer());
     res.end(buffer);
   } catch (e) {

@@ -1,3 +1,4 @@
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
@@ -8,6 +9,25 @@ const THINKING = (process.env.IA_THINKING || "auto").toLowerCase();
 const ORCAMENTO = Number(process.env.IA_THINKING_BUDGET || 400);
 const MAX_TOKENS = Number(process.env.IA_MAX_TOKENS || 500);
 const LIMITE_REQ = Number(process.env.IA_RATE_LIMIT || 20);
+const LIMITE_DIARIO = Math.max(1, Math.floor(Number(process.env.IA_DAILY_LIMIT || 800)) || 800);
+const SEGREDO = process.env.IA_SIGNING_SECRET || "";
+const UPSTASH_URL = (process.env.UPSTASH_REDIS_REST_URL || "").replace(/\/$/, "");
+const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || "";
+const UPSTASH_CONFIGURADO = Boolean(UPSTASH_URL && UPSTASH_TOKEN);
+
+function ehProducao() {
+  return process.env.NODE_ENV === "production" || process.env.VERCEL_ENV === "production";
+}
+
+function mascararSegredos(texto) {
+  return String(texto || "")
+    .replace(/nvapi-[A-Za-z0-9_-]+/gi, "[chave]")
+    .replace(/sk_[A-Za-z0-9_-]+/gi, "[chave]");
+}
+
+function assinarTexto(texto, expira) {
+  return crypto.createHmac("sha256", SEGREDO).update(`${expira}.${String(texto || "").trim()}`).digest("base64url");
+}
 // tentativas silenciosas em falhas transitórias do provedor (não contam no rate limit por IP)
 const TENTATIVAS = 3;
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -107,13 +127,19 @@ function respostaForaEscopo(res) {
   res.setHeader("Connection", "keep-alive");
   res.setHeader("X-Accel-Buffering", "no");
   res.write(`data: ${JSON.stringify({ texto })}\n\n`);
+  if (SEGREDO) {
+    const expira = Date.now() + 10 * 60 * 1000;
+    res.write(`data: ${JSON.stringify({ assinatura: assinarTexto(texto, expira), expira })}\n\n`);
+  }
   res.write("data: [DONE]\n\n");
   res.end();
 }
 
-// --- Rate limit em memória (por instância da função) ---
-const janelas = new Map(); // ip -> { inicio, count }
-function rateLimit(ip) {
+// --- Rate limit: Upstash quando configurado; memória só fora de produção ---
+const janelas = new Map();
+const janelasDiarias = new Map();
+
+function rateLimitMemoria(ip) {
   const agora = Date.now();
   const hora = 60 * 60 * 1000;
   let j = janelas.get(ip);
@@ -122,13 +148,60 @@ function rateLimit(ip) {
     janelas.set(ip, j);
   }
   j.count += 1;
-  // limpeza rápida para não crescer sem limite
+  const dia = new Date().toISOString().slice(0, 10);
+  const diario = (janelasDiarias.get(dia) || 0) + 1;
+  janelasDiarias.set(dia, diario);
+  if (janelasDiarias.size > 2) {
+    for (const chaveDia of janelasDiarias.keys()) if (chaveDia !== dia) janelasDiarias.delete(chaveDia);
+  }
   if (janelas.size > 2000) {
     for (const [k, v] of janelas) if (agora - v.inicio > hora) janelas.delete(k);
   }
-  return j.count <= LIMITE_REQ;
+  return j.count <= LIMITE_REQ && diario <= LIMITE_DIARIO;
 }
 
+async function upstashPipeline(comandos) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
+  try {
+    const resposta = await fetch(`${UPSTASH_URL}/pipeline`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${UPSTASH_TOKEN}`, "Content-Type": "application/json" },
+      body: JSON.stringify(comandos),
+      signal: controller.signal,
+    });
+    if (!resposta.ok) throw new Error(`Upstash ${resposta.status}`);
+    const dados = await resposta.json();
+    if (!Array.isArray(dados)) throw new Error("Upstash resposta invalida");
+    return dados;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function consumirLimitesChat(ip) {
+  if (!UPSTASH_CONFIGURADO) {
+    if (ehProducao()) throw new Error("Upstash nao configurado");
+    return rateLimitMemoria(ip);
+  }
+  try {
+    const dia = new Date().toISOString().slice(0, 10);
+    const chaveIp = `hv:chat:ip:${encodeURIComponent(ip)}`;
+    const chaveDia = `hv:chat:daily:${dia}`;
+    const dados = await upstashPipeline([
+      ["SET", chaveIp, "0", "NX", "EX", "3600"],
+      ["INCR", chaveIp],
+      ["SET", chaveDia, "0", "NX", "EX", "172800"],
+      ["INCR", chaveDia],
+    ]);
+    const porIp = Number(dados[1]?.result || 0);
+    const porDia = Number(dados[3]?.result || 0);
+    return porIp <= LIMITE_REQ && porDia <= LIMITE_DIARIO;
+  } catch (e) {
+    if (ehProducao()) throw e;
+    return rateLimitMemoria(ip);
+  }
+}
 function ipDaRequisicao(req) {
   const xff = req.headers["x-forwarded-for"];
   if (typeof xff === "string") return xff.split(",")[0].trim();
@@ -213,7 +286,14 @@ module.exports = async function handler(req, res) {
   if (!baseConhecimento) return json(res, 503, { erro: "Base de conhecimento indisponível." });
 
   const ip = ipDaRequisicao(req);
-  if (!rateLimit(ip)) {
+  let limitesOk;
+  try {
+    limitesOk = await consumirLimitesChat(ip);
+  } catch (e) {
+    console.error("Upstash chat:", mascararSegredos(e.message));
+    return json(res, 503, { erro: " IA indisponível no momento." });
+  }
+  if (!limitesOk) {
     res.setHeader("Retry-After", "3600");
     return json(res, 429, { erro: " Muitas mensagens. Tente novamente em alguns minutos." });
   }
@@ -234,7 +314,7 @@ module.exports = async function handler(req, res) {
   let total = 0;
   const historico = [];
   for (const m of mensagens) {
-    if (!m || (m.role !== "user" && m.role !== "assistant")) {
+    if (!m || m.role !== "user") {
       return json(res, 400, { erro: " Papel inválido." });
     }
     const texto = String(m.content || "").trim();
@@ -309,15 +389,17 @@ module.exports = async function handler(req, res) {
       } catch {
         mensagem = cru.replace(/<[^>]*>/g, "");
       }
-      const detalhe = String(mensagem).replace(/\s+/g, " ")
-        .replace(/nvapi-[A-Za-z0-9_-]+/gi, "[chave]").trim().slice(0, 140);
-      console.error("NIM:", resposta.status, detalhe || cru.slice(0, 120));
+      const detalhe = mascararSegredos(String(mensagem).replace(/\s+/g, " ")).trim().slice(0, 140);
+      console.error("NIM:", resposta.status, detalhe || mascararSegredos(cru.slice(0, 120)));
       const status = resposta.status === 429 ? 429 : 502;
-      return json(res, status, {
+      const corpoErro = {
         erro: resposta.status === 429 ? " Muitas mensagens. Aguarde um pouco." : " A IA não pôde responder.",
-        detalhe: `${resposta.status}${detalhe ? " · " + detalhe : ""}`,
-        codigo: resposta.status,
-      });
+      };
+      if (!ehProducao()) {
+        corpoErro.detalhe = `${resposta.status}${detalhe ? " · " + detalhe : ""}`;
+        corpoErro.codigo = resposta.status;
+      }
+      return json(res, status, corpoErro);
     }
     return json(res, 502, { erro: " IA indisponível no momento." });
   }
@@ -333,6 +415,7 @@ module.exports = async function handler(req, res) {
     const dec = new TextDecoder();
     let buffer = "";
     let viuThink = false;
+    let textoFinal = "";
 
     while (true) {
       const { done, value } = await reader.read();
@@ -369,11 +452,18 @@ module.exports = async function handler(req, res) {
             texto = texto.replace(/<\/?think>/g, "");
           }
           if (pensamento) res.write(`data: ${JSON.stringify({ pensamento })}\n\n`);
-          if (texto) res.write(`data: ${JSON.stringify({ texto })}\n\n`);
+          if (texto) {
+            textoFinal += texto;
+            res.write(`data: ${JSON.stringify({ texto })}\n\n`);
+          }
         } catch {
           // ignora eventos mal formados
         }
       }
+    }
+    if (SEGREDO && textoFinal.trim()) {
+      const expira = Date.now() + 10 * 60 * 1000;
+      res.write(`data: ${JSON.stringify({ assinatura: assinarTexto(textoFinal, expira), expira })}\n\n`);
     }
     res.end();
   } catch (e) {

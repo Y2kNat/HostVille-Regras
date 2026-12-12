@@ -41,6 +41,12 @@ git push -u origin main
 | `IA_ATIVA` | `true` (`0`/`false`/`no`/`nao` desligam; `1`/`true`/`sim`/`yes` ligam) | não |
 | `IA_MAX_TOKENS` | `500` | não |
 | `IA_RATE_LIMIT` | `20` | não |
+| `IA_DAILY_LIMIT` | `800` | **sim, em produção** |
+| `UPSTASH_REDIS_REST_URL` | URL REST do Upstash | **sim, em produção** |
+| `UPSTASH_REDIS_REST_TOKEN` | token REST do Upstash | **sim, em produção** |
+| `IA_SIGNING_SECRET` | segredo HMAC das respostas/TTS | **sim, para TTS** |
+| `TTS_RATE_LIMIT` | `10` | não |
+| `TTS_DAILY_LIMIT` | `150` | não |
 | `ELEVENLABS_API_KEY` | chave da API de voz | não (para TTS) |
 | `ELEVENLABS_BASE_URL` | `https://api.elevenlabs.io` | não |
 | `ELEVENLABS_MODEL` | `eleven_v4` | não |
@@ -52,7 +58,7 @@ git push -u origin main
 ## 3. Thinking
 
 
-Se o modelo não existir ou a API recusar, o chat mostra o **código e o motivo** (ex.: `404 · Model '...' not found`) com um botão **Tentar novamente**. Confira `NVIDIA_MODEL` nas env vars.
+Se o modelo não existir ou a API recusar, em produção o chat mostra apenas uma mensagem genérica (sem código nem detalhe do provedor) com um botão **Tentar novamente**; o detalhe fica só no log do servidor. Confira `NVIDIA_MODEL` nas env vars. Sem Upstash configurado ou com o Upstash fora do ar, chat e TTS recusam a chamada em produção.
 
 ## 4. Web Analytics
 

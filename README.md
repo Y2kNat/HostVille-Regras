@@ -64,6 +64,12 @@ ELEVENLABS_OUTPUT_FORMAT=mp3_44100_128
 Depois reinicie `node servidor-local.js`. A chave fica só no servidor; o navegador chama `/api/tts`.
 O `.env` está no `.gitignore` e nunca vai para o GitHub.
 
+### Limites, Upstash e assinatura
+
+O chat envia somente perguntas do usuário (`role: "user"`); mensagens `assistant` vindas do cliente são rejeitadas. A resposta final é assinada no servidor (`IA_SIGNING_SECRET`) e o TTS só narra texto com assinatura válida e não expirada. Em produção, `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` são obrigatórios para os limites por IP e tetos diários (`IA_DAILY_LIMIT=800`, `TTS_DAILY_LIMIT=150`); sem eles ou com falha do Upstash, as APIs recusam a chamada.
+
+O servidor local escuta em `127.0.0.1` por padrão e serve apenas os arquivos públicos permitidos; `HOST=0.0.0.0` só quando definido explicitamente.
+
 ## Regenerar a base de conhecimento
 
 ```bash
