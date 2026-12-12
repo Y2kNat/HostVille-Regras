@@ -2743,11 +2743,10 @@
       const titulo = document.querySelector(".cabecalho h1");
       const intro = document.querySelector(".cabecalho-intro");
       const secoes = $$("#painel-inicio .secao-titulo");
-      const cards = $$("#painel-inicio .cartao");
-      gsap.killTweensOf([titulo, intro, secoes, cards]);
+      gsap.killTweensOf([titulo, intro, secoes]);
       gsap.fromTo([titulo, intro], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: EASE, clearProps: "transform,opacity" });
       gsap.fromTo(secoes, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.12, delay: 0.12, ease: EASE, clearProps: "transform,opacity" });
-      gsap.fromTo(cards, { opacity: 0, y: 18, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.035, delay: 0.18, ease: EASE, clearProps: "transform,opacity" });
+      $$("#painel-inicio .cartao").forEach((card) => { card.style.animation = "none"; void card.offsetWidth; card.style.animation = ""; });
     };
     const animarEntradaAba = (aba) => {
       if (!temGSAP || reduzir) return;
@@ -2788,7 +2787,7 @@
         const glare = card.querySelector(".cartao-glare");
         let r = null;
 
-        const limparEntrada = () => { card.style.animation = "none"; };
+        const limparEntrada = () => { card.style.animation = "none"; r = null; };
         card.addEventListener("animationend", limparEntrada);
         if (card.getAnimations) {
           card.getAnimations().forEach((anim) => { if (anim.playState === "finished") limparEntrada(); });
