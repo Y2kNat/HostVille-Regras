@@ -145,16 +145,16 @@ Como interpretar danos depois de acidentes graves e após a morte.
   - Não retornar imediatamente ao local
 
 ### Safe Zone (SZ)
-Onde o RP de conflito não acontece, salvo eventos autorizados.
-- Locais seguros
-  - Spawn
+Existe apenas no início do RP. Não há Safe Zone em outros momentos ou lugares, salvo eventos autorizados.
+- Onde existe
+  - Spawn, somente no início do RP
 - Proibido na Safe Zone
   - Proibido
   - Ameaças
   - Sequestros
   - Brigas
   - Causar tumulto
-  - Observação: Salvo eventos autorizados.
+  - Observação: Vale apenas no início do RP, salvo eventos autorizados.
 
 ### Regras Policiais
 O que a polícia pode e não pode fazer em abordagens, prisões e perseguições.
@@ -225,7 +225,7 @@ O que significam as siglas usadas nas regras e no RP.
 - NVL (No Value of Life) — ignorar o risco de morte, agindo como se fosse invencível.
 - RDM / FK — matar ou iniciar violência sem desenvolvimento, motivo e interação.
 - VDM (Vehicle Deathmatch) — usar o veículo como arma sem justificativa em RP.
-- SZ (Safe Zone) — área segura onde não acontece RP de conflito, salvo eventos autorizados.
+- SZ (Safe Zone) — proteção apenas no início do RP; não há Safe Zone em outros momentos ou lugares, salvo eventos autorizados.
 - Sigla não é desculpa
   - Não conhecer uma sigla não isenta ninguém das regras. Dúvidas podem ser tiradas em um ticket de Dúvidas no Discord.
 
