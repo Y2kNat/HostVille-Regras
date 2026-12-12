@@ -142,9 +142,14 @@ async function consumirLimitesTts(ip) {
 }
 
 function ipTts(req) {
+  const real = String(req.headers["x-real-ip"] || "").trim();
+  if (real) return real.split(",")[0].trim();
   const xff = req.headers["x-forwarded-for"];
-  if (typeof xff === "string") return xff.split(",")[0].trim();
-  return String(req.headers["x-real-ip"] || "") || "anon";
+  if (typeof xff === "string") {
+    const partes = xff.split(",").map((p) => p.trim()).filter(Boolean);
+    if (partes.length) return partes[partes.length - 1];
+  }
+  return "anon";
 }
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
@@ -180,7 +185,8 @@ module.exports = async function handler(req, res) {
     return json(res, 400, { erro: " JSON inválido." });
   }
 
-  const texto = String(body.text || "").trim();
+  if (typeof body.text !== "string") return json(res, 400, { erro: " Texto inválido (máx. 2000 caracteres)." });
+  const texto = body.text.trim();
   if (!texto || texto.length > 2000) return json(res, 400, { erro: " Texto inválido (máx. 2000 caracteres)." });
   if (!SEGREDO) {
     const corpoSemSegredo = { erro: " Narração não configurada." };

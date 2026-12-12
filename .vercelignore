@@ -1,0 +1,11 @@
+servidor-dev.js
+servidor-local.js
+conhecimento/gerar-base.py
+conteudo/
+hostville-logo/
+DEPLOY.md
+SEGURANCA.md
+README.md
+.env
+.env.*
+!.env.example

@@ -203,9 +203,14 @@ async function consumirLimitesChat(ip) {
   }
 }
 function ipDaRequisicao(req) {
+  const real = String(req.headers["x-real-ip"] || "").trim();
+  if (real) return real.split(",")[0].trim();
   const xff = req.headers["x-forwarded-for"];
-  if (typeof xff === "string") return xff.split(",")[0].trim();
-  return String(req.headers["x-real-ip"] || "") || "anon";
+  if (typeof xff === "string") {
+    const partes = xff.split(",").map((p) => p.trim()).filter(Boolean);
+    if (partes.length) return partes[partes.length - 1];
+  }
+  return "anon";
 }
 
 function mesmaOrigem(req) {
@@ -317,7 +322,8 @@ module.exports = async function handler(req, res) {
     if (!m || m.role !== "user") {
       return json(res, 400, { erro: " Papel inválido." });
     }
-    const texto = String(m.content || "").trim();
+    if (typeof m.content !== "string") return json(res, 400, { erro: " Mensagem inválida." });
+    const texto = m.content.trim();
     if (!texto || texto.length > 1000) return json(res, 400, { erro: " Mensagem inválida." });
     total += texto.length;
     historico.push({ role: m.role, content: texto });
