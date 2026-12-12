@@ -40,6 +40,7 @@ const TIPOS = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".jpg": "image/jpeg",
+  ".ico": "image/x-icon",
   ".ttf": "font/ttf",
   ".md": "text/markdown; charset=utf-8"
 };

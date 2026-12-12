@@ -1,12 +1,16 @@
 # HostVille-Regras
 
-Documentação do HostVille GVRP (regras, comandos dos bots, ajuda) com chat de IA ancorado no conteúdo. Visual Linear Docs, dark/light automático, GSAP e favicon embutidos.
+Documentação do HostVille GVRP (regras, comandos dos bots, ajuda) com chat de IA ancorado no conteúdo. Visual Linear Docs, dark/light automático, GSAP embutido e favicon dos prédios (versão clara/escura).
 
 ## Estrutura
 
 ```
 HostVille-Regras/
 ├── index.html                  # página única + painel da IA
+├── favicon.svg                 # favicon dos prédios (tema claro)
+├── favicon-dark.svg            # favicon dos prédios brancos (tema escuro)
+├── favicon.ico
+├── apple-touch-icon.png
 ├── api/chat.js                 # função Vercel (NVIDIA NIM, streaming)
 ├── conhecimento/
 │   ├── base.md                 # base de conhecimento usada no prompt
