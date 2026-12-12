@@ -422,14 +422,23 @@ module.exports = async function handler(req, res) {
     let buffer = "";
     let viuThink = false;
     let textoFinal = "";
+    let cancelarUpstream = null;
+    res.on("close", () => {
+      if (!res.writableEnded && cancelarUpstream) {
+        try { cancelarUpstream(); } catch {}
+      }
+    });
+    cancelarUpstream = () => { try { reader.cancel(); } catch {} };
 
     while (true) {
+      if (res.destroyed) break;
       const { done, value } = await reader.read();
       if (done) break;
       buffer += dec.decode(value, { stream: true });
       const partes = buffer.split("\n");
       buffer = partes.pop() || "";
       for (const linha of partes) {
+        if (res.destroyed) break;
         if (!linha.startsWith("data:")) continue;
         const dado = linha.slice(5).trim();
         if (dado === "[DONE]") {
@@ -467,7 +476,7 @@ module.exports = async function handler(req, res) {
         }
       }
     }
-    if (SEGREDO && textoFinal.trim()) {
+    if (!res.destroyed && SEGREDO && textoFinal.trim()) {
       const expira = Date.now() + 10 * 60 * 1000;
       res.write(`data: ${JSON.stringify({ assinatura: assinarTexto(textoFinal, expira), expira })}\n\n`);
     }

@@ -27,7 +27,7 @@ const handlerChat = require("./api/chat.js");
 const handlerTts = require("./api/tts.js");
 const handlerConfig = require("./api/config.js");
 
-const ARQUIVOS_PUBLICOS = new Set(["index.html", "favicon.ico", "favicon.svg", "favicon-dark.svg", "apple-touch-icon.png"]);
+const ARQUIVOS_PUBLICOS = new Set(["index.html", "404.html", "favicon.ico", "favicon.svg", "favicon-dark.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "maskable-512.png", "site.webmanifest"]);
 
 const TIPOS = {
   ".html": "text/html; charset=utf-8",
@@ -38,6 +38,7 @@ const TIPOS = {
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".ico": "image/x-icon",
+  ".webmanifest": "application/manifest+json",
   ".ttf": "font/ttf",
   ".md": "text/markdown; charset=utf-8"
 };
@@ -52,7 +53,7 @@ const CABECALHOS = {
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob:",
-    "connect-src 'self'",
+    "connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com",
     "media-src 'self' blob:",
     "frame-ancestors 'none'",
     "object-src 'none'",

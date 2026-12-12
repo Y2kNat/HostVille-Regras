@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Página não encontrada · HostVille GVRP Docs</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg:#fff; --bg-1:#f9f8f9; --border:#e9e8ea;
+      --text:#282a30; --text-3:#6f6e77; --text-4:#6f6d78;
+      --btn-bg:#282a30; --btn-text:#fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg:#08090a; --bg-1:#0f1011; --border:#23252a;
+        --text:#f7f8f8; --text-3:#8a8f98; --text-4:#7a7e87;
+        --btn-bg:#f7f8f8; --btn-text:#08090a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      background: var(--bg); color: var(--text);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      letter-spacing: -.011em;
+    }
+    main { max-width: 460px; width: 100%; }
+    .codigo {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-4);
+    }
+    h1 { margin: 10px 0 12px; font-size: clamp(28px, 6vw, 40px); line-height: 1.1; letter-spacing: -.022em; }
+    p { margin: 0 0 22px; color: var(--text-3); line-height: 1.6; }
+    a {
+      display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px;
+      border-radius: 9999px; background: var(--btn-bg); color: var(--btn-text);
+      text-decoration: none; font-size: 14px; font-weight: 500;
+    }
+    a:hover { opacity: .88; }
+    .caixa {
+      margin-top: 34px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--bg-1); font-size: 13px; color: var(--text-3);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="codigo">Erro 404</span>
+    <h1>Essa página não existe.</h1>
+    <p>O endereço pode ter mudado, sido removido, ou foi digitado com algum erro. As regras, comandos e ajuda continuam disponíveis na página inicial.</p>
+    <a href="/">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Voltar para o início
+    </a>
+    <div class="caixa">Dica: use a busca (<kbd>Ctrl K</kbd>) na página inicial para achar uma regra ou comando pelo nome.</div>
+  </main>
+</body>
+</html>

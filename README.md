@@ -7,10 +7,13 @@ Documentação do HostVille GVRP (regras, comandos dos bots, ajuda) com chat de 
 ```
 HostVille-Regras/
 ├── index.html                  # página única + painel da IA
+├── 404.html                    # página de erro no mesmo estilo
+├── site.webmanifest            # PWA instalável (standalone)
 ├── favicon.svg                 # favicon dos prédios (tema claro)
 ├── favicon-dark.svg            # favicon dos prédios brancos (tema escuro)
 ├── favicon.ico
 ├── apple-touch-icon.png
+├── icon-192.png / icon-512.png / maskable-512.png
 ├── api/chat.js                 # função Vercel (NVIDIA NIM, streaming)
 ├── conhecimento/
 │   ├── base.md                 # base de conhecimento usada no prompt
