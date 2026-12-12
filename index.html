@@ -385,6 +385,11 @@
     @media(max-width:899px){[data-mobile="barra"] .btn-menu{display:inline-flex}}
     .btn-menu{opacity:0;transform:translateY(-6px) scale(.9);pointer-events:none;transition:opacity .18s var(--ease),transform .18s var(--ease)}
     .btn-menu.visivel{opacity:1;transform:none;pointer-events:auto}
+    @media(max-width:899px){
+      [data-mobile="barra"] .btn-menu{display:inline-flex;width:0;margin-left:-8px;opacity:0;overflow:hidden;visibility:hidden;transform:translateX(8px) scale(.9);pointer-events:none;transition:width .24s cubic-bezier(.25,.46,.45,.94) 90ms,margin-left .24s cubic-bezier(.25,.46,.45,.94) 90ms,opacity .18s var(--ease),transform .24s cubic-bezier(.25,.46,.45,.94),visibility 0s .34s}
+      [data-mobile="barra"] .btn-menu.visivel{width:32px;margin-left:0;opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:width .24s cubic-bezier(.25,.46,.45,.94),margin-left .24s cubic-bezier(.25,.46,.45,.94),opacity .18s var(--ease),transform .24s cubic-bezier(.25,.46,.45,.94),visibility 0s}
+    }
+    @media(max-width:899px) and (prefers-reduced-motion:reduce){[data-mobile="barra"] .btn-menu{transition-delay:0s!important}}
     
     @media(max-width:899px){
       [data-mobile="barra"] .sidebar{display:flex;position:fixed;transform:translateX(-100%);transition:transform .2s var(--ease);width:min(320px,86vw);z-index:300;border-right:1px solid var(--border)}
