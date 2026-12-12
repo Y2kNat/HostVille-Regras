@@ -82,3 +82,7 @@ Veja `DEPLOY.md`. URL final: `https://seu-dominio.vercel.app/`.
 ## Segurança
 
 Veja `SEGURANCA.md` — rotação de chaves, endpoints protegidos, rate limit e headers.
+
+## Liga/desliga da IA
+
+`IA_ATIVA=false` no `.env` desliga o módulo: o painel mostra um aviso pré-definido e as APIs `/api/chat` e `/api/tts` retornam `503`.

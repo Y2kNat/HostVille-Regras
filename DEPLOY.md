@@ -37,8 +37,8 @@ git push -u origin main
 | `NVIDIA_API_KEY` | `nvapi-...` | **sim** |
 | `NVIDIA_MODEL` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | não |
 | `NVIDIA_BASE_URL` | `https://integrate.api.nvidia.com/v1` | não |
-| `IA_THINKING` | `none` (ou `low` / `high`) | não |
-| `IA_REASONING_EFFORT` | vazio (ou `none`/`low`/`medium`/`high`) | não |
+| `IA_THINKING` | `auto` (ou `none` / `low` / `high`) | não |
+| `IA_ATIVA` | `true` (`false` desliga o chat) | não |
 | `IA_MAX_TOKENS` | `500` | não |
 | `IA_RATE_LIMIT` | `20` | não |
 | `ELEVENLABS_API_KEY` | chave da API de voz | não (para TTS) |
@@ -51,7 +51,6 @@ git push -u origin main
 
 ## 3. Thinking
 
-`IA_THINKING=none` desliga o raciocínio (`chat_template_kwargs.enable_thinking=false`). `low` e `high` ligam com intensidades diferentes. **Alguns modelos NIM ignoram esses flags** — se aparecer texto de raciocínio, use `IA_REASONING_EFFORT=none` ou troque o modelo. Tokens de raciocínio nunca são enviados ao navegador.
 
 Se o modelo não existir ou a API recusar, o chat mostra o **código e o motivo** (ex.: `404 · Model '...' not found`) com um botão **Tentar novamente**. Confira `NVIDIA_MODEL` nas env vars.
 

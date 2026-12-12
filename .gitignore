@@ -1,0 +1,10 @@
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+.vercel
+
+# Artefatos locais
+node_modules/
+.DS_Store
+*.log

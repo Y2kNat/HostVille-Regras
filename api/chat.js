@@ -4,8 +4,7 @@ const path = require("path");
 const CHAVE = process.env.NVIDIA_API_KEY || "";
 const MODELO = process.env.NVIDIA_MODEL || "nvidia/nemotron-3.5-super-vl-120b-a12b";
 const BASE_URL = process.env.NVIDIA_BASE_URL || "https://integrate.api.nvidia.com/v1";
-const THINKING = (process.env.IA_THINKING || "none").toLowerCase();
-const REASONING_EFFORT = (process.env.IA_REASONING_EFFORT || "").toLowerCase();
+const THINKING = (process.env.IA_THINKING || "auto").toLowerCase();
 const ORCAMENTO = Number(process.env.IA_THINKING_BUDGET || 400);
 const MAX_TOKENS = Number(process.env.IA_MAX_TOKENS || 500);
 const LIMITE_REQ = Number(process.env.IA_RATE_LIMIT || 20);
@@ -183,11 +182,12 @@ function opcoesThinking() {
     extra.reasoning_budget = Math.max(1, Math.min(ORCAMENTO, MAX_TOKENS - 32));
   } else if (THINKING === "high") kw.enable_thinking = true;
   if (Object.keys(kw).length) extra.chat_template_kwargs = kw;
-  if (REASONING_EFFORT) {
-    extra.reasoning_effort = REASONING_EFFORT;
-    extra.chat_template_kwargs = { ...(extra.chat_template_kwargs || {}), reasoning_effort: REASONING_EFFORT };
-  }
   return extra;
+}
+
+function iaAtiva() {
+  const valor = String(process.env.IA_ATIVA || "true").trim().toLowerCase();
+  return !["false", "off", "0", "no", "nao"].includes(valor);
 }
 
 function json(res, status, corpo) {
@@ -203,6 +203,7 @@ module.exports = async function handler(req, res) {
     return json(res, 405, { erro: "Use POST." });
   }
   if (!mesmaOrigem(req)) return json(res, 403, { erro: "Origem não permitida." });
+  if (!iaAtiva()) return json(res, 503, { erro: " A Inteligência Artificial está desligada." });
   if (!tipoJson(req)) return json(res, 415, { erro: "Content-Type deve ser application/json." });
 
   if (!CHAVE) return json(res, 503, { erro: " IA indisponível no momento." });

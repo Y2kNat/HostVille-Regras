@@ -30,6 +30,7 @@ carregarEnv();
 
 const handlerChat = require("./api/chat.js");
 const handlerTts = require("./api/tts.js");
+const handlerConfig = require("./api/config.js");
 
 const TIPOS = {
   ".html": "text/html; charset=utf-8",
@@ -66,6 +67,15 @@ const CABECALHOS = {
 const servidor = http.createServer((req, res) => {
   for (const [k, v] of Object.entries(CABECALHOS)) res.setHeader(k, v);
   const url = (req.url || "/").split("?")[0];
+
+  if (url === "/api/config") {
+    Promise.resolve(handlerConfig(req, res)).catch((erro) => {
+      console.error("Erro no /api/config:", erro);
+      res.statusCode = 500;
+      res.end(JSON.stringify({ erro: "Erro interno." }));
+    });
+    return;
+  }
 
   if (url === "/api/chat" || url.startsWith("/api/chat/") || url === "/api/tts" || url.startsWith("/api/tts/")) {
     const eTts = url.startsWith("/api/tts");

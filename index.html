@@ -2682,6 +2682,8 @@
     let iaScrollAlvo = null;
     let iaOcupado = false;
     let iaFocoAnterior = null;
+    let IA_ATIVA = null;
+    const IA_TEXTO_DESLIGADA = "**Módulo desligado**\n- **Inteligência Artificial** — O módulo da Inteligência Artificial está desativado no momento.\n- **Enquanto isso** — use a busca e a Central de Ajuda normalmente.\n*Volte mais tarde ou fale com a staff se precisar de ajuda.*";
 
     const iaInline = (texto) => esc(texto)
       .replace(/`([^`]+)`/g, "<code>$1</code>")
@@ -2840,7 +2842,29 @@
       gsap.to([iaOverlay, iaCaixa], { opacity: 0, scale: 0.98, duration: 0.16, ease: EASE, onComplete: resolve });
     });
 
+    const iaMostrarDesligada = () => {
+      iaMensagens.innerHTML = `<div class="ia-vazio" id="ia-vazio"><div class="ia-erro">${iaFormatar(IA_TEXTO_DESLIGADA)}</div></div>`;
+      iaInput.disabled = true;
+      iaInput.placeholder = "Inteligência Artificial desligada";
+      iaEnviar.disabled = true;
+      $$(".ia-acao", iaPainel).forEach((b) => { b.disabled = true; });
+    };
+
+    const carregarConfigIA = async () => {
+      if (IA_ATIVA !== null) return IA_ATIVA;
+      try {
+        const resposta = await fetch("/api/config");
+        const dados = await resposta.json();
+        IA_ATIVA = !!dados.iaAtiva;
+      } catch {
+        IA_ATIVA = true;
+      }
+      if (!IA_ATIVA) iaMostrarDesligada();
+      return IA_ATIVA;
+    };
+
     const iaAbrir = () => {
+      carregarConfigIA();
       iaFocoAnterior = document.activeElement;
       iaPainel.hidden = false;
       document.body.style.overflow = "hidden";
@@ -2859,6 +2883,7 @@
     };
     window.addEventListener("resize", () => { if (!iaPainel.hidden) posicionarIA(); });
     const iaLimpar = () => {
+      if (IA_ATIVA === false) { iaMostrarDesligada(); return; }
       iaHistorico = [];
       iaMensagens.innerHTML = `<div class="ia-vazio" id="ia-vazio">
         <p>Tire dúvidas sobre regras, comandos, tiers, veículos, imóveis e tickets.</p>
@@ -2973,6 +2998,7 @@
     };
 
     const iaEnviarMensagem = async (texto, opcoes = {}) => {
+      if (!(await carregarConfigIA())) return;
       const pergunta = String(texto || "").trim();
       if (!pergunta || iaOcupado) return;
       if (pergunta.length > 1000) return;
@@ -3242,6 +3268,7 @@
     
     $("#btn-ia-mobile").addEventListener("click", iaAbrir);
     ligarArrastoIA();
+    carregarConfigIA();
     renderHome();renderRegras();renderComandos();renderAjuda();
     montarArvore();trocarAba("inicio",{rolar:false});atualizarScrollspy();
     limparSkeleton();animarSidebar();animarEntradaHome();ligarHoverCards();ligarRevealScroll();

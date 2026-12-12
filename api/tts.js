@@ -36,6 +36,11 @@ function tipoJson(req) {
   return ct.toLowerCase().startsWith("application/json");
 }
 
+function iaAtiva() {
+  const valor = String(process.env.IA_ATIVA || "true").trim().toLowerCase();
+  return !["false", "off", "0", "no", "nao"].includes(valor);
+}
+
 function json(res, status, corpo) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -68,6 +73,7 @@ module.exports = async function handler(req, res) {
     return json(res, 405, { erro: "Use POST." });
   }
   if (!mesmaOrigem(req)) return json(res, 403, { erro: "Origem não permitida." });
+  if (!iaAtiva()) return json(res, 503, { erro: " A Inteligência Artificial está desligada." });
   if (!tipoJson(req)) return json(res, 415, { erro: "Content-Type deve ser application/json." });
   if (!rateLimitTts(ipTts(req))) {
     res.setHeader("Retry-After", "3600");
