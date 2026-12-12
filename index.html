@@ -155,10 +155,10 @@
 
     
     .painel-home .secao-titulo{margin:0 0 22px;font-family:"NunitoSemi","Inter",sans-serif;font-size:20px;line-height:1.33;letter-spacing:-.012em;font-weight:600;animation:subir .35s var(--ease) .04s both}
-    .cartoes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-    .cartao{display:flex;flex-direction:column;min-height:196px;padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--bg-1);color:var(--text);text-align:left;text-decoration:none;cursor:pointer;overflow:hidden;position:relative;animation:subir .4s var(--ease) both;animation-delay:calc(var(--i,0) * 45ms);transition:background-color var(--botao) var(--ease),border-color var(--botao) var(--ease),transform var(--botao) var(--ease),box-shadow var(--botao) var(--ease)}
-    .cartao:hover{background:var(--bg-2);border-color:var(--border-2);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.12);text-decoration:none}
-    .cartao:active{transform:translateY(0) scale(.99)}
+    .cartoes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;perspective:900px}
+    .cartao{display:flex;flex-direction:column;min-height:196px;padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--bg-1);color:var(--text);text-align:left;text-decoration:none;cursor:pointer;overflow:hidden;position:relative;animation:subir .4s var(--ease) both;animation-delay:calc(var(--i,0) * 45ms);transition:background-color var(--botao) var(--ease),border-color var(--botao) var(--ease),box-shadow var(--botao) var(--ease);transform-style:preserve-3d}
+    .cartao:hover{background:var(--bg-2);border-color:var(--border-2);box-shadow:0 10px 26px rgba(0,0,0,.16);text-decoration:none}
+    .cartao-glare{position:absolute;inset:-50%;width:200%;height:200%;border-radius:inherit;pointer-events:none;opacity:0;z-index:2;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--text) 7%,transparent),transparent 55%)}
     .cartao-icone{width:18px;height:18px;color:var(--text-3);opacity:.45;transition:opacity var(--botao) var(--ease),transform var(--botao) var(--ease)}
     .cartao:hover .cartao-icone{opacity:1;transform:scale(1.08)}
     .cartao-espaco{flex:1}
@@ -2325,7 +2325,7 @@
         default:return"";
       }
     };
-    const cartaoHtml=(item,i)=>`<button type="button" class="cartao" style="--i:${i}" data-aba="${item.aba}" data-alvo="${esc(item.alvo||"")}"><span class="cartao-icone">${ICONES_CARDS[item.icone]||ICONES_CARDS.livro}</span><span class="cartao-espaco"></span><span class="cartao-inferior"><span class="cartao-titulo">${esc(item.titulo)}</span><span class="cartao-desc">${esc(item.desc)}</span></span></button>`;
+    const cartaoHtml=(item,i)=>`<button type="button" class="cartao" style="--i:${i}" data-aba="${item.aba}" data-alvo="${esc(item.alvo||"")}"><span class="cartao-glare" aria-hidden="true"></span><span class="cartao-icone">${ICONES_CARDS[item.icone]||ICONES_CARDS.livro}</span><span class="cartao-espaco"></span><span class="cartao-inferior"><span class="cartao-titulo">${esc(item.titulo)}</span><span class="cartao-desc">${esc(item.desc)}</span></span></button>`;
     const renderHome=()=>{
       indexar("ajuda","Início","Regras, comandos e ajuda dos bots",null,"inicio");
       $("#painel-inicio").innerHTML=`
@@ -2594,13 +2594,64 @@
     };
 
     const ligarHoverCards = () => {
-      if (!temGSAP || reduzir) return;
+      if (!temGSAP) return;
+      const podeTilt = () => window.matchMedia("(hover: hover) and (min-width: 900px)").matches && !reduzir;
       $$("#painel-inicio .cartao").forEach((card) => {
         const icon = card.querySelector(".cartao-icone");
-        card.addEventListener("mouseenter", () => gsap.to(card, { y: -3, duration: 0.22, ease: EASE, overwrite: true }));
-        card.addEventListener("mouseleave", () => gsap.to(card, { y: 0, duration: 0.3, ease: EASE, overwrite: true }));
-        card.addEventListener("mouseenter", () => gsap.to(icon, { opacity: 1, scale: 1.12, duration: 0.22, ease: EASE }));
-        card.addEventListener("mouseleave", () => gsap.to(icon, { opacity: 0.45, scale: 1, duration: 0.3, ease: EASE }));
+        const glare = card.querySelector(".cartao-glare");
+        let r = null;
+
+        const limparEntrada = () => { card.style.animation = "none"; };
+        card.addEventListener("animationend", limparEntrada);
+        if (card.getAnimations) {
+          card.getAnimations().forEach((anim) => { if (anim.playState === "finished") limparEntrada(); });
+        }
+
+        card.addEventListener("focus", () => {
+          gsap.to(card, { y: -3, duration: 0.22, ease: EASE, overwrite: "auto" });
+        });
+        card.addEventListener("blur", () => {
+          gsap.to(card, { y: 0, duration: 0.28, ease: EASE, overwrite: "auto" });
+        });
+
+        if (!podeTilt()) return;
+
+        const rotX = gsap.quickTo(card, "rotationX", { duration: 0.14, ease: "power3.out" });
+        const rotY = gsap.quickTo(card, "rotationY", { duration: 0.14, ease: "power3.out" });
+        const glareX = gsap.quickTo(glare, "x", { duration: 0.16, ease: "power3.out" });
+        const glareY = gsap.quickTo(glare, "y", { duration: 0.16, ease: "power3.out" });
+        const glareO = gsap.quickTo(glare, "opacity", { duration: 0.18, ease: "power3.out" });
+
+        card.addEventListener("pointerenter", (e) => {
+          r = card.getBoundingClientRect();
+          gsap.killTweensOf(card);
+          gsap.to(card, { y: -4, scale: 1.02, duration: 0.25, ease: EASE });
+          gsap.to(icon, { opacity: 1, scale: 1.12, duration: 0.22, ease: EASE });
+          glareX(e.clientX - r.left - r.width / 2);
+          glareY(e.clientY - r.top - r.height / 2);
+          glareO(1);
+        });
+
+        card.addEventListener("pointermove", (e) => {
+          if (!r) r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          rotY(px * 12);
+          rotX(-py * 12);
+          glareX(e.clientX - r.left - r.width / 2);
+          glareY(e.clientY - r.top - r.height / 2);
+        });
+
+        card.addEventListener("pointerleave", () => {
+          r = null;
+          gsap.killTweensOf(card);
+          gsap.to(card, {
+            rotationX: 0, rotationY: 0, y: 0, scale: 1,
+            duration: 0.35, ease: "power3.out", clearProps: "transform"
+          });
+          gsap.to(icon, { opacity: 0.45, scale: 1, duration: 0.3, ease: EASE });
+          glareO(0);
+        });
       });
     };
 
