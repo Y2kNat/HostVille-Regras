@@ -1,15 +1,3 @@
-/**
- * Vercel Function — converte a resposta da IA em áudio com ElevenLabs.
- * A chave fica somente nas Environment Variables.
- *
- * Env vars:
- *   ELEVENLABS_API_KEY        obrigatória
- *   ELEVENLABS_BASE_URL       padrão: https://api.elevenlabs.io
- *   ELEVENLABS_MODEL          padrão: eleven_v4
- *   ELEVENLABS_VOICE_ID       padrão: SAz9YHcvj6GT2YYXdXww
- *   ELEVENLABS_OUTPUT_FORMAT  padrão: mp3_44100_128
- */
-
 const crypto = require("crypto");
 
 const CHAVE = process.env.ELEVENLABS_API_KEY || "";
@@ -34,6 +22,20 @@ function mascararSegredos(texto) {
     .replace(/sk_[A-Za-z0-9_-]+/gi, "[chave]");
 }
 
+function limparTextoParaFalar(texto) {
+  return String(texto || "")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/^\s{0,3}#{1,6}\s+/gm, "")
+    .replace(/^\s*[-•]\s+/gm, "")
+    .replace(/\s+[—–]\s+/g, ", ")
+    .replace(/\s+,/g, ",")
+    .replace(/,\s*,/g, ",")
+    .replace(/[ \t]+/g, " ")
+    .trim();
+}
+
 function assinaturaValida(texto, assinatura, expira) {
   if (!SEGREDO || !assinatura || !Number.isFinite(expira) || expira < Date.now()) return false;
   const esperado = crypto.createHmac("sha256", SEGREDO).update(`${expira}.${String(texto || "").trim()}`).digest("base64url");
@@ -46,7 +48,7 @@ function mesmaOrigem(req) {
   const origem = String(req.headers.origin || "");
   const site = String(req.headers["sec-fetch-site"] || "");
   if (site === "cross-site") return false;
-  if (!origem) return true; // chamadas server-side / curl
+  if (!origem) return true;
   try {
     const url = new URL(origem);
     const host = String(req.headers.host || req.headers["x-forwarded-host"] || "");
@@ -209,7 +211,7 @@ module.exports = async function handler(req, res) {
         Accept: "audio/mpeg",
       },
       body: JSON.stringify({
-        text: texto,
+        text: limparTextoParaFalar(texto),
         model_id: MODELO,
         output_format: FORMATO,
         voice_settings: { stability: 0.5, similarity_boost: 0.75, style: 0, use_speaker_boost: true },

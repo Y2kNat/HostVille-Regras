@@ -1,10 +1,3 @@
-/**
- * Supervisor de desenvolvimento.
- * Observa todos os arquivos da pasta (inclusive .env) e reinicia
- * servidor-local.js automaticamente quando qualquer um muda.
- *
- * Uso: node servidor-dev.js
- */
 const fs = require("fs");
 const path = require("path");
 const { spawn } = require("child_process");

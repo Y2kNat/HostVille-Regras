@@ -1,15 +1,10 @@
-/**
- * Servidor local de desenvolvimento.
- * Serve os arquivos estáticos e usa api/chat.js de verdade (NVIDIA NIM).
- * Roda com: node servidor-local.js
- */
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
 const RAIZ = __dirname;
 
-// Carrega .env sem dependências
+
 function carregarEnv() {
   const arquivo = path.join(RAIZ, ".env");
   if (!fs.existsSync(arquivo)) return;

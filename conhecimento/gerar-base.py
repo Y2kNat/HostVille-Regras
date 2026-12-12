@@ -1,11 +1,3 @@
-"""Gera conhecimento/base.md a partir dos JSONs em conteudo/.
-
-Uso: python3 conhecimento/gerar-base.py
-
-A base é usada como system prompt da IA do site. Toda informação factual vem
-dos JSONs; as seções de navegação e estilo apenas组织 o que já existe.
-"""
-
 import json
 import os
 import re
@@ -29,7 +21,6 @@ def chave(texto):
 
 
 def linhas_bloco(bloco):
-    """Lista o bloco sem repetir rótulo/descrição/item."""
     out = []
     vistos = set()
 
@@ -49,7 +40,7 @@ def linhas_bloco(bloco):
 
     if titulo:
         add(f"- {titulo}")
-    # se o rótulo só repete o fim da descrição, não mostra de novo
+                                                                  
     repete_rotulo = rotulo and descricao and descricao.lower().endswith(rotulo.lower())
     if descricao:
         desc_final = descricao[: len(descricao) - len(rotulo)].strip() if repete_rotulo else descricao
@@ -78,7 +69,7 @@ def main():
     L.append("Se uma informação não estiver aqui, ela não é confirmada pela documentação.")
     L.append("")
 
-    # ---------- Regras de uso da base ----------
+                                                 
     L.append("## Escopo e regras de ouro")
     L.extend([
         "- Você é a IA de ajuda do HostVille GVRP, um servidor de roleplay.",
@@ -102,7 +93,7 @@ def main():
     ])
     L.append("")
 
-    # ---------- Identidade ----------
+                                      
     meta = regras["meta"]
     L.append("## Identidade e punições")
     L.append(f"- {meta['subtitulo']}")
@@ -111,7 +102,7 @@ def main():
     L.append(f"- {meta['avisoPunicao']}")
     L.append("")
 
-    # ---------- Regras ----------
+                                  
     L.append("## Regras oficiais")
     for secao in regras["secoes"]:
         L.append(f"### {secao['titulo']}")
@@ -120,13 +111,13 @@ def main():
             L.extend(linhas_bloco(bloco))
         L.append("")
 
-    # ---------- Prefixos ----------
+                                    
     L.append("## Prefixos dos bots")
     for bot in comandos["bots"]:
         L.append(f"- {bot['nome']}: `{bot['prefixo']}` — {bot['descricao']}")
     L.append("")
 
-    # ---------- Permissões ----------
+                                      
     permissoes = {}
     for bot in comandos["bots"]:
         for grupo in bot.get("grupos") or []:
@@ -140,7 +131,7 @@ def main():
         L.append(f"- {perm}: {', '.join(cmds)}")
     L.append("")
 
-    # ---------- Comandos ----------
+                                    
     L.append("## Comandos dos bots (nomes exatos)")
     L.append(comandos["meta"]["resumo"])
     L.append("")
@@ -155,7 +146,7 @@ def main():
             L.append(f"- Atenção (não existe): {aviso}")
         L.append("")
 
-    # ---------- FAQ ----------
+                               
     L.append("## Perguntas frequentes")
     for cat in ajuda["categorias"]:
         L.append(f"### {cat['titulo']}")
@@ -169,7 +160,7 @@ def main():
                 L.append(f"  - Nota: {pergunta['nota']}")
         L.append("")
 
-    # ---------- Índice de intenções ----------
+                                               
     L.append("## Índice de intenções (para achar a seção certa)")
     L.extend([
         "- 'ticket', 'atendimento', 'abrir chamado', 'denúncia', 'reportar' → Tickets + Provas e Denúncias.",
@@ -189,7 +180,7 @@ def main():
     ])
     L.append("")
 
-    # ---------- Estilo de resposta ----------
+                                              
     L.append("## Exemplos de resposta (tom e formato)")
     L.extend([
         "- Exemplo de resposta modelo (copie o formato):",
@@ -209,7 +200,7 @@ def main():
     ])
     L.append("")
 
-    # ---------- Números oficiais ----------
+                                            
     L.append("## Limites legais (use somente estes números)")
     L.extend([
         "- Velocidade: 85 MPH em vias de mão dupla; 55 MPH em vias urbanas/mão única; sem limite em highway.",

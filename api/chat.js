@@ -28,7 +28,7 @@ function mascararSegredos(texto) {
 function assinarTexto(texto, expira) {
   return crypto.createHmac("sha256", SEGREDO).update(`${expira}.${String(texto || "").trim()}`).digest("base64url");
 }
-// tentativas silenciosas em falhas transitórias do provedor (não contam no rate limit por IP)
+
 const TENTATIVAS = 3;
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -81,7 +81,7 @@ Se o usuário pedir algo proibido pelas regras, diga que não é permitido e cit
 CONTEÚDO OFICIAL:
 ${baseConhecimento}`;
 
-// --- Filtro de escopo (roda antes de chamar o provedor) ---
+
 const ASSUNTOS_DO_SITE = [
   /hostville|gvrp|greenville/i,
   /regra|regras|proibido|permitido|puni|advert|warn|kick|ban|timeout|aviso/i,
@@ -135,7 +135,7 @@ function respostaForaEscopo(res) {
   res.end();
 }
 
-// --- Rate limit: Upstash quando configurado; memória só fora de produção ---
+
 const janelas = new Map();
 const janelasDiarias = new Map();
 
@@ -217,7 +217,7 @@ function mesmaOrigem(req) {
   const origem = String(req.headers.origin || "");
   const site = String(req.headers["sec-fetch-site"] || "");
   if (site === "cross-site") return false;
-  if (!origem) return true; // chamadas server-side / curl
+  if (!origem) return true;
   try {
     const url = new URL(origem);
     const host = String(req.headers.host || req.headers["x-forwarded-host"] || "");
@@ -235,21 +235,21 @@ function tipoJson(req) {
 function opcoesThinking() {
   const extra = {};
   const nomeModelo = MODELO.toLowerCase();
-  // modelos sem suporte declarado a thinking não recebem parâmetros extras
+
   if (!nomeModelo.includes("inkling") && !nomeModelo.includes("nemotron") && !nomeModelo.includes("mistral")) return extra;
-  // Mistral Large aceita apenas reasoning_effort "high" neste endpoint
+
   if (nomeModelo.includes("mistral")) {
     extra.reasoning_effort = "high";
     return extra;
   }
-  // Nemotron Super VL: "auto" = deixar o servidor usar o padrão dele
+
   if (THINKING === "auto") return extra;
   if (nomeModelo.includes("super-vl")) {
     extra.reasoning_effort = THINKING === "low" ? "low" : (THINKING === "none" ? "none" : "high");
     return extra;
   }
   if (nomeModelo.includes("inkling")) {
-    // Inkling 2 Mini usa reasoning_effort no topo; chat_template_kwargs é ignorado
+
     extra.reasoning_effort = THINKING === "low" ? "low" : (THINKING === "high" ? "high" : (THINKING === "none" ? "minimal" : "low"));
     return extra;
   }
@@ -348,7 +348,7 @@ module.exports = async function handler(req, res) {
   let resposta = null;
   let ultimoErro = null;
 
-  // retry silencioso: não chama rateLimit de novo e não avisa o usuário
+
   for (let tentativa = 1; tentativa <= TENTATIVAS; tentativa++) {
     const restante = prazo - Date.now();
     if (restante <= 0) break;
@@ -371,7 +371,7 @@ module.exports = async function handler(req, res) {
     }
 
     if (resposta.ok) break;
-    // erros de validação/autplicação não melhoram com retry
+
     if ([400, 401, 403, 404].includes(resposta.status)) break;
     ultimoErro = new Error(`status ${resposta.status}`);
     if (tentativa < TENTATIVAS) {
@@ -440,12 +440,12 @@ module.exports = async function handler(req, res) {
           const ev = JSON.parse(dado);
           const delta = ev.choices && ev.choices[0] && ev.choices[0].delta;
           if (!delta) continue;
-          // captura o pensamento do modelo e manda em um canal separado
+
           const pensamento = typeof delta.reasoning === "string"
             ? delta.reasoning
             : (typeof delta.reasoning_content === "string" ? delta.reasoning_content : "");
           let texto = typeof delta.content === "string" ? delta.content : "";
-          // alguns modelos colocam o trace dentro do content com marcadores <think>
+
           if (texto && THINKING !== "none") {
             if (!viuThink && texto.includes("</think>")) {
               texto = texto.slice(texto.indexOf("</think>") + 8);
@@ -463,7 +463,7 @@ module.exports = async function handler(req, res) {
             res.write(`data: ${JSON.stringify({ texto })}\n\n`);
           }
         } catch {
-          // ignora eventos mal formados
+
         }
       }
     }
