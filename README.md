@@ -1,34 +1,84 @@
 # HostVille-Regras
 
-Documentação do HostVille GVRP (regras, comandos dos bots e ajuda) em estilo Linear Docs. Site **estático**, com um único `index.html`.
+Documentação do HostVille GVRP (regras, comandos dos bots, ajuda) com chat de IA ancorado no conteúdo. Visual Linear Docs, dark/light automático, GSAP e favicon embutidos.
 
 ## Estrutura
 
 ```
 HostVille-Regras/
-├── index.html      # página única (tudo embutido: conteúdo, fontes, GSAP e favicon)
-├── vercel.json     # URLs limpas, redirects e headers
+├── index.html                  # página única + painel da IA
+├── api/chat.js                 # função Vercel (NVIDIA NIM, streaming)
+├── conhecimento/
+│   ├── base.md                 # base de conhecimento usada no prompt
+│   └── gerar-base.py           # regenera base.md a partir de conteudo/
+├── conteudo/                   # JSONs originais (fonte do CONTEUDO e da base)
+│   ├── regras.json
+│   ├── comandos.json
+│   └── ajuda.json
+├── vercel.json
+├── .env.example
 ├── .gitignore
-├── DEPLOY.md       # passo a passo GitHub → Vercel
+├── DEPLOY.md
 └── README.md
 ```
-
-Não há build, backend, JSON externo, fontes externas (exceto Inter via Google Fonts) nem dependências. O favicon é um SVG de estrada curva embutido no `<head>`.
 
 ## Rodar localmente
 
 ```bash
 cd HostVille-Regras
-python3 -m http.server 8080
+node servidor-dev.js
 # http://localhost:8080/
+# servidor-dev.js reinicia automaticamente ao mudar QUALQUER arquivo, inclusive .env
 ```
 
-O HTML também abre direto com duplo clique (`file://`).
+O `servidor-local.js` serve os arquivos e usa o `api/chat.js` de verdade — **sem respostas pré-definidas**.
 
-## Navegação mobile
+### Configurar a IA
 
-A barra inferior some ao rolar para baixo e volta ao subir; quando ela some, aparece o hambúrguer para abrir o menu.
+1. Abra `.env` e cole sua chave NVIDIA NIM em `NVIDIA_API_KEY=` (ela começa com `nvapi-`).
+2. Reinicie o servidor (`Ctrl+C` e `node servidor-local.js` novamente).
+3. Abra o site, clique em **Converse com a IA** e use uma das 4 perguntas sugeridas.
+
+### Pensamento do modelo
+
+Com `IA_THINKING=low`, o Nemotron gera um trace curto de raciocínio. A página captura esse trace e mostra um bloco **Pensamento** colapsado acima da resposta; clique para expandir. O orçamento do pensamento é `IA_THINKING_BUDGET` e precisa ser menor que `IA_MAX_TOKENS` (o modelo compartilha o mesmo limite de tokens).
+
+Sem a chave, o chat mostra "IA indisponível no momento" — comportamento esperado.
+
+### Narração (TTS)
+
+O botão **ouvir** usa ElevenLabs. Preencha no `.env`:
+
+```
+ELEVENLABS_API_KEY=
+ELEVENLABS_BASE_URL=https://api.elevenlabs.io
+ELEVENLABS_MODEL=eleven_v4
+ELEVENLABS_VOICE_ID=SAz9YHcvj6GT2YYXdXww
+ELEVENLABS_OUTPUT_FORMAT=mp3_44100_128
+```
+
+Depois reinicie `node servidor-local.js`. A chave fica só no servidor; o navegador chama `/api/tts`.
+O `.env` está no `.gitignore` e nunca vai para o GitHub.
+
+## Regenerar a base de conhecimento
+
+```bash
+python3 conhecimento/gerar-base.py
+```
+
+## Chat de IA
+
+- Item **"Converse com a IA"** no menu lateral; no mobile, botão **IA** na barra inferior.
+- Painel lateral no desktop, tela cheia no mobile.
+- Responde **somente** sobre o conteúdo do servidor; tudo fora da documentação é recusado.
+- Thinking desligado por padrão (`IA_THINKING=none`), configurável por env.
+
+Variáveis em `.env.example`. A chave fica só no servidor.
 
 ## Publicar
 
 Veja `DEPLOY.md`. URL final: `https://seu-dominio.vercel.app/`.
+
+## Segurança
+
+Veja `SEGURANCA.md` — rotação de chaves, endpoints protegidos, rate limit e headers.

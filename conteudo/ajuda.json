@@ -1,0 +1,379 @@
+{
+  "meta": {
+    "titulo": "Central de Ajuda",
+    "subtitulo": "Dúvidas frequentes sobre o servidor e os sistemas",
+    "resumo": "RP, tickets, tiers, veículos, imóveis e comandos. Se não estiver aqui, abra um ticket de Dúvidas no Discord."
+  },
+  "categorias": [
+    {
+      "id": "rp",
+      "titulo": "RP & Sessões",
+      "descricao": "Quando o RP acontece, como pegar o link e como participar.",
+      "perguntas": [
+        {
+          "q": "Que dia e horário acontece o RP?",
+          "a": "O RP acontece todo sábado às 20:00. Se hoje não for sábado, o próximo é no sábado seguinte.",
+          "itens": [
+            "Dias extras podem ser agendados pela staff.",
+            "O link da sessão libera às 19:00 no painel do canal de RP."
+          ]
+        },
+        {
+          "q": "Como pego o link da sessão?",
+          "a": "No painel do canal de RP, clique em \"Solicitar Link de Acesso\" (ou use $link) e digite CONFIRMAR no formulário. Você ganha +1 sessão e recebe o link na hora.",
+          "nota": "O formulário exige exatamente a palavra CONFIRMAR."
+        },
+        {
+          "q": "Quantas vezes por dia posso participar?",
+          "a": "Uma vez por dia por pessoa. Também existe um cooldown de 5 minutos entre tentativas.",
+          "itens": [
+            "O máximo de solicitações por dia é 1.",
+            "Se tentar de novo rápido, aparece \"Aguarde X min\"."
+          ]
+        },
+        {
+          "q": "Recebi \"Sessão não iniciada\" ou \"Sessão fechada\". O que é?",
+          "a": "A sessão só vale no dia e horário liberados (normalmente sábado, a partir das 19:00). Se ela foi cancelada ou encerrada, o painel mostra o status.",
+          "itens": [
+            "Antes das 19:00 a participação não vale.",
+            "O painel mostra se a sessão está aberta, aguardando, cancelada, finalizada ou fechada."
+          ]
+        },
+        {
+          "q": "Faltar uma sessão tem punição?",
+          "a": "Não. Você apenas não ganha +1 sessão naquele dia. Não existe rebaixamento nem strike por falta."
+        },
+        {
+          "q": "O que é exigido para registrar um novo personagem?",
+          "a": "Todo personagem deve ter nome, história, profissão, personalidade e objetivos coerentes. No registro inicial, cite 2 regras do servidor.",
+          "nota": "O ticket inicial permanece aberto por 1 dia."
+        },
+        {
+          "q": "Posso compartilhar minha conta?",
+          "a": "Não. Compartilhar contas é proibido pelas regras gerais do servidor."
+        }
+      ]
+    },
+    {
+      "id": "tickets",
+      "titulo": "Tickets",
+      "descricao": "Onde abrir, qual tipo escolher e como funciona o atendimento.",
+      "perguntas": [
+        {
+          "q": "Onde abro um ticket?",
+          "a": "No canal Central de Atendimento, clique no botão do tipo que você precisa: Dúvidas, Suporte ou Denúncias. O bot cria um canal privado só para você e a staff.",
+          "itens": [
+            "Dúvidas: você quer entender como algo funciona.",
+            "Suporte: algo está dando erro e você precisa de ajuda prática.",
+            "Denúncias: você quer reportar alguém."
+          ]
+        },
+        {
+          "q": "Qual a diferença entre Dúvidas e Suporte?",
+          "a": "Se a questão é \"como funciona X\", use Dúvidas. Se é \"X está dando erro e não consigo resolver\", use Suporte."
+        },
+        {
+          "q": "Quem responde meu ticket?",
+          "a": "A IA responde automaticamente, usando a base de conhecimento do servidor. Se ela não souber, avisa que vai chamar a staff.",
+          "nota": "A staff pode desligar a IA em um ticket específico com /ai-ticket off, sem afetar os outros."
+        },
+        {
+          "q": "Meu ticket é privado?",
+          "a": "Sim. O canal é criado sem acesso para @everyone. Só o dono do ticket, quem ele adicionar e a staff conseguem ver e escrever."
+        },
+        {
+          "q": "Como fecho o ticket?",
+          "a": "Use o botão \"Fechar Ticket\" ou o comando /close, com um motivo opcional."
+        },
+        {
+          "q": "Como funciona o ticket de denúncia?",
+          "a": "É um formulário guiado com 3 etapas: quem você denuncia, o motivo e as provas. A denúncia vai para a staff e não usa IA.",
+          "itens": [
+            "Tenha vídeo, prints ou testemunhas.",
+            "Depois de registrada, o ticket não aceita mais mensagens."
+          ]
+        },
+        {
+          "q": "O que é o ticket de Atendimento?",
+          "a": "É um atendimento aberto pela staff para falar com você. A IA tenta responder e, se não souber, chama o cargo responsável.",
+          "nota": "Não existe botão para você abrir esse tipo."
+        },
+        {
+          "q": "Existe limite de tickets?",
+          "a": "O limite de 5 por usuário está configurado, mas hoje não é aplicado na criação do ticket. A recomendação continua: um ticket por assunto.",
+          "nota": "Se o assunto mudou, abra um novo ticket."
+        },
+        {
+          "q": "Posso abrir ticket só para conversar?",
+          "a": "Não. Ticket é para dúvida, problema ou denúncia. Para conversa social, use o chat do servidor."
+        },
+        {
+          "q": "O que fazem /userticket e /transcript?",
+          "a": "/userticket abre um ticket para outro usuário, no tipo escolhido (ação da staff). /transcript liga, desliga ou consulta a transcrição em PDF do ticket atual.",
+          "nota": "O PDF da transcrição é gerado ao fechar o ticket, quando a opção está ligada."
+        }
+      ]
+    },
+    {
+      "id": "ascend",
+      "titulo": "Tiers & Progressão",
+      "descricao": "Sessões, tiers e como consultar seu progresso.",
+      "perguntas": [
+        {
+          "q": "Como subo de tier?",
+          "a": "Acumulando sessões: cada participação válida no RP vale +1 sessão. Ao bater a quantidade do próximo tier, o cargo é trocado automaticamente.",
+          "itens": [
+            "Tier 1 · Iniciante — 0 sessões",
+            "Tier 2 · Aprendiz — 5 sessões",
+            "Tier 3 · Intermediário — 8 sessões",
+            "Tier 4 · Avançado — 13 sessões",
+            "Tier 5 · Mestre — 20 sessões",
+            "Tier 6 · Lenda — 40 sessões",
+            "Tier 7 · Imortal — 60 sessões"
+          ]
+        },
+        {
+          "q": "Como vejo meu tier e meu progresso?",
+          "a": "Use /mytier para ver tier atual, sessões feitas, porcentagem, quanto falta, ranking e cooldown.",
+          "itens": [
+            "Alternativas com prefixo $: $tier, $sessoes, $ranking e $top."
+          ]
+        },
+        {
+          "q": "Sai do servidor e voltei. Perco minhas sessões?",
+          "a": "O Ascend sincroniza suas sessões com o cargo que você tem no servidor. Se você voltar com o mesmo cargo, o progresso é ajustado a ele."
+        },
+        {
+          "q": "O que acontece com o link quando a sessão acaba?",
+          "a": "O painel atualiza de minuto em minuto. Se a sessão do dia encerrou, aparece \"Sessão Finalizada\" e não é possível pegar o link."
+        }
+      ]
+    },
+    {
+      "id": "vehix",
+      "titulo": "Veículos (Vehix)",
+      "descricao": "Registro, limites por tier, booster e remoções.",
+      "perguntas": [
+        {
+          "q": "Como registro meu veículo?",
+          "a": "No canal de registro de veículos, clique no botão \"Registrar Veículo\", preencha placa, modelo, cor, ano e preço, escolha pessoal ou de trabalho e envie a foto no chat.",
+          "itens": [
+            "É preciso ter cargo de tier.",
+            "Placa única de 4 a 10 caracteres (maiúscula e minúscula importam).",
+            "Foto: PNG, JPG, JPEG, GIF ou WEBP, até 10MB.",
+            "Você tem 5 minutos para concluir; pode digitar cancelar."
+          ]
+        },
+        {
+          "q": "Quantos veículos posso ter e qual o preço máximo?",
+          "a": "Depende do seu tier:",
+          "itens": [
+            "Tier 1 — teto 80.000 · 3 veículos pessoais",
+            "Tier 2 — teto 150.000 · 3 veículos pessoais",
+            "Tier 3 — teto 175.000 · 3 veículos pessoais",
+            "Tier 4 — teto 200.000 · 4 veículos pessoais",
+            "Tier 5 — teto 250.000 · 5 veículos pessoais",
+            "Tier 6 — teto 350.000 · 5 veículos pessoais",
+            "Tier 7 — teto 450.000 · 6 veículos pessoais"
+          ],
+          "nota": "Vale o maior tier que você possui. Veículos de trabalho não entram nesse limite."
+        },
+        {
+          "q": "Sou Booster. O teto aumenta?",
+          "a": "Sim. O teto do seu tier é multiplicado conforme o boost: ×1,15, ×1,25 ou ×1,40."
+        },
+        {
+          "q": "Por que meu veículo foi removido?",
+          "a": "A verificação automática remove veículos quando o dono saiu do servidor, ficou sem cargo de tier, o preço passou do teto (já contando o booster) ou há mais veículos pessoais que o limite — nesse caso, os mais caros primeiro."
+        },
+        {
+          "q": "Onde vejo meus veículos e os comandos?",
+          "a": "Os veículos registrados aparecem nos canais de veículos pessoais e de trabalho. Use 'help para ver os comandos do Vehix.",
+          "itens": [
+            "'listar ou 'buscar para consultar.",
+            "'stats para estatísticas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atlas",
+      "titulo": "Imóveis (Atlas)",
+      "descricao": "Como registrar, consultar e remover seu imóvel.",
+      "perguntas": [
+        {
+          "q": "Como registro um imóvel?",
+          "a": "No canal de registro de imóveis, clique em \"Registrar Imóvel\": preencha rua/avenida, ponto de referência e cor, escolha o bairro e o tipo e envie a foto.",
+          "itens": [
+            "Bairros: Greenville, Brookemere e Horton.",
+            "Tipos: Casa, Apartamento, Comércio, Delegacia, Autódromo ou Outro.",
+            "Foto em anexo (PNG, JPG, JPEG, GIF ou WEBP), até 10MB.",
+            "Bairro e tipo têm 60 segundos para escolher; a foto, 2 minutos."
+          ]
+        },
+        {
+          "q": "Como apago meu imóvel?",
+          "a": "No canal de retirada, clique em \"Deletar um imóvel\" e siga: categoria → imóvel → confirmar. A ação é permanente e também apaga o anúncio público."
+        },
+        {
+          "q": "Quais comandos do Atlas existem?",
+          "a": "O prefixo do Atlas é ; (ponto e vírgula).",
+          "itens": [
+            ";help, ;list, ;search, ;info e ;stats",
+            ";bairros (ou ;neighborhoods) e ;vizinhanca",
+            ";minhasprops, ;status, ;reformar, ;abandonar e ;invadir"
+          ],
+          "nota": "Não existe /bairros: o certo é ;bairros. A lista de tipos aparece só dentro do registro."
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "titulo": "Avaliação da Staff (Review)",
+      "descricao": "Como avaliar a equipe e acompanhar o ranking semanal.",
+      "perguntas": [
+        {
+          "q": "Como avalio um membro da staff?",
+          "a": "No canal de avaliações, clique no botão \"Avaliar equipe\", escolha o membro da staff, dê uma nota de 0 a 10 e escreva o feedback.",
+          "itens": [
+            "Só membros da staff podem ser avaliados.",
+            "O limite é de 10 avaliações por dia.",
+            "Um membro da staff não pode avaliar a si mesmo."
+          ]
+        },
+        {
+          "q": "Onde vejo as estatísticas de alguém?",
+          "a": "Use /stats: mostra média, mediana, melhor e pior nota e as últimas avaliações."
+        },
+        {
+          "q": "O que é o ranking semanal?",
+          "a": "É o Top 3 da staff com a melhor média da semana, recalculado automaticamente e enviado no canal de logs."
+        },
+        {
+          "q": "O que acontece com a minha avaliação?",
+          "a": "Ela é salva no sistema, entra na média da staff avaliada e no ranking semanal. A equipe acompanha os resultados pelos logs."
+        }
+      ]
+    },
+    {
+      "id": "warn",
+      "titulo": "Advertências (Warn)",
+      "descricao": "Os 3 níveis de advertência e suas consequências.",
+      "perguntas": [
+        {
+          "q": "Como funciona o sistema de advertências?",
+          "a": "O HostVille Warn • BOT trabalha com 3 níveis progressivos e aplica o cargo automaticamente.",
+          "itens": [
+            "1º warn: cargo WARN 1.",
+            "2º warn: cargo WARN 2 e DM de alerta.",
+            "3º warn: cargo WARN 3, DM e banimento automático."
+          ]
+        },
+        {
+          "q": "Isso é a mesma coisa que /warn do HostVille • BOT?",
+          "a": "Não. O HostVille • BOT registra avisos com /warn, /warnings e /clearwarns, e nenhuma punição é automática por acúmulo. O HostVille Warn • BOT aplica cargos e banimento no terceiro warn."
+        },
+        {
+          "q": "A staff pode remover uma advertência?",
+          "a": "Sim. /removewarn remove a última advertência e reverte o cargo. A remoção fica registrada no histórico e nos logs."
+        },
+        {
+          "q": "Como consulto o histórico de alguém?",
+          "a": "A staff usa /warnstats para ver todos os warns, o nível atual e o status do usuário."
+        },
+        {
+          "q": "Achei a advertência injusta. O que faço?",
+          "a": "Abra um ticket de Suporte com provas (prints, vídeo, testemunhas). Não discuta a punição no chat público."
+        }
+      ]
+    },
+    {
+      "id": "insight",
+      "titulo": "Sugestões (Insight)",
+      "descricao": "Como enviar, votar e acompanhar sugestões.",
+      "perguntas": [
+        {
+          "q": "Como envio uma sugestão?",
+          "a": "No canal de envio, clique no botão de sugestão ou use !sugerir <texto>. Para escolher a categoria, use !sugerircategoria <cat> <texto>.",
+          "itens": [
+            "As categorias aparecem com !categorias.",
+            "Categorias atuais: Geral, Bot, Servidor, Eventos, Canais, Cargos, Diversão e Conteúdo."
+          ]
+        },
+        {
+          "q": "Como voto em uma sugestão?",
+          "a": "Reaja com 👍 ou 👎 na mensagem da sugestão, ou use !votar <id> <up/down>. Cada usuário vota uma vez por sugestão."
+        },
+        {
+          "q": "Quem aprova as sugestões?",
+          "a": "A staff aprovadora analisa no canal de aprovação e decide entre Aprovar, Rejeitar ou Em Análise, com um motivo."
+        },
+        {
+          "q": "Onde vejo as melhores sugestões?",
+          "a": "Use !top para o Top 10 mais votadas e !stats para os números gerais do sistema."
+        },
+        {
+          "q": "Minha sugestão foi rejeitada. Posso enviar de novo?",
+          "a": "Sim, mas evite repetir a mesma ideia sem mudanças. Leia o motivo da rejeição e melhore a proposta."
+        }
+      ]
+    },
+    {
+      "id": "bot",
+      "titulo": "Bot & Moderação",
+      "descricao": "Avisos, silenciamentos, filtros e comandos do HostVille • BOT.",
+      "perguntas": [
+        {
+          "q": "Fui silenciado por spam. Por quê?",
+          "a": "Mais de 5 mensagens em 5 segundos gera silenciamento automático de 60 segundos. Se você acha que foi engano, abra um ticket de Suporte."
+        },
+        {
+          "q": "Minha mensagem foi apagada. O que aconteceu?",
+          "a": "O filtro pode ter barrado uma palavra ofensiva, um convite de Discord ou um link não permitido. A staff recebe o registro no canal de logs.",
+          "itens": [
+            "O filtro padrão tem 196 palavras e a staff pode adicionar ou remover com /filter.",
+            "Convites de Discord são apagados; hoje nenhum domínio específico está bloqueado."
+          ]
+        },
+        {
+          "q": "Como funcionam os avisos?",
+          "a": "A staff aplica com /warn, consulta com /warnings e limpa com /clearwarns. O motivo é obrigatório.",
+          "nota": "Avisos acumulados podem gerar restrições a critério da staff. O bot não pune sozinho por acúmulo de avisos."
+        },
+        {
+          "q": "Quais punições existem?",
+          "a": "Advertência, kick e banimento, conforme as regras do servidor. No bot:",
+          "itens": [
+            "/timeout — silencia de 1 a 40320 minutos (28 dias).",
+            "/kick — expulsa do servidor.",
+            "/ban — bane do servidor.",
+            "/purge — apaga de 1 a 100 mensagens."
+          ]
+        },
+        {
+          "q": "O que fazem /lock, /unlock e /slowmode?",
+          "a": "/lock tranca o canal atual, /unlock destranca e /slowmode ajusta o modo lento. Exigem permissões de gerenciamento de canais/cargos.",
+          "nota": "Canais trancados podem ter prazo automático de 4h, dependendo da configuração."
+        },
+        {
+          "q": "O que são /case e /ban-info?",
+          "a": "/case lista os casos do log de moderação. /ban-info mostra o estado de banimento de um usuário.",
+          "nota": "Ambos exigem a permissão Moderar Membros."
+        },
+        {
+          "q": "O que é a enquete automática (/poll)?",
+          "a": "/poll configura a enquete automática do servidor. É um comando de administração."
+        },
+        {
+          "q": "Para que serve o /setup?",
+          "a": "É a configuração guiada do servidor: canais, cargos e sistemas em um fluxo passo a passo. Só administradores podem usar."
+        },
+        {
+          "q": "Onde vejo todos os comandos?",
+          "a": "Na aba Comandos desta página ou com /help no Discord. Prefixos: / no HostVille • BOT, Review e Warn; $ no Ascend; ; no Atlas; ' no Vehix; ! no Insight.",
+          "nota": "Se um comando não funcionar, confira o prefixo e se o bot está online."
+        }
+      ]
+    }
+  ]
+}

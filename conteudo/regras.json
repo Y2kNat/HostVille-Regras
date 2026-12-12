@@ -1,0 +1,483 @@
+{
+  "meta": {
+    "titulo": "Regras Oficiais",
+    "subtitulo": "HostVille GVRP · Greenville Roleplay",
+    "resumo": "As regras que valem no servidor, do trânsito ao roleplay. Leia antes de jogar.",
+    "punicoes": [
+      "Advertência",
+      "Kick",
+      "Banimento"
+    ],
+    "avisoPunicao": "O descumprimento das regras poderá resultar em advertência, kick ou banimento. As punições variam conforme gravidade, reincidência e impacto no RP.",
+    "atualizado": "Documento oficial da comunidade"
+  },
+  "secoes": [
+    {
+      "id": "transito",
+      "titulo": "Regras de Trânsito",
+      "resumo": "Direção, limites de velocidade e o que é considerado direção Anti-RP.",
+      "blocos": [
+        {
+          "tipo": "lista",
+          "titulo": "Limites de velocidade",
+          "itens": [
+            "Máx. 85 MPH — vias de mão dupla",
+            "Máx. 55 MPH — vias urbanas e mão única",
+            "Sem limite em Highway (isso não impede abordagem policial)"
+          ]
+        },
+        {
+          "tipo": "lista",
+          "titulo": "Respeite",
+          "itens": [
+            "Semáforos",
+            "Placas",
+            "Preferência",
+            "Faixas e retornos"
+          ]
+        },
+        {
+          "tipo": "lista",
+          "titulo": "Uso de seta obrigatório",
+          "itens": [
+            "Conversões",
+            "Troca de faixa",
+            "Entrada em propriedades"
+          ]
+        },
+        {
+          "tipo": "destaque",
+          "texto": "STOP significa parada total."
+        },
+        {
+          "tipo": "proibido",
+          "titulo": "Direção Anti-RP",
+          "descricao": "Exemplos:",
+          "itens": [
+            "Dirigir em alta velocidade dentro de bairros sem motivo",
+            "Subir escadas, calçadas ou áreas impróprias",
+            "Fazer perseguições destruindo tudo sem contexto",
+            "Colidir repetidamente para forçar RP"
+          ],
+          "rotulo": "Exemplos"
+        },
+        {
+          "tipo": "alerta",
+          "titulo": "Acidentes possuem consequência",
+          "texto": "Caso haja colisão significativa, os envolvidos devem interpretar danos de forma coerente."
+        }
+      ]
+    },
+    {
+      "id": "leis-gerais",
+      "titulo": "Leis Gerais",
+      "resumo": "Conduta, registro de personagem e sistema de avisos.",
+      "blocos": [
+        {
+          "tipo": "proibido",
+          "titulo": "Proibido",
+          "itens": [
+            "Desrespeitar Staff, Fundadores ou Administração",
+            "Explorar falhas do servidor",
+            "Usar bugs para vantagem",
+            "Compartilhar contas"
+          ],
+          "rotulo": "Proibido"
+        },
+        {
+          "tipo": "texto",
+          "texto": "Não cause caos em áreas públicas sem desenvolvimento prévio. Respeite o RP dos demais."
+        },
+        {
+          "tipo": "lista",
+          "titulo": "Registro",
+          "itens": [
+            "Novo personagem deve citar 2 regras do servidor.",
+            "Ticket inicial permanece aberto por 1 dia."
+          ]
+        },
+        {
+          "tipo": "alerta",
+          "titulo": "Sistema de Avisos",
+          "texto": "3 avisos podem gerar restrições temporárias ou punições maiores."
+        }
+      ]
+    },
+    {
+      "id": "roleplay",
+      "titulo": "Roleplay (RP)",
+      "resumo": "O que todo personagem precisa e os comportamentos proibidos em cena.",
+      "blocos": [
+        {
+          "tipo": "lista",
+          "titulo": "Todo personagem deve possuir",
+          "itens": [
+            "Nome",
+            "História",
+            "Profissão",
+            "Personalidade",
+            "Objetivos coerentes"
+          ]
+        },
+        {
+          "tipo": "proibido",
+          "titulo": "Meta-Gaming (MG)",
+          "descricao": "Usar informações externas.",
+          "itens": [
+            "Discord",
+            "Lives",
+            "Conversas privadas",
+            "Informações OOC"
+          ],
+          "rodape": "Não utilize informações obtidas por stream sniping.",
+          "sigla": "MG",
+          "status": "Proibido",
+          "rotulo": "Exemplos"
+        },
+        {
+          "tipo": "proibido",
+          "titulo": "Power-Gaming (PG)",
+          "descricao": "Forçar ações sem reação.",
+          "itens": [
+            "\"Derruba e algema instantaneamente\"",
+            "Resistência irreal",
+            "Ações impossíveis"
+          ],
+          "rodape": "Toda ação relevante deve permitir resposta.",
+          "sigla": "PG",
+          "status": "Proibido",
+          "rotulo": "Exemplos"
+        },
+        {
+          "tipo": "proibido",
+          "titulo": "Fail RP",
+          "descricao": "Quebrar lógica ou coerência.",
+          "itens": [
+            "Esquecer ferimentos graves",
+            "Trocar totalmente a personalidade sem justificativa",
+            "Ignorar consequências"
+          ],
+          "sigla": "FAIL RP",
+          "status": "Proibido",
+          "rotulo": "Exemplos"
+        },
+        {
+          "tipo": "proibido",
+          "titulo": "Anti-RP",
+          "descricao": "Qualquer ação feita apenas para atrapalhar.",
+          "itens": [
+            "Entrar em cenas para bagunçar",
+            "Interromper RP sem motivo",
+            "Criar caos repetidamente"
+          ],
+          "sigla": "ANTI-RP",
+          "status": "Proibido",
+          "rotulo": "Exemplos"
+        },
+        {
+          "tipo": "proibido",
+          "titulo": "Combat Log (CL)",
+          "descricao": "Sair para evitar consequências. Inclui:",
+          "itens": [
+            "Abordagens",
+            "Prisões",
+            "Perseguições",
+            "Investigações",
+            "Ferimentos"
+          ],
+          "rodape": "Tempo recomendado de reconexão: mínimo de 5 minutos ou aguardar decisão da equipe.",
+          "sigla": "CL",
+          "status": "Proibido",
+          "rotulo": "Inclui"
+        },
+        {
+          "tipo": "alerta",
+          "titulo": "Fear RP — obrigatório",
+          "texto": "Seu personagem valoriza sua vida.",
+          "itens": [
+            "Não desafiar armas sem vantagem plausível",
+            "Não agir como personagem invencível"
+          ],
+          "sigla": "FEAR RP",
+          "status": "Obrigatório",
+          "rotulo": "Conduta esperada"
+        },
+        {
+          "tipo": "proibido",
+          "titulo": "No Value of Life (NVL)",
+          "itens": [
+            "1 pessoa contra vários armados",
+            "Fugir ignorando risco extremo",
+            "Continuar confronto após incapacitação"
+          ],
+          "sigla": "NVL",
+          "status": "Proibido",
+          "rotulo": "Exemplos"
+        },
+        {
+          "tipo": "proibido",
+          "titulo": "RDM / FK",
+          "descricao": "Proibido matar ou iniciar violência sem motivo. Toda agressão deve ter:",
+          "itens": [
+            "Desenvolvimento",
+            "Motivo",
+            "Interação"
+          ],
+          "rodape": "Discussões OOC nunca justificam violência.",
+          "sigla": "RDM/FK",
+          "status": "Proibido",
+          "rotulo": "Toda agressão deve ter"
+        },
+        {
+          "tipo": "proibido",
+          "titulo": "VDM",
+          "descricao": "Veículos não são armas.",
+          "rodape": "Exceções: situação extremamente justificável em RP ou acidente legítimo.",
+          "sigla": "VDM",
+          "status": "Proibido"
+        }
+      ]
+    },
+    {
+      "id": "ferimentos",
+      "titulo": "Sistema de Ferimentos",
+      "resumo": "Como interpretar danos depois de acidentes graves e após a morte.",
+      "blocos": [
+        {
+          "tipo": "lista",
+          "titulo": "Após acidentes graves",
+          "itens": [
+            "Interprete dores",
+            "Evite correr normalmente",
+            "Aguarde atendimento quando necessário"
+          ]
+        },
+        {
+          "tipo": "lista",
+          "titulo": "Após morte",
+          "itens": [
+            "Aguarde mínimo 3 minutos",
+            "Não retornar imediatamente ao local"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safe-zone",
+      "titulo": "Safe Zone (SZ)",
+      "resumo": "Onde o RP de conflito não acontece, salvo eventos autorizados.",
+      "blocos": [
+        {
+          "tipo": "lista",
+          "titulo": "Locais seguros",
+          "itens": [
+            "Spawn"
+          ]
+        },
+        {
+          "tipo": "proibido",
+          "titulo": "Proibido na Safe Zone",
+          "itens": [
+            "Ameaças",
+            "Sequestros",
+            "Brigas",
+            "Causar tumulto"
+          ],
+          "rodape": "Salvo eventos autorizados.",
+          "rotulo": "Proibido"
+        }
+      ]
+    },
+    {
+      "id": "policia",
+      "titulo": "Regras Policiais",
+      "resumo": "O que a polícia pode e não pode fazer em abordagens, prisões e perseguições.",
+      "blocos": [
+        {
+          "tipo": "lista",
+          "itens": [
+            "Prisão exige motivo em RP.",
+            "Não prender apenas por suspeita.",
+            "Leitura de direitos recomendada.",
+            "Abordagens devem ser proporcionais, a fim de evitar execuções sem razão."
+          ]
+        },
+        {
+          "tipo": "lista",
+          "titulo": "Perseguições",
+          "itens": [
+            "Não podem durar indefinidamente.",
+            "Colisões propositalmente excessivas serão analisadas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trabalho-economia",
+      "titulo": "Trabalho e Economia",
+      "resumo": "Limites de trabalho, veículos, empresas, moradia e economia Anti-RP.",
+      "blocos": [
+        {
+          "tipo": "destaque",
+          "texto": "1 trabalho por sessão."
+        },
+        {
+          "tipo": "lista",
+          "titulo": "Veículos",
+          "itens": [
+            "Limite inicial: $80.000",
+            "Máximo: 3 pessoais"
+          ]
+        },
+        {
+          "tipo": "lista",
+          "titulo": "Empresas",
+          "itens": [
+            "Máx. 3 veículos por funcionário"
+          ]
+        },
+        {
+          "tipo": "lista",
+          "titulo": "Moradia",
+          "itens": [
+            "Registro obrigatório"
+          ]
+        },
+        {
+          "tipo": "proibido",
+          "titulo": "Economia Anti-RP",
+          "itens": [
+            "Doações absurdas",
+            "Transferências sem contexto",
+            "Criar riqueza artificial"
+          ],
+          "rotulo": "Exemplos"
+        }
+      ]
+    },
+    {
+      "id": "comunicacao",
+      "titulo": "Comunicação",
+      "resumo": "Como falar dentro e fora do personagem.",
+      "blocos": [
+        {
+          "tipo": "texto",
+          "texto": "Respeito obrigatório. Call recomendada."
+        },
+        {
+          "tipo": "lista",
+          "titulo": "Fora do RP: use //",
+          "itens": [
+            "Exemplo: // Caiu minha internet"
+          ]
+        },
+        {
+          "tipo": "lista",
+          "titulo": "Ações: use *",
+          "itens": [
+            "Exemplo: *Toma banho"
+          ]
+        },
+        {
+          "tipo": "proibido",
+          "titulo": "Flood",
+          "itens": [
+            "Mensagens repetidas ou poluição visual"
+          ],
+          "rotulo": "Exemplos"
+        }
+      ]
+    },
+    {
+      "id": "provas-e-denuncias",
+      "titulo": "Provas e Denúncias",
+      "resumo": "O que uma denúncia precisa ter para ser levada a sério.",
+      "blocos": [
+        {
+          "tipo": "lista",
+          "titulo": "Toda denúncia deverá conter",
+          "itens": [
+            "Vídeo",
+            "Prints",
+            "Testemunhas"
+          ]
+        },
+        {
+          "tipo": "alerta",
+          "titulo": "Provas editadas",
+          "texto": "Provas editadas podem ser invalidadas."
+        }
+      ]
+    },
+    {
+      "id": "brechas",
+      "titulo": "Brechas / Interpretação",
+      "resumo": "Como a equipe avalia o que não está escrito.",
+      "blocos": [
+        {
+          "tipo": "texto",
+          "texto": "Toda ação não prevista será analisada pela equipe com base em:"
+        },
+        {
+          "tipo": "lista",
+          "ordenado": true,
+          "itens": [
+            "Bom senso",
+            "Equilíbrio",
+            "Realismo",
+            "Imersão"
+          ]
+        },
+        {
+          "tipo": "destaque",
+          "texto": "\"Tecnicamente não estava escrito\" não invalida punição."
+        }
+      ]
+    },
+    {
+      "id": "glossario",
+      "titulo": "Glossário de Siglas",
+      "resumo": "O que significam as siglas usadas nas regras e no RP.",
+      "blocos": [
+        {
+          "tipo": "lista",
+          "itens": [
+            "RP (Roleplay) — interpretar um personagem dentro da história do servidor.",
+            "IC (In Character) — tudo o que acontece dentro do personagem e da história.",
+            "OOC (Out of Character) — conversa fora do personagem, sobre o jogo ou a vida real.",
+            "MG (Meta-Gaming) — usar informações de fora do jogo (Discord, lives, conversas privadas) dentro do RP.",
+            "PG (Power-Gaming) — forçar ações sem dar chance de reação ao outro personagem.",
+            "Fail RP — quebrar a lógica ou a coerência do personagem e da cena.",
+            "Anti-RP — agir apenas para atrapalhar o RP dos outros.",
+            "CL (Combat Log) — sair do jogo para evitar as consequências de uma ação (abordagem, prisão, perseguição, ferimento).",
+            "Fear RP — obrigação de valorizar a vida do personagem diante de risco real.",
+            "NVL (No Value of Life) — ignorar o risco de morte, agindo como se fosse invencível.",
+            "RDM / FK — matar ou iniciar violência sem desenvolvimento, motivo e interação.",
+            "VDM (Vehicle Deathmatch) — usar o veículo como arma sem justificativa em RP.",
+            "SZ (Safe Zone) — área segura onde não acontece RP de conflito, salvo eventos autorizados."
+          ]
+        },
+        {
+          "tipo": "alerta",
+          "titulo": "Sigla não é desculpa",
+          "texto": "Não conhecer uma sigla não isenta ninguém das regras. Dúvidas podem ser tiradas em um ticket de Dúvidas no Discord."
+        }
+      ]
+    },
+    {
+      "id": "lembrete-final",
+      "titulo": "Lembrete Final",
+      "resumo": "O espírito das regras.",
+      "blocos": [
+        {
+          "tipo": "texto",
+          "texto": "O objetivo do HostVille não é vencer cenas. O objetivo é criar histórias."
+        },
+        {
+          "tipo": "destaque",
+          "texto": "Ganhar uma situação quebrando o RP será considerado derrota de interpretação."
+        }
+      ]
+    }
+  ]
+}

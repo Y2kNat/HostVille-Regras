@@ -1,0 +1,674 @@
+{
+  "meta": {
+    "titulo": "Comandos",
+    "subtitulo": "Cada bot tem o seu prefixo",
+    "resumo": "Guia rápido dos comandos do HostVille • BOT, Ascend, Vehix e Atlas. Nomes exatos, sem inventar."
+  },
+  "bots": [
+    {
+      "id": "hostville",
+      "nome": "HostVille • BOT",
+      "prefixo": "/",
+      "descricao": "IA, tickets, moderação e configuração do servidor.",
+      "grupos": [
+        {
+          "titulo": "Informação",
+          "comandos": [
+            {
+              "nome": "/ping",
+              "descricao": "Verifica a latência do bot."
+            },
+            {
+              "nome": "/help",
+              "descricao": "Mostra a lista de comandos."
+            },
+            {
+              "nome": "/avatar",
+              "descricao": "Mostra o avatar de um usuário."
+            },
+            {
+              "nome": "/serverinfo",
+              "descricao": "Mostra informações do servidor."
+            },
+            {
+              "nome": "/userinfo",
+              "descricao": "Mostra informações de um usuário."
+            }
+          ]
+        },
+        {
+          "titulo": "Moderação",
+          "comandos": [
+            {
+              "nome": "/warn",
+              "descricao": "Aplica um aviso. Motivo obrigatório. (Staff)"
+            },
+            {
+              "nome": "/warnings",
+              "descricao": "Lista os avisos de um usuário. (Staff)"
+            },
+            {
+              "nome": "/clearwarns",
+              "descricao": "Remove todos os avisos de um usuário. (Staff)"
+            },
+            {
+              "nome": "/timeout",
+              "descricao": "Silencia por 1 a 40320 minutos. (Moderar Membros)"
+            },
+            {
+              "nome": "/kick",
+              "descricao": "Expulsa um membro. (Expulsar Membros)"
+            },
+            {
+              "nome": "/ban",
+              "descricao": "Bane um usuário. (Banir Membros)"
+            },
+            {
+              "nome": "/purge",
+              "descricao": "Apaga de 1 a 100 mensagens. (Gerenciar Mensagens)"
+            },
+            {
+              "nome": "/lock",
+              "descricao": "Tranca o canal atual. (Gerenciar Cargos)"
+            },
+            {
+              "nome": "/unlock",
+              "descricao": "Destranca o canal atual. (Gerenciar Cargos)"
+            },
+            {
+              "nome": "/slowmode",
+              "descricao": "Ajusta o modo lento do canal. (Gerenciar Canais)"
+            },
+            {
+              "nome": "/case",
+              "descricao": "Lista os casos do log de moderação. (Moderar Membros)"
+            },
+            {
+              "nome": "/ban-info",
+              "descricao": "Mostra o estado de banimento de um usuário. (Moderar Membros)"
+            }
+          ]
+        },
+        {
+          "titulo": "Tickets",
+          "comandos": [
+            {
+              "nome": "/ticket",
+              "descricao": "Abre um ticket no canal atual."
+            },
+            {
+              "nome": "/close",
+              "descricao": "Fecha o ticket do canal atual, com motivo opcional."
+            },
+            {
+              "nome": "/adicionar",
+              "descricao": "Adiciona alguém ao ticket. Tipo 1: ver e ler. Tipo 2: ver, ler e escrever."
+            },
+            {
+              "nome": "/ai-ticket",
+              "descricao": "Liga, desliga ou mostra o status da IA no ticket atual."
+            },
+            {
+              "nome": "/ticket-setup",
+              "descricao": "Cria o painel de atendimento com botões. (Admin)"
+            },
+            {
+              "nome": "/ticket-config",
+              "descricao": "Conecta o servidor principal ao da staff. (Admin)"
+            },
+            {
+              "nome": "/userticket",
+              "descricao": "Abre um ticket para outro usuário, no tipo escolhido. (Staff)"
+            },
+            {
+              "nome": "/transcript",
+              "descricao": "Liga, desliga ou consulta a transcrição em PDF do ticket. (Staff)"
+            }
+          ]
+        },
+        {
+          "titulo": "Configuração",
+          "comandos": [
+            {
+              "nome": "/filter",
+              "descricao": "Gerencia palavras ofensivas customizadas. (Admin)"
+            },
+            {
+              "nome": "/linksettings",
+              "descricao": "Configura o filtro anti-link. (Admin)"
+            },
+            {
+              "nome": "/autointeraction",
+              "descricao": "Liga ou desliga as interações automáticas. (Admin)"
+            },
+            {
+              "nome": "/maintenance",
+              "descricao": "Liga ou desliga a manutenção, com motivo opcional. (Admin)"
+            },
+            {
+              "nome": "/modtest",
+              "descricao": "Testa um texto no filtro sem apagar nada nem dar aviso. (Admin)"
+            },
+            {
+              "nome": "/adm",
+              "descricao": "Abre o painel administrativo por senha."
+            },
+            {
+              "nome": "/private",
+              "descricao": "Envia uma mensagem da staff para um usuário, por senha."
+            },
+            {
+              "nome": "/report",
+              "descricao": "Gera e envia o relatório de estatísticas para a staff, por senha."
+            },
+            {
+              "nome": "/setup",
+              "descricao": "Configuração guiada do servidor. (Admin)"
+            },
+            {
+              "nome": "/poll",
+              "descricao": "Configura a enquete automática. (Admin)"
+            }
+          ]
+        }
+      ],
+      "naoExiste": [
+        "/ticketconfig → o certo é /ticket-config",
+        "/ticketsetup → o certo é /ticket-setup"
+      ]
+    },
+    {
+      "id": "ascend",
+      "nome": "Ascend",
+      "prefixo": "$",
+      "descricao": "Sessões, tiers e ranking do RP.",
+      "grupos": [
+        {
+          "titulo": "Todos os membros",
+          "comandos": [
+            {
+              "nome": "$ping",
+              "descricao": "Latência do bot."
+            },
+            {
+              "nome": "$tier",
+              "descricao": "Mostra seu tier (ou o de um usuário marcado)."
+            },
+            {
+              "nome": "$sessoes",
+              "descricao": "Mostra suas sessões."
+            },
+            {
+              "nome": "$ranking",
+              "descricao": "Ranking de sessões."
+            },
+            {
+              "nome": "$top",
+              "descricao": "Atalho para o ranking."
+            },
+            {
+              "nome": "$link",
+              "descricao": "Pede o link da sessão (vai na DM)."
+            },
+            {
+              "nome": "$info",
+              "descricao": "Informações do sistema."
+            },
+            {
+              "nome": "$help",
+              "descricao": "Lista de comandos (alias $ajuda)."
+            },
+            {
+              "nome": "/mytier",
+              "descricao": "Seu tier, progresso, ranking e cooldown."
+            }
+          ]
+        },
+        {
+          "titulo": "Só o dono",
+          "comandos": [
+            {
+              "nome": "$backup",
+              "descricao": "Backup dos dados do Ascend."
+            },
+            {
+              "nome": "/config",
+              "descricao": "Configuração do sistema."
+            },
+            {
+              "nome": "/acess",
+              "descricao": "Gestão de acesso."
+            }
+          ]
+        }
+      ],
+      "naoExiste": [
+        "/tier, /sessoes, /ranking → use com $",
+        "Prefixo ! não existe no Ascend"
+      ]
+    },
+    {
+      "id": "vehix",
+      "nome": "Vehix",
+      "prefixo": "'",
+      "descricao": "Registro e consulta de veículos.",
+      "grupos": [
+        {
+          "titulo": "Todos os membros",
+          "comandos": [
+            {
+              "nome": "'help",
+              "descricao": "Lista de comandos (aliases 'ajuda e 'comandos)."
+            },
+            {
+              "nome": "'listar",
+              "descricao": "Lista veículos (alias 'listvehicles)."
+            },
+            {
+              "nome": "'buscar",
+              "descricao": "Busca veículo (alias 'searchvehicle)."
+            },
+            {
+              "nome": "'stats",
+              "descricao": "Estatísticas (alias 'estatisticas)."
+            }
+          ]
+        },
+        {
+          "titulo": "Administração",
+          "comandos": [
+            {
+              "nome": "'deletar",
+              "descricao": "Remove um veículo (alias 'remover)."
+            },
+            {
+              "nome": "'repost",
+              "descricao": "Reenvia o anúncio do veículo."
+            },
+            {
+              "nome": "'restaurar",
+              "descricao": "Restaura um veículo (alias 'restore)."
+            },
+            {
+              "nome": "'verify",
+              "descricao": "Verificação de veículos."
+            },
+            {
+              "nome": "'bloquear",
+              "descricao": "Bloqueia uma placa."
+            },
+            {
+              "nome": "'desbloquear",
+              "descricao": "Desbloqueia uma placa."
+            },
+            {
+              "nome": "'bloqueadas",
+              "descricao": "Lista as placas bloqueadas."
+            },
+            {
+              "nome": "'limpar",
+              "descricao": "Limpeza de registros."
+            },
+            {
+              "nome": "'exportar",
+              "descricao": "Exporta os dados."
+            },
+            {
+              "nome": "'backup",
+              "descricao": "Backup dos dados."
+            },
+            {
+              "nome": "'anunciar",
+              "descricao": "Envia um anúncio para o canal."
+            },
+            {
+              "nome": "'sandbox",
+              "descricao": "Ambiente de teste (alias 'arena)."
+            }
+          ]
+        },
+        {
+          "titulo": "Slash (só owner)",
+          "comandos": [
+            {
+              "nome": "/register",
+              "descricao": "Registro administrativo de veículo."
+            },
+            {
+              "nome": "/registered",
+              "descricao": "Consulta de registrados."
+            },
+            {
+              "nome": "/workcars",
+              "descricao": "Gestão de veículos de trabalho."
+            }
+          ]
+        }
+      ],
+      "naoExiste": [
+        "/registrar-veiculo, /veiculo → o registro é pelo botão do painel",
+        "Não existe lista fixa de categorias, modelos ou cores: esses campos são texto livre"
+      ]
+    },
+    {
+      "id": "atlas",
+      "nome": "Atlas",
+      "prefixo": ";",
+      "descricao": "Registro e consulta de imóveis.",
+      "grupos": [
+        {
+          "titulo": "Todos os membros",
+          "comandos": [
+            {
+              "nome": ";help",
+              "descricao": "Lista de comandos."
+            },
+            {
+              "nome": ";list",
+              "descricao": "Lista os imóveis."
+            },
+            {
+              "nome": ";search",
+              "descricao": "Busca imóveis."
+            },
+            {
+              "nome": ";info",
+              "descricao": "Detalhes de um imóvel."
+            },
+            {
+              "nome": ";stats",
+              "descricao": "Estatísticas do sistema."
+            },
+            {
+              "nome": ";neighborhoods",
+              "descricao": "Lista os bairros (alias ;bairros)."
+            },
+            {
+              "nome": ";vizinhanca",
+              "descricao": "Informações da vizinhança."
+            },
+            {
+              "nome": ";minhasprops",
+              "descricao": "Seus imóveis."
+            },
+            {
+              "nome": ";status",
+              "descricao": "Status de um imóvel."
+            },
+            {
+              "nome": ";reformar",
+              "descricao": "Inicia uma reforma."
+            },
+            {
+              "nome": ";abandonar",
+              "descricao": "Abandona um imóvel."
+            },
+            {
+              "nome": ";invadir",
+              "descricao": "Tenta invadir um imóvel."
+            },
+            {
+              "nome": ";gangue",
+              "descricao": "Cria ou vincula uma gangue."
+            },
+            {
+              "nome": ";policia",
+              "descricao": "Ações policiais sobre imóveis."
+            },
+            {
+              "nome": ";interditar",
+              "descricao": "Interdita um imóvel. (Polícia)"
+            },
+            {
+              "nome": ";investigar",
+              "descricao": "Investiga um imóvel. (Polícia)"
+            },
+            {
+              "nome": ";liberar",
+              "descricao": "Libera um imóvel. (Polícia)"
+            }
+          ]
+        },
+        {
+          "titulo": "Só o dono do servidor",
+          "comandos": [
+            {
+              "nome": "/houseregister",
+              "descricao": "Configura o registro de imóveis."
+            },
+            {
+              "nome": "/housechannel",
+              "descricao": "Configura os canais de imóveis."
+            },
+            {
+              "nome": ";delete",
+              "descricao": "Deleta um imóvel."
+            },
+            {
+              "nome": ";backup",
+              "descricao": "Backup dos dados."
+            },
+            {
+              "nome": ";export",
+              "descricao": "Exporta os dados."
+            }
+          ]
+        }
+      ],
+      "naoExiste": [
+        "/bairros → use ;bairros",
+        "/tipos → não existe: a lista aparece dentro do registro",
+        "/registrar, /imovel, /house → não existem"
+      ]
+    },
+    {
+      "id": "review",
+      "nome": "HostVille Review • BOT",
+      "prefixo": "/",
+      "descricao": "Avaliação da staff pela comunidade, com notas, estatísticas e ranking semanal.",
+      "grupos": [
+        {
+          "titulo": "Avaliação (botão)",
+          "comandos": [
+            {
+              "nome": "Avaliar equipe",
+              "descricao": "Abre o menu: escolha o membro da staff, dê uma nota de 0 a 10 e escreva o feedback."
+            }
+          ]
+        },
+        {
+          "titulo": "Consultas",
+          "comandos": [
+            {
+              "nome": "/stats",
+              "descricao": "Estatísticas de avaliações: média, mediana, melhor e pior nota."
+            },
+            {
+              "nome": "/ranking",
+              "descricao": "Ranking semanal da staff (Top 3 por média)."
+            }
+          ]
+        },
+        {
+          "titulo": "Moderação",
+          "comandos": [
+            {
+              "nome": "/clear",
+              "descricao": "Limpa mensagens de um usuário, com limite configurável. (Staff)"
+            },
+            {
+              "nome": "/clearall",
+              "descricao": "Limpa o canal inteiro, até 500 mensagens, ignorando fixadas. (Staff)"
+            }
+          ]
+        }
+      ],
+      "naoExiste": [
+        "Não existe comando para avaliar por texto solto: a avaliação é pelo botão \"Avaliar equipe\"."
+      ]
+    },
+    {
+      "id": "warn",
+      "nome": "HostVille Warn • BOT",
+      "prefixo": "/",
+      "descricao": "Advertências progressivas em 3 níveis, com cargos automáticos, DM e banimento no terceiro.",
+      "grupos": [
+        {
+          "titulo": "Staff",
+          "comandos": [
+            {
+              "nome": "/addwarn",
+              "descricao": "Aplica uma advertência: usuário, motivo obrigatório e detalhes opcionais."
+            },
+            {
+              "nome": "/removewarn",
+              "descricao": "Remove a última advertência e reverte o cargo correspondente."
+            },
+            {
+              "nome": "/warnstats",
+              "descricao": "Histórico de warns do usuário, com nível atual e status."
+            }
+          ]
+        }
+      ],
+      "naoExiste": [
+        "Não existe /warn nem /aviso: os comandos são /addwarn, /removewarn e /warnstats."
+      ]
+    },
+    {
+      "id": "insight",
+      "nome": "Insight • BOT",
+      "prefixo": "!",
+      "descricao": "Sugestões da comunidade com votação, aprovação pela staff e ranking.",
+      "grupos": [
+        {
+          "titulo": "Sugestões (!)",
+          "comandos": [
+            {
+              "nome": "!sugerir <texto>",
+              "descricao": "Envia uma sugestão na categoria Geral."
+            },
+            {
+              "nome": "!sugerircategoria <cat> <texto>",
+              "descricao": "Envia uma sugestão em uma categoria específica."
+            },
+            {
+              "nome": "!categorias",
+              "descricao": "Lista as categorias disponíveis."
+            },
+            {
+              "nome": "!sugestoes [filtro] [página]",
+              "descricao": "Lista as sugestões. Filtros: pendentes, aprovadas, rejeitadas, analise."
+            },
+            {
+              "nome": "!minhassugestoes",
+              "descricao": "Mostra apenas as suas sugestões."
+            },
+            {
+              "nome": "!info <id>",
+              "descricao": "Mostra os detalhes de uma sugestão."
+            },
+            {
+              "nome": "!votar <id> <up/down>",
+              "descricao": "Vota em uma sugestão (um voto por usuário)."
+            },
+            {
+              "nome": "!top",
+              "descricao": "Top 10 sugestões mais bem votadas."
+            },
+            {
+              "nome": "!stats",
+              "descricao": "Estatísticas gerais do sistema de sugestões."
+            }
+          ]
+        },
+        {
+          "titulo": "Utilidades (!)",
+          "comandos": [
+            {
+              "nome": "!help [página]",
+              "descricao": "Central de ajuda do bot (4 páginas)."
+            },
+            {
+              "nome": "!ping",
+              "descricao": "Latência do bot."
+            },
+            {
+              "nome": "!uptime",
+              "descricao": "Tempo online do bot."
+            },
+            {
+              "nome": "!avatar [@usuário]",
+              "descricao": "Mostra o avatar do usuário."
+            },
+            {
+              "nome": "!userinfo [@usuário]",
+              "descricao": "Informações detalhadas do usuário."
+            },
+            {
+              "nome": "!serverinfo",
+              "descricao": "Informações do servidor."
+            },
+            {
+              "nome": "!invite",
+              "descricao": "Link para convidar o bot."
+            },
+            {
+              "nome": "!clear <quantidade>",
+              "descricao": "Apaga mensagens do canal. (Gerenciar Mensagens)"
+            },
+            {
+              "nome": "!poll <pergunta> | opção1 | opção2...",
+              "descricao": "Cria uma enquete com até 10 opções."
+            },
+            {
+              "nome": "!lembrete <tempo> <texto>",
+              "descricao": "Cria um lembrete pessoal (ex.: 10m Reunião)."
+            },
+            {
+              "nome": "!setup",
+              "descricao": "Guia de configuração do sistema. (Admin)"
+            },
+            {
+              "nome": "!config",
+              "descricao": "Exibe a configuração atual do servidor. (Admin)"
+            }
+          ]
+        },
+        {
+          "titulo": "Slash",
+          "comandos": [
+            {
+              "nome": "/setup",
+              "descricao": "Cria categoria, canais e cargo de aprovador automaticamente. (Admin)"
+            },
+            {
+              "nome": "/categories",
+              "descricao": "Gerencia as categorias de sugestões."
+            },
+            {
+              "nome": "/addcategory",
+              "descricao": "Adiciona uma categoria."
+            },
+            {
+              "nome": "/removecategory",
+              "descricao": "Remove uma categoria."
+            },
+            {
+              "nome": "/report",
+              "descricao": "Gera um relatório do sistema de sugestões."
+            },
+            {
+              "nome": "/support",
+              "descricao": "Canal de suporte do bot."
+            }
+          ]
+        }
+      ],
+      "naoExiste": [
+        "!sugestoes aceita filtro e página: !sugestoes aprovadas 2",
+        "Não existe /sugerir: o envio é por !sugerir ou pelo botão do canal de envio"
+      ]
+    }
+  ]
+}
