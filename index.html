@@ -208,7 +208,6 @@
     .punicao+.punicao::before{content:"·";margin-right:4px;color:var(--text-4)}
     .aviso-punicao{margin:14px 0 0;padding:12px 16px;font-size:14px;color:var(--text-3);background:var(--bg-1);border:1px solid var(--border);border-radius:var(--raio)}
     .aviso-punicao strong{color:var(--text-2);font-weight:500}
-    .rodape-meta{margin:10px 0 0;font-family:var(--mono);font-size:11.5px;color:var(--text-4)}
     .artigo{padding:32px 0;border-bottom:1px solid var(--border)}
     .artigo:last-child{border-bottom:0}
     .artigo-titulo{margin:0 0 6px;font-family:"NunitoSemi","Inter",sans-serif;font-size:24px;line-height:1.33;letter-spacing:-.012em;font-weight:600}
@@ -2417,7 +2416,7 @@
     };
     const renderRegras=()=>{
       const{meta,secoes}=CONTEUDO.regras;
-      const intro=`<div class="meta-regras"><div class="punicoes"><span class="punicoes-rotulo">Punições possíveis:</span>${meta.punicoes.map((p)=>`<span class="punicao">${esc(p)}</span>`).join("")}</div><p class="aviso-punicao"><strong>Atenção:</strong> ${esc(meta.avisoPunicao)}</p><p class="rodape-meta">${esc(meta.atualizado)}</p></div>`;
+      const intro=`<div class="meta-regras"><div class="punicoes"><span class="punicoes-rotulo">Punições possíveis:</span>${meta.punicoes.map((p)=>`<span class="punicao">${esc(p)}</span>`).join("")}</div><p class="aviso-punicao"><strong>Atenção:</strong> ${esc(meta.avisoPunicao)}</p></div>`;
       const artigos=secoes.map((secao)=>{
         const id="regra-"+secao.id;
         indexar("regra",secao.titulo,[secao.resumo,...(secao.blocos||[]).map(textoDoBloco)].join(" "),id,"regras");
