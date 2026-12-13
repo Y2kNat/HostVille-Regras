@@ -225,6 +225,24 @@
     .rotulo-mono{display:inline-block;margin-bottom:6px;padding:1px 6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--text-3);border:1px solid var(--border-2);border-radius:4px}
     .bloco-rotulo{margin:8px 0 0;font-family:var(--mono);font-size:12px;color:var(--text-4)}
     .bloco-descricao{margin:4px 0 0;color:var(--text-3)}
+    .bloco-subtitulo{margin:22px 0 6px;font-size:15px;font-weight:600;color:var(--text)}
+    .tabela-wrap{margin-top:14px;overflow-x:auto;border:1px solid var(--border);border-radius:var(--raio);background:var(--bg-1)}
+    .bloco-tabela{width:100%;border-collapse:collapse;font-size:13.5px;min-width:460px}
+    .bloco-tabela th,.bloco-tabela td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+    .bloco-tabela thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-4);font-weight:500;background:var(--bg-2)}
+    .bloco-tabela tbody th{font-weight:500;color:var(--text);white-space:nowrap}
+    .bloco-tabela td{color:var(--text-3)}
+    .bloco-tabela tr:last-child th,.bloco-tabela tr:last-child td{border-bottom:0}
+    .termos-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--raio);background:var(--bg-1)}
+    .termos-intro-texto{min-width:0;max-width:62ch}
+    .termos-intro-texto p{margin:0;color:var(--text-3);font-size:13.5px}
+    .termos-intro-titulo{margin-bottom:4px!important;color:var(--text)!important}
+    .termos-pdf{flex:none;text-decoration:none}
+    .termo-secao{margin-top:26px;padding-top:22px;border-top:1px solid var(--border)}
+    .termo-secao:first-of-type{border-top:0;padding-top:0}
+    .termo-titulo{display:flex;align-items:baseline;gap:10px;margin:0;font-size:17px;font-weight:600;color:var(--text)}
+    .termo-numero{font-family:var(--mono);font-size:11.5px;font-weight:400;letter-spacing:.06em;color:var(--text-4)}
+    .termos-nota{margin:26px 0 0;font-family:var(--mono);font-size:11px;color:var(--text-4)}
     .bloco-rodape{margin:8px 0 0;font-size:14px;color:var(--text-3)}
     .bot-artigo{padding:32px 0;border-bottom:1px solid var(--border)}
     .bot-cabecalho{display:flex;gap:14px;align-items:flex-start}
@@ -649,6 +667,7 @@
           <section class="painel" id="painel-regras" role="tabpanel" aria-labelledby="barra-aba-regras" hidden></section>
           <section class="painel" id="painel-comandos" role="tabpanel" aria-labelledby="barra-aba-comandos" hidden></section>
           <section class="painel" id="painel-ajuda" role="tabpanel" aria-labelledby="barra-aba-ajuda" hidden></section>
+          <section class="painel" id="painel-termos" role="tabpanel" aria-labelledby="barra-aba-termos" hidden></section>
         </main>
 
         <nav class="paginas" id="paginas" aria-label="Navegação entre seções"></nav>
@@ -676,6 +695,10 @@
     <button type="button" role="tab" id="barra-aba-ajuda" data-aba="ajuda" aria-controls="painel-ajuda" aria-selected="false" tabindex="-1">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       <span>Ajuda</span>
+    </button>
+    <button type="button" role="tab" id="barra-aba-termos" data-aba="termos" aria-controls="painel-termos" aria-selected="false" tabindex="-1">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>Termos</span>
     </button>
     </div>
     <button type="button" id="btn-ia-mobile" aria-label="Converse com a IA">
@@ -2290,6 +2313,619 @@
         ]
       }
     ]
+  },
+  termos: {
+      "meta": {
+        "titulo": "Termos de Uso",
+        "subtitulo": "HostVille • BOT",
+        "resumo": "Termos de Uso e Política de Privacidade do HostVille • BOT.",
+        "introducao": "Este documento e a Política de Privacidade formam o contrato de uso do HostVille • BOT. Ao interagir com o bot você aceita ambos. Se não concorda, não utilize o bot.",
+        "pdf": "documentos/termos-hostville-bot.pdf",
+        "pdfRotulo": "Baixar PDF",
+        "nota": "Este documento descreve o funcionamento real do software e serve de base para os textos oficiais do servidor. Não é um contrato assinado digitalmente."
+      },
+      "documentos": [
+        {
+          "id": "termos-de-uso",
+          "titulo": "Termos de Uso",
+          "resumo": "As condições para usar o HostVille • BOT.",
+          "secoes": [
+            {
+              "numero": "01",
+              "titulo": "Sobre o bot",
+              "blocos": [
+                {
+                  "tipo": "texto",
+                  "texto": "O HostVille • BOT é um assistente de automação para servidores de roleplay. Ele atende tickets, registra advertências, aplica filtros de linguagem, organiza painéis e responde perguntas usando uma base de conhecimento do próprio servidor."
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "O bot não é afiliado, endossado ou oficial pelo Discord Inc. O Discord é uma marca de seus respectivos donos."
+                },
+                {
+                  "tipo": "alerta",
+                  "titulo": "Atenção",
+                  "texto": "O bot não é uma pessoa. As respostas geradas por inteligência artificial podem conter erros. Sempre confirme informações importantes com a equipe."
+                }
+              ]
+            },
+            {
+              "numero": "02",
+              "titulo": "Uso permitido",
+              "blocos": [
+                {
+                  "tipo": "lista",
+                  "itens": [
+                    "Tirar dúvidas sobre as regras e sistemas do servidor",
+                    "Abrir e acompanhar tickets de atendimento",
+                    "Consultar limites, valores e procedimentos registrados no servidor",
+                    "Usar comandos de administração, se tiver a permissão correspondente",
+                    "Reportar problemas e erros"
+                  ]
+                }
+              ]
+            },
+            {
+              "numero": "03",
+              "titulo": "Uso proibido",
+              "blocos": [
+                {
+                  "tipo": "texto",
+                  "texto": "É terminantemente proibido usar o bot para:"
+                },
+                {
+                  "tipo": "lista",
+                  "itens": [
+                    "Assediar, ameaçar, humilhar ou prejudicar outro usuário",
+                    "Explorar falhas do bot para obter vantagem indevida",
+                    "Tentar manipular, induzir ou burlar a inteligência artificial do bot",
+                    "Usar o bot em servidores sem autorização da equipe",
+                    "Interferir no funcionamento do bot, dos tickets ou da moderação",
+                    "Publicar conteúdo ilegal ou que viole os Termos do Discord"
+                  ]
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "Tentativas de burlar o filtro de linguagem, o filtro contra prompt injection ou qualquer outro mecanismo de segurança resultam em advertência e, se acumuladas, em penalidade."
+                }
+              ]
+            },
+            {
+              "numero": "04",
+              "titulo": "Moderação automática e penalidades",
+              "blocos": [
+                {
+                  "tipo": "texto",
+                  "texto": "O bot aplica filtro de linguagem nas mensagens dos servidores em que está ativo. Mensagens com linguagem ofensiva são removidas e o autor recebe uma advertência (warn) registrada."
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "As advertências são acumulativas. Os limites são aplicados automaticamente:"
+                },
+                {
+                  "tipo": "tabela",
+                  "cabecalho": [
+                    "Advertências",
+                    "Consequência automática"
+                  ],
+                  "linhas": [
+                    [
+                      "5",
+                      "Silenciamento temporário de 1 hora"
+                    ],
+                    [
+                      "10",
+                      "Silenciamento temporário de 6 horas"
+                    ],
+                    [
+                      "15",
+                      "Silenciamento temporário de 24 horas"
+                    ],
+                    [
+                      "20",
+                      "Remoção do servidor (kick)"
+                    ],
+                    [
+                      "30",
+                      "Banimento permanente do servidor"
+                    ]
+                  ]
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "A advertência é registrada com o termo que a originou. Para contestar, abra um ticket e explique a situação."
+                },
+                {
+                  "tipo": "alerta",
+                  "titulo": "Não se aplica",
+                  "texto": "Mensagens de outros bots, comandos administrativos da equipe e canais com o filtro desligado pela equipe não geram advertência."
+                }
+              ]
+            },
+            {
+              "numero": "05",
+              "titulo": "Respostas por inteligência artificial",
+              "blocos": [
+                {
+                  "tipo": "lista",
+                  "itens": [
+                    "Tickets de Dúvidas, Suporte e Atendimento são respondidos automaticamente por IA.",
+                    "A IA responde com base em uma base de conhecimento mantida pela equipe. Ela não tem acesso às mensagens do Discord além do necessário para responder.",
+                    "A IA pode entender errado o contexto, especialmente em gírias, erros de digitação ou perguntas ambíguas. Nesse caso ela deve encaminhar para a equipe.",
+                    "A equipe pode desligar a resposta automática em um ticket específico quando quiser conduzir o atendimento pessoalmente.",
+                    "O ticket de denúncia é preenchido por formulário guiado e não utiliza IA."
+                  ]
+                },
+                {
+                  "tipo": "alerta",
+                  "titulo": "Atenção",
+                  "texto": "Conteúdo gerado por IA não constitui informação oficial. Regras, valores e limites oficiais são os definidos pela equipe do servidor."
+                }
+              ]
+            },
+            {
+              "numero": "06",
+              "titulo": "Responsabilidades do usuário",
+              "blocos": [
+                {
+                  "tipo": "lista",
+                  "itens": [
+                    "Respeitar as regras do servidor e os Termos de Serviço do Discord",
+                    "Não compartilhar credenciais, tokens ou códigos de acesso",
+                    "Reportar falhas de forma construtiva, em ticket ou canal de suporte",
+                    "Não usar o bot para difamação, ameaças ou opressão a outros jogadores",
+                    "Arcar com as consequências do uso indevido, inclusive penalidades automáticas"
+                  ]
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "A equipe não se responsabiliza por conflitos entre jogadores no roleplay. O bot é uma ferramenta de automação, não um mediador de conflitos."
+                }
+              ]
+            },
+            {
+              "numero": "07",
+              "titulo": "Dados e privacidade",
+              "blocos": [
+                {
+                  "tipo": "texto",
+                  "texto": "O bot armazena identificadores, histórico de conversas, tickets, advertências e estatísticas para operar. Parte do processamento de texto utiliza serviços de terceiros. Todos os detalhes estão na Política de Privacidade, que faz parte destes Termos."
+                }
+              ]
+            },
+            {
+              "numero": "08",
+              "titulo": "Limitação de responsabilidade",
+              "blocos": [
+                {
+                  "tipo": "lista",
+                  "itens": [
+                    "O bot é fornecido “como está”, sem garantia de funcionamento contínuo ou livre de erros",
+                    "Não garantimos disponibilidade: o bot pode ficar offline por manutenção, falta de energia, falha de rede ou limite de uso do provedor de IA",
+                    "Não respondemos por perdas, danos, conflitos de roleplay ou interrupções decorrentes do uso ou da indisponibilidade do bot",
+                    "Respostas de IA podem conter informações incorretas. Confirme sempre com a equipe antes de tomar decisões",
+                    "Implementamos medidas para proteger os dados, mas nenhum sistema é 100% seguro contra falhas externas, acessos indevidos ou ataques"
+                  ]
+                }
+              ]
+            },
+            {
+              "numero": "09",
+              "titulo": "Propriedade intelectual",
+              "blocos": [
+                {
+                  "tipo": "lista",
+                  "itens": [
+                    "O código-fonte, os comandos, as bases de conhecimento, os textos e a identidade visual do bot pertencem à HostVille",
+                    "É proibido copiar, distribuir, revender, descompilar ou alterar o código-fonte sem autorização por escrito",
+                    "É proibido usar marca, logotipo ou nome do projeto para fins não autorizados"
+                  ]
+                }
+              ]
+            },
+            {
+              "numero": "10",
+              "titulo": "Modificações e descontinuidade",
+              "blocos": [
+                {
+                  "tipo": "texto",
+                  "texto": "Reservamo-nos o direito de:"
+                },
+                {
+                  "tipo": "lista",
+                  "itens": [
+                    "Modificar, atualizar ou descontinuar qualquer função do bot a qualquer momento, sem aviso prévio",
+                    "Alterar os limites de advertências e as regras de aplicação automática",
+                    "Descontinuar o bot ou provedores de terceiros que ele utiliza"
+                  ]
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "Os Termos vigentes estarão sempre disponíveis no repositório oficial ou no canal de regras do servidor. O uso contínuo após a publicação de alterações implica aceitação das novas versões."
+                }
+              ]
+            },
+            {
+              "numero": "11",
+              "titulo": "Encerramento",
+              "blocos": [
+                {
+                  "tipo": "lista",
+                  "itens": [
+                    "Podemos remover o bot, remover usuários ou suspender o acesso de quem violar estes Termos, a critério da equipe",
+                    "Você pode remover o bot do servidor a qualquer momento",
+                    "Ao remover o bot do servidor, os dados vinculados àquele servidor poderão ser excluídos, conforme a Política de Privacidade"
+                  ]
+                }
+              ]
+            },
+            {
+              "numero": "12",
+              "titulo": "Contato",
+              "blocos": [
+                {
+                  "tipo": "texto",
+                  "texto": "Dúvidas sobre estes Termos podem ser encaminhadas por:"
+                },
+                {
+                  "tipo": "lista",
+                  "itens": [
+                    "Ticket de suporte aberto no próprio servidor",
+                    "Mensagem privada (DM) para o criador do bot, y2k_nat"
+                  ]
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "As respostas são atendidas pela equipe responsável, sujeitas ao horário de atendimento do servidor."
+                },
+                {
+                  "tipo": "destaque",
+                  "texto": "Ao continuar utilizando o HostVille • BOT, você declara que leu, compreendeu e aceita estes Termos de Uso."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "politica-de-privacidade",
+          "titulo": "Política de Privacidade",
+          "resumo": "Como o HostVille • BOT trata os seus dados.",
+          "secoes": [
+            {
+              "numero": "",
+              "titulo": "",
+              "blocos": [
+                {
+                  "tipo": "alerta",
+                  "titulo": "Esta política mudou",
+                  "texto": "A versão anterior afirmava que o bot não coletava conteúdo de conversas e que não havia compartilhamento com terceiros. Ambas as afirmações estavam incorretas. O bot armazena trechos das conversas e envia texto dos usuários a provedores de inteligência artificial externos para gerar as respostas."
+                }
+              ]
+            },
+            {
+              "numero": "13",
+              "titulo": "Quem é responsável",
+              "blocos": [
+                {
+                  "tipo": "texto",
+                  "texto": "A HostVille é responsável pelo tratamento dos dados operados pelo bot. O bot atua como automação administrada pela equipe do servidor, sob as regras do Discord e a legislação aplicável."
+                }
+              ]
+            },
+            {
+              "numero": "14",
+              "titulo": "Dados que coletamos",
+              "blocos": [
+                {
+                  "tipo": "subtitulo",
+                  "texto": "Identificadores"
+                },
+                {
+                  "tipo": "tabela",
+                  "cabecalho": [
+                    "Dado",
+                    "Para que é usado"
+                  ],
+                  "linhas": [
+                    [
+                      "ID de usuário",
+                      "Identificar autor, aplicar penalidade, recuperar contexto"
+                    ],
+                    [
+                      "ID de servidor e canal",
+                      "Manter configurações separadas por servidor"
+                    ],
+                    [
+                      "Nome, cargo e apelido",
+                      "Exibir menções e registros para a equipe"
+                    ],
+                    [
+                      "IDs de cargos e canais de staff",
+                      "Rotear atendimento e autorizações"
+                    ]
+                  ]
+                },
+                {
+                  "tipo": "subtitulo",
+                  "texto": "Conteúdo das mensagens"
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "O bot armazena trechos das conversas para manter o contexto. Isso é necessário para que a inteligência artificial entenda o que está sendo perguntado."
+                },
+                {
+                  "tipo": "tabela",
+                  "cabecalho": [
+                    "Onde",
+                    "O que é guardado"
+                  ],
+                  "linhas": [
+                    [
+                      "Memória de conversa",
+                      "Últimas mensagens por canal, usadas como contexto"
+                    ],
+                    [
+                      "Tickets",
+                      "Conversa inteira do atendimento"
+                    ],
+                    [
+                      "Transcrições",
+                      "Arquivo de texto com o conteúdo do ticket"
+                    ],
+                    [
+                      "Base de conhecimento",
+                      "Respostas e termos escritos pela equipe no canal de aprendizado"
+                    ]
+                  ]
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "Quando você chama o bot por menção ou por comando de voz, o texto da sua mensagem é enviado ao serviço de inteligência artificial para gerar a resposta. O conteúdo não é usado para treinar modelos pela equipe."
+                },
+                {
+                  "tipo": "subtitulo",
+                  "texto": "Registros de moderação"
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "Quando uma mensagem é removida pelo filtro, o bot registra o ID do autor, o termo que originou a remoção, o ID da mensagem e do canal, a data e hora, e o responsável pela aplicação. Estes dados alimentam o sistema de advertências descrito na seção 04."
+                },
+                {
+                  "tipo": "subtitulo",
+                  "texto": "Configurações salvas"
+                },
+                {
+                  "tipo": "lista",
+                  "itens": [
+                    "Painel de tickets e canais associados",
+                    "Canal da equipe e cargo de staff",
+                    "Palavras customizadas do filtro",
+                    "Preferências de voz, manutenção e interações automáticas",
+                    "Base de conhecimento própria do servidor"
+                  ]
+                },
+                {
+                  "tipo": "subtitulo",
+                  "texto": "Estatísticas"
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "Contagens agregadas, sem conteúdo de mensagem: mensagens processadas, advertências aplicadas, membros que entraram e saíram, comandos mais usados e número de tickets."
+                },
+                {
+                  "tipo": "subtitulo",
+                  "texto": "O que o bot NÃO coleta"
+                },
+                {
+                  "tipo": "lista",
+                  "itens": [
+                    "Senhas, PINs ou dados de cartão",
+                    "Documentos de identidade ou informações financeiras",
+                    "Dados de usuários do Discord fora do servidor onde o bot está",
+                    "Conversas privadas entre usuários, exceto quando ocorrem dentro de um ticket aberto com o bot"
+                  ]
+                }
+              ]
+            },
+            {
+              "numero": "15",
+              "titulo": "Compartilhamento com terceiros",
+              "blocos": [
+                {
+                  "tipo": "texto",
+                  "texto": "Parte do processamento utiliza serviços externos. Isso difere da versão anterior desta política e ocorre porque a IA que gera as respostas é hospedada fora do servidor."
+                },
+                {
+                  "tipo": "tabela",
+                  "cabecalho": [
+                    "Serviço",
+                    "O que recebe",
+                    "Finalidade"
+                  ],
+                  "linhas": [
+                    [
+                      "Provedor de IA (respostas)",
+                      "Texto da sua mensagem e o contexto do ticket",
+                      "Gerar a resposta do bot"
+                    ],
+                    [
+                      "Provedor de IA (segurança)",
+                      "Texto da sua mensagem",
+                      "Detectar injeção de prompt e linguagem ofensiva"
+                    ],
+                    [
+                      "Mensagens em tempo real",
+                      "Registros administrativos do bot",
+                      "Notificar a equipe em tempo real"
+                    ],
+                    [
+                      "Google (texto para voz)",
+                      "Texto que você pediu para ser falado",
+                      "Gerar áudio em respostas de voz"
+                    ],
+                    [
+                      "Banco de dados hospedado",
+                      "Identificadores e configurações",
+                      "Operar o bot"
+                    ]
+                  ]
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "Esses serviços são usados apenas para executar a função descrita e não são utilizados para publicidade. Não vendemos, alugamos ou cedemos dados pessoais a terceiros para fins publicitários."
+                },
+                {
+                  "tipo": "alerta",
+                  "titulo": "Importante",
+                  "texto": "Se a sua mensagem for considerada pelo filtro como tentativa de injeção ou linguagem ofensiva, ela é enviada ao serviço de segurança para classificação, mesmo que a resposta seja negada."
+                }
+              ]
+            },
+            {
+              "numero": "16",
+              "titulo": "Finalidade do uso",
+              "blocos": [
+                {
+                  "tipo": "texto",
+                  "texto": "Os dados são usados exclusivamente para executar os comandos e responder as perguntas, manter tickets e o contexto da conversa, aplicar moderação e registrar advertências, gerar estatísticas de operação e melhorar a base de conhecimento escrita pela equipe."
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "Não usamos os dados para finalidade publicitária, não vendemos e não usamos para treinar modelos próprios."
+                }
+              ]
+            },
+            {
+              "numero": "17",
+              "titulo": "Retenção e armazenamento",
+              "blocos": [
+                {
+                  "tipo": "tabela",
+                  "cabecalho": [
+                    "Dado",
+                    "Retenção"
+                  ],
+                  "linhas": [
+                    [
+                      "Memória de conversa por canal",
+                      "Mantida apenas em memória, durante a execução do bot; perdida quando o bot é reiniciado"
+                    ],
+                    [
+                      "Tickets e transcrições",
+                      "Mantidos enquanto o ticket estiver registrado. Não há exclusão automática ao encerrar o ticket"
+                    ],
+                    [
+                      "Advertências",
+                      "Mantidas mesmo após o usuário sair do servidor, até a exclusão solicitada à equipe"
+                    ],
+                    [
+                      "Configurações do servidor",
+                      "Enquanto o bot estiver no servidor"
+                    ],
+                    [
+                      "Estatísticas",
+                      "Agregadas, sem conteúdo de mensagem"
+                    ],
+                    [
+                      "Logs de operação",
+                      "Arquivo único no servidor, sem rotação automática, enquanto o bot estiver instalado"
+                    ]
+                  ]
+                },
+                {
+                  "tipo": "alerta",
+                  "titulo": "Exclusão não é automática",
+                  "texto": "Tickets, transcrições, advertências e logs permanecem armazenados até que a equipe os remova. Você pode pedir a exclusão a qualquer momento pela seção 19."
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "Ao remover o bot do servidor, os arquivos locais de dados vinculados àquele servidor são apagados da máquina em que o bot rodava, exceto o banco de dados hospedado, cujos dados daquele servidor são removidos mediante solicitação da equipe."
+                }
+              ]
+            },
+            {
+              "numero": "18",
+              "titulo": "Segurança",
+              "blocos": [
+                {
+                  "tipo": "lista",
+                  "itens": [
+                    "Chaves de acesso e credenciais ficam em variáveis de ambiente e nunca são expostas em respostas do bot",
+                    "O bot não revela tokens, senhas, endereços de banco de dados ou instruções internas, mesmo se solicitado",
+                    "As respostas passam por uma verificação automática antes de serem exibidas, mas essa verificação não elimina a possibilidade de erro",
+                    "O acesso ao bot é restrito por cargos e permissões configuradas pela equipe"
+                  ]
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "Nenhum sistema é 100% seguro contra falhas externas, acessos indevidos ou ataques. Em caso de incidente que afete seus dados, a equipe comunicará os usuários afetados."
+                }
+              ]
+            },
+            {
+              "numero": "19",
+              "titulo": "Direitos do usuário",
+              "blocos": [
+                {
+                  "tipo": "texto",
+                  "texto": "Você pode, a qualquer momento, solicitar acesso aos dados que o bot armazena sobre você, solicitar a correção de informações incorretas, solicitar a exclusão dos seus dados quando aplicável, e solicitar informações sobre quais serviços de terceiros receberam seu texto."
+                },
+                {
+                  "tipo": "alerta",
+                  "titulo": "Como exercer",
+                  "texto": "Abra um ticket de suporte no servidor ou envie mensagem privada (DM) para o criador do bot, y2k_nat, informando o servidor e o que deseja. A equipe responde em prazo razoável conforme o volume de solicitações."
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "A exclusão de dados está sujeita às obrigações de retenção do próprio servidor, como registros necessários para manutenção da comunidade e investigação de conflitos."
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "Menores de idade: o bot não coleta dados de forma ativa de menores, mas opera em servidores que podem ser frequentados por eles. O tratamento segue o mesmo regime dos demais usuários."
+                }
+              ]
+            },
+            {
+              "numero": "20",
+              "titulo": "Base legal",
+              "blocos": [
+                {
+                  "tipo": "texto",
+                  "texto": "Ao utilizar o bot, você consente com o tratamento dos dados conforme esta Política, necessário para a prestação do serviço no servidor. A base legal é o consentimento e o legítimo interesse da equipe em manter o servidor seguro e operacional."
+                }
+              ]
+            },
+            {
+              "numero": "21",
+              "titulo": "Alterações desta política",
+              "blocos": [
+                {
+                  "tipo": "texto",
+                  "texto": "Podemos atualizar esta Política para refletir mudanças no bot, em lei ou em provedores de terceiros. A versão vigente fica sempre disponível no repositório oficial ou no canal de regras do servidor."
+                },
+                {
+                  "tipo": "texto",
+                  "texto": "Alterações relevantes serão comunicadas no servidor com antecedência razoável. O uso contínuo após a publicação implica aceitação da nova versão."
+                }
+              ]
+            },
+            {
+              "numero": "22",
+              "titulo": "Contato",
+              "blocos": [
+                {
+                  "tipo": "texto",
+                  "texto": "Dúvidas sobre esta Política: ticket de suporte no servidor ou mensagem privada (DM) para o criador do bot, y2k_nat."
+                },
+                {
+                  "tipo": "destaque",
+                  "texto": "Ao continuar utilizando o HostVille • BOT, você declara que leu e aceita esta Política de Privacidade."
+                }
+              ]
+            }
+          ]
+        }
+      ]
   }
 };
 
@@ -2312,7 +2948,8 @@
       inicio:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-7h6v7"/></svg>',
       regras:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
       comandos:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>',
-      ajuda:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+      ajuda:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+      termos:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'
     };
     const ICONES_CARDS={
       regras:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
@@ -2349,22 +2986,25 @@
       {icone:"sugestao",titulo:"Sugestões (Insight)",desc:"Envie, vote e acompanhe.",aba:"ajuda",alvo:"ajuda-insight"},
       {icone:"livro",titulo:"Glossário de siglas",desc:"MG, PG, CL, NVL, VDM e mais.",aba:"regras",alvo:"regra-glossario"},
       {icone:"provas",titulo:"Provas e denúncias",desc:"Vídeo, prints e testemunhas.",aba:"regras",alvo:"regra-provas-e-denuncias"},
-      {icone:"coracao",titulo:"Sistema de ferimentos",desc:"Acidentes graves e após a morte.",aba:"regras",alvo:"regra-ferimentos"}
+      {icone:"coracao",titulo:"Sistema de ferimentos",desc:"Acidentes graves e após a morte.",aba:"regras",alvo:"regra-ferimentos"},
+      {icone:"livro",titulo:"Termos de Uso",desc:"Termos e privacidade do HostVille BOT.",aba:"termos",alvo:null}
     ];
 
     const GRUPOS=[
       {id:"regras",rotulo:"Regras",itens:()=>CONTEUDO.regras.secoes.map((s)=>({id:"regra-"+s.id,titulo:s.titulo}))},
       {id:"comandos",rotulo:"Comandos",itens:()=>CONTEUDO.comandos.bots.map((b)=>({id:"bot-"+b.id,titulo:b.nome}))},
-      {id:"ajuda",rotulo:"Ajuda",itens:()=>CONTEUDO.ajuda.categorias.map((c)=>({id:"ajuda-"+c.id,titulo:c.titulo}))}
+      {id:"ajuda",rotulo:"Ajuda",itens:()=>CONTEUDO.ajuda.categorias.map((c)=>({id:"ajuda-"+c.id,titulo:c.titulo}))},
+      {id:"termos",rotulo:"Termos",itens:()=>CONTEUDO.termos.documentos.map((d)=>({id:"termos-"+d.id,titulo:d.titulo}))}
     ];
     const INFOS={
       inicio:{rotulo:"Home",meta:{titulo:"HostVille GVRP Docs",resumo:"Regras, comandos e ajuda dos bots do servidor."}},
       regras:{rotulo:"Regras",meta:CONTEUDO.regras.meta},
       comandos:{rotulo:"Comandos",meta:CONTEUDO.comandos.meta},
-      ajuda:{rotulo:"Ajuda",meta:CONTEUDO.ajuda.meta}
+      ajuda:{rotulo:"Ajuda",meta:CONTEUDO.ajuda.meta},
+      termos:{rotulo:"Termos",meta:CONTEUDO.termos.meta}
     };
     const ORDEM=ORDEM_ABAS_LOCAL();
-    function ORDEM_ABAS_LOCAL(){return ["inicio","regras","comandos","ajuda"]}
+    function ORDEM_ABAS_LOCAL(){return ["inicio","regras","comandos","ajuda","termos"]}
     let abaAtiva="inicio";
 
     const INDICE=[];
@@ -2373,7 +3013,7 @@
     
     
     
-    const textoDoBloco=(b)=>[b.titulo,b.texto,b.descricao,b.rotulo,b.rodape,b.sigla,b.status,...(b.itens||[])].filter(Boolean).join(" ");
+    const textoDoBloco=(b)=>[b.titulo,b.texto,b.descricao,b.rotulo,b.rodape,b.sigla,b.status,...(b.itens||[]),...(b.cabecalho||[]),...((b.linhas||[]).flat())].filter(Boolean).join(" ");
     const renderBloco=(b)=>{
       const titulo=b.titulo?`<h3 class="bloco-titulo">${esc(b.titulo)}</h3>`:"";
       const tag=b.ordenado?"ol":"ul";
@@ -2403,6 +3043,8 @@
           const tituloHtml=tituloTexto&&chave(tituloTexto)!==chave(statusTexto)&&chave(tituloTexto)!==chave(siglaTexto)?`<h3 class="bloco-titulo">${esc(tituloTexto)}</h3>`:"";
           return`<div class="chamada proibido">${cabecalho}${tituloHtml}${descFinal?`<p class="bloco-descricao">${esc(descFinal)}</p>`:""}${mostrarRotulo?`<p class="bloco-rotulo">${esc(rotuloTexto)}</p>`:""}${itens}${mostrarRodape?`<p class="bloco-rodape">${esc(rodapeTexto)}</p>`:""}</div>`;
         }
+        case"subtitulo":return`<h4 class="bloco-subtitulo">${esc(b.texto)}</h4>`;
+        case"tabela":return`<div class="tabela-wrap"><table class="bloco-tabela">${(b.cabecalho||[]).length?`<thead><tr>${b.cabecalho.map((c)=>`<th scope="col">${esc(c)}</th>`).join("")}</tr></thead>`:""}<tbody>${(b.linhas||[]).map((l)=>`<tr>${l.map((c,i)=>i===0?`<th scope="row">${esc(c)}</th>`:`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
         default:return"";
       }
     };
@@ -2443,6 +3085,22 @@
         }).join("");
         return`<article class="categoria alvo-destaque" id="${esc(catId)}" data-secao><h2 class="categoria-titulo">${esc(cat.titulo)}</h2><p class="categoria-desc">${esc(cat.descricao)}</p>${perguntas}</article>`;
       }).join("");
+    };
+    const renderTermos=()=>{
+      const{meta,documentos}=CONTEUDO.termos;
+      const intro=`<div class="termos-intro"><div class="termos-intro-texto"><p class="termos-intro-titulo"><strong>${esc(meta.subtitulo)}</strong> · ${esc(meta.resumo)}</p><p>${esc(meta.introducao)}</p></div><a class="btn-pill termos-pdf" href="${esc(meta.pdf)}" download>${esc(meta.pdfRotulo)}</a></div>`;
+      const artigos=documentos.map((doc)=>{
+        const docId="termos-"+doc.id;
+        indexar("termo",doc.titulo,doc.resumo,docId,"termos");
+        const secoes=doc.secoes.map((s,si)=>{
+          const id=`${docId}-${si+1}`;
+          const tituloHtml=s.titulo?`<h3 class="termo-titulo">${s.numero?`<span class="termo-numero">${esc(s.numero)}</span>`:""}${esc(s.titulo)}</h3>`:"";
+          indexar("termo",s.titulo||doc.titulo,(s.blocos||[]).map(textoDoBloco).join(" "),id,"termos");
+          return`<section class="termo-secao" id="${esc(id)}">${tituloHtml}${(s.blocos||[]).map(renderBloco).join("")}</section>`;
+        }).join("");
+        return`<article class="artigo alvo-destaque" id="${esc(docId)}" data-secao><h2 class="artigo-titulo">${esc(doc.titulo)}</h2><p class="artigo-resumo">${esc(doc.resumo)}</p>${secoes}</article>`;
+      }).join("");
+      $("#painel-termos").innerHTML=intro+artigos+`<p class="termos-nota">${esc(meta.nota)}</p>`;
     };
 
     const montarArvore=()=>{
@@ -2591,7 +3249,7 @@
       for(const bot of CONTEUDO.comandos.bots)for(const aviso of bot.naoExiste||[])if(normalizar(aviso).startsWith(termo+" "))return{tag:"NÃO EXISTE",texto:aviso.replace("→","·")};
       return{tag:"NÃO EXISTE",texto:"Comando não encontrado. Confira o prefixo de cada bot."};
     };
-    const ROTULOS={regra:"Regras",comando:"Comandos",ajuda:"Ajuda"};
+    const ROTULOS={regra:"Regras",comando:"Comandos",ajuda:"Ajuda",termo:"Termos"};
     const atualizarBusca=(valor)=>{
       const termo=valor.trim();
       if(!termo||(termo.length<2&&!/^[/$;'!]/.test(termo))){painelBusca.innerHTML="";return}
@@ -2600,7 +3258,7 @@
       const status=statusComando(termo);
       let html=`<div class="busca-topo"><span>Pesquisou: <strong>${esc(termo)}</strong></span><span class="busca-total">${encontrados.length} ${encontrados.length===1?"resultado":"resultados"}</span></div>`;
       if(status)html+=`<div class="busca-status"><span class="status-tag">${status.tag}</span><span>${esc(status.texto)}</span></div>`;
-      ["regra","comando","ajuda"].forEach((origem)=>{
+      ["regra","comando","ajuda","termo"].forEach((origem)=>{
         const itens=encontrados.filter((e)=>e.origem===origem);
         if(!itens.length)return;
         html+=`<div class="busca-grupo"><p class="busca-grupo-titulo">${ROTULOS[origem]}<span>${itens.length}</span></p>`;
@@ -2925,6 +3583,7 @@
       regras: `<div class="barra-preview-titulo skeleton"></div><div class="skeleton skeleton-linha media"></div><div class="skeleton skeleton-linha curta"></div><div class="barra-preview-bloco"><div class="skeleton skeleton-titulo"></div><div class="skeleton skeleton-texto"></div><div class="skeleton skeleton-texto curta"></div></div><div class="barra-preview-bloco"><div class="skeleton skeleton-titulo"></div><div class="skeleton skeleton-texto"></div><div class="skeleton skeleton-texto"></div></div><div class="barra-preview-bloco"><div class="skeleton skeleton-titulo"></div><div class="skeleton skeleton-texto curta"></div></div>`,
       comandos: `<div class="barra-preview-titulo skeleton"></div><div class="skeleton skeleton-linha media"></div><div class="barra-preview-bloco"><div class="skeleton skeleton-titulo"></div><div class="skeleton skeleton-texto"></div><div class="skeleton skeleton-texto curta"></div></div><div class="barra-preview-bloco"><div class="skeleton skeleton-titulo"></div><div class="skeleton skeleton-texto"></div><div class="skeleton skeleton-texto"></div></div><div class="barra-preview-bloco"><div class="skeleton skeleton-titulo"></div><div class="skeleton skeleton-texto curta"></div></div>`,
       ajuda: `<div class="barra-preview-titulo skeleton"></div><div class="skeleton skeleton-linha media"></div><div class="barra-preview-bloco"><div class="skeleton skeleton-titulo"></div><div class="skeleton skeleton-texto curta"></div></div><div class="barra-preview-bloco"><div class="skeleton skeleton-titulo"></div><div class="skeleton skeleton-texto"></div></div><div class="barra-preview-bloco"><div class="skeleton skeleton-titulo"></div><div class="skeleton skeleton-texto curta"></div></div><div class="barra-preview-bloco"><div class="skeleton skeleton-titulo"></div><div class="skeleton skeleton-texto"></div></div>`,
+      termos: `<div class="barra-preview-titulo skeleton"></div><div class="skeleton skeleton-linha media"></div><div class="barra-preview-bloco"><div class="skeleton skeleton-titulo"></div><div class="skeleton skeleton-texto"></div><div class="skeleton skeleton-texto curta"></div></div><div class="barra-preview-bloco"><div class="skeleton skeleton-titulo"></div><div class="skeleton skeleton-texto"></div></div>`,
       ia: `<div class="barra-preview-chat"><div class="barra-preview-cab skeleton"></div><div class="barra-preview-bolha esq skeleton"></div><div class="barra-preview-bolha dir skeleton"></div><div class="barra-preview-bolha esq skeleton"></div><div class="barra-preview-composer skeleton"></div></div>`
     };
     const mostrarPreviewBarra = (tipo) => {
@@ -3771,7 +4430,7 @@
     ligarArrastoIA();
     restaurarConversaIA();
     carregarConfigIA();
-    renderHome();renderRegras();renderComandos();renderAjuda();
+    renderHome();renderRegras();renderComandos();renderAjuda();renderTermos();
     montarArvore();
     const rotaInicial=rotaDoHash();
     try{history.replaceState({rota:rotaInicial,rolagem:window.scrollY},"",rotaParaHash(rotaInicial));}catch{}

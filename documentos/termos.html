@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HostVille • BOT — Termos de Uso e Política de Privacidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --bg-1:#f9f8f9; --bg-2:#f4f2f4;
+    --border:#e9e8ea; --border-2:#e4e2e4; --border-3:#dcdbdd;
+    --text:#282a30; --text-2:#3c4149; --text-3:#6f6e77; --text-4:#6f6d78;
+    --escuro:#08090a; --claro:#f7f8f8;
+    --ouro:#f1c40f;
+    --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --nunito:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#e9e9ec;color:var(--text-2);font-family:var(--sans);font-size:10.4pt;line-height:1.55;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+  .folha{width:210mm;max-width:100%;margin:24px auto;padding:20mm 17mm 18mm;background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.12),0 12px 40px rgba(0,0,0,.10)}
+
+  h1,h2,h3,h4,strong,b,.capa-marca,.tabela tbody th{font-family:var(--nunito)}
+  .capa{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:250mm;padding:16mm;background:var(--escuro);color:var(--claro);break-after:page}
+  .capa::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(520px 340px at 82% 88%,rgba(241,196,15,.16),transparent 68%),
+    radial-gradient(700px 420px at 8% -8%,rgba(255,255,255,.07),transparent 60%)}
+  .capa::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 30% 40%,#000 10%,transparent 80%);mask-image:radial-gradient(ellipse 70% 60% at 30% 40%,#000 10%,transparent 80%)}
+  .capa > *{position:relative;z-index:1}
+  .capa-simbolo{width:56px;height:56px;fill:var(--claro)}
+  .capa-marca{margin:22px 0 0;font-size:19px;font-weight:800;letter-spacing:-.03em;color:var(--claro)}
+  .capa-marca span{color:var(--claro);font-weight:400;padding:0 6px}
+  .capa h1{margin:auto 0 0;font-size:38px;line-height:1.06;letter-spacing:-.035em;font-weight:600;color:var(--claro);max-width:135mm}
+  .capa-sub{margin:14px 0 0;font-size:12.5px;color:#a3a8b2}
+
+  .indice{break-after:page}
+  .indice > h2{margin:0 0 18px;font-size:20px;letter-spacing:-.02em;color:var(--text);font-weight:600}
+  .indice-grupo{margin:0 0 22px;padding:14px 16px;border:1px solid var(--border);border-radius:8px;background:var(--bg-1);break-inside:avoid}
+  .indice-grupo h3{margin:0 0 10px;font-size:11px;font-family:var(--nunito);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text-4)}
+  .indice-grupo ol{margin:0;padding:0;list-style:none;columns:2;column-gap:26px}
+  .indice-grupo li{display:flex;gap:8px;padding:2.5px 0;font-size:9.4pt;color:var(--text-2);break-inside:avoid}
+  .indice-num{flex:none;width:18px;font-family:var(--nunito);font-size:8pt;color:var(--text-4);padding-top:2px}
+
+  .documento + .documento{break-before:page}
+  .doc-cabecalho{margin:0 0 24px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+  .doc-rotulo{display:inline-block;margin-bottom:10px;padding:2px 8px;border:1px solid var(--border-2);border-radius:4px;font-family:var(--nunito);font-size:8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--text-4)}
+  .doc-titulo{margin:0;font-size:27px;line-height:1.1;letter-spacing:-.03em;font-weight:600;color:var(--text)}
+  .doc-resumo{margin:8px 0 0;font-size:11.5px;color:var(--text-3)}
+
+  .secao{margin:24px 0 0}
+  .secao-titulo{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font-size:14px;line-height:1.3;font-weight:600;letter-spacing:-.015em;color:var(--text);break-after:avoid}
+  .secao-numero{flex:none;font-family:var(--nunito);font-size:8.6pt;font-weight:400;letter-spacing:.04em;color:var(--text-4);border:1px solid var(--border-2);border-radius:4px;padding:1px 5px}
+  .secao p{margin:8px 0 0;color:var(--text-2)}
+  .secao ul{margin:8px 0 0;padding-left:19px;color:var(--text-2)}
+  .secao li{margin:3px 0}
+  .subtitulo{margin:18px 0 2px;font-size:12px;font-weight:600;color:var(--text);break-after:avoid}
+  .chamada{margin:12px 0 0;padding:10px 14px;background:var(--bg-1);border:1px solid var(--border);border-left:3px solid var(--ouro);border-radius:6px;break-inside:avoid}
+  .chamada-titulo{display:block;margin-bottom:2px;font-family:var(--nunito);font-size:8.4pt;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--text-4)}
+  .chamada p{margin:0;color:var(--text-2)}
+  .destaque{margin:14px 0 0;padding:2px 0 2px 14px;border-left:2px solid var(--border-3);color:var(--text);break-inside:avoid}
+  .tabela-wrap{margin:10px 0 0;overflow-x:auto;border:1px solid var(--border);border-radius:6px;break-inside:avoid}
+  .tabela{width:100%;border-collapse:collapse;font-size:9.2pt;line-height:1.45}
+  .tabela th{text-align:left;font-family:var(--nunito);font-size:7.6pt;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--text-4);background:var(--bg-2);border-bottom:1px solid var(--border-2);padding:6px 9px}
+  .tabela td{padding:6px 9px;border-bottom:1px solid #eeedef;vertical-align:top;color:var(--text-2)}
+  .tabela tbody th{width:1%;white-space:nowrap;text-align:left;font-weight:500;font-size:9.2pt;letter-spacing:0;text-transform:none;color:var(--text);background:transparent;border-bottom:1px solid #eeedef;padding:6px 9px}
+  .tabela tr:last-child td,.tabela tr:last-child th{border-bottom:0}
+
+  .nota-documento{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--border);font-family:var(--nunito);font-size:8pt;line-height:1.6;color:var(--text-4)}
+
+  @media print{
+    @page{size:A4;margin:20mm 17mm 18mm}
+    body{background:#fff;font-size:10.2pt}
+    .folha{width:auto;max-width:none;margin:0;padding:0;box-shadow:none}
+    .capa{min-height:auto;height:calc(297mm - 20mm - 18mm);padding:14mm}
+    .capa h1{font-size:34px}
+    .indice-grupo,.chamada,.tabela-wrap,.destaque{break-inside:avoid}
+    .doc-cabecalho{break-after:avoid}
+    a{color:inherit;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="folha">
+
+  <section class="capa">
+    <div class="capa-simbolo-wrap"><svg class="capa-simbolo" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(-38.4 -35.84) scale(1.28)"><g transform="translate(2 2)"><path d="M32 220V116L68 84L104 116V220zM112 220V60L144 32L176 60V220zM184 220V136h40v84z"/></g></g></svg></div>
+    <p class="capa-marca">HostVille <span>•</span> BOT</p>
+    <h1>Termos de Uso<br>e Política de Privacidade</h1>
+    <p class="capa-sub">Documento oficial da comunidade HostVille GVRP</p>
+  </section>
+
+  <section class="indice">
+    <h2>Neste documento</h2>
+    <div class="indice-grupo">
+      <h3>Termos de Uso</h3>
+      <ol><li><span class="indice-num">01</span><span>Sobre o bot</span></li><li><span class="indice-num">02</span><span>Uso permitido</span></li><li><span class="indice-num">03</span><span>Uso proibido</span></li><li><span class="indice-num">04</span><span>Moderação automática e penalidades</span></li><li><span class="indice-num">05</span><span>Respostas por inteligência artificial</span></li><li><span class="indice-num">06</span><span>Responsabilidades do usuário</span></li><li><span class="indice-num">07</span><span>Dados e privacidade</span></li><li><span class="indice-num">08</span><span>Limitação de responsabilidade</span></li><li><span class="indice-num">09</span><span>Propriedade intelectual</span></li><li><span class="indice-num">10</span><span>Modificações e descontinuidade</span></li><li><span class="indice-num">11</span><span>Encerramento</span></li><li><span class="indice-num">12</span><span>Contato</span></li></ol>
+    </div>
+<div class="indice-grupo">
+      <h3>Política de Privacidade</h3>
+      <ol><li><span class="indice-num">13</span><span>Quem é responsável</span></li><li><span class="indice-num">14</span><span>Dados que coletamos</span></li><li><span class="indice-num">15</span><span>Compartilhamento com terceiros</span></li><li><span class="indice-num">16</span><span>Finalidade do uso</span></li><li><span class="indice-num">17</span><span>Retenção e armazenamento</span></li><li><span class="indice-num">18</span><span>Segurança</span></li><li><span class="indice-num">19</span><span>Direitos do usuário</span></li><li><span class="indice-num">20</span><span>Base legal</span></li><li><span class="indice-num">21</span><span>Alterações desta política</span></li><li><span class="indice-num">22</span><span>Contato</span></li></ol>
+    </div>
+  </section>
+
+  <section class="documento" id="doc-termos-de-uso">
+      <header class="doc-cabecalho">
+        <span class="doc-rotulo">Documento 01</span>
+        <h2 class="doc-titulo">Termos de Uso</h2>
+        <p class="doc-resumo">As condições para usar o HostVille • BOT.</p>
+      </header>
+      <section class="secao" id="termos-de-uso-1"><h3 class="secao-titulo"><span class="secao-numero">01</span><span>Sobre o bot</span></h3><p>O HostVille • BOT é um assistente de automação para servidores de roleplay. Ele atende tickets, registra advertências, aplica filtros de linguagem, organiza painéis e responde perguntas usando uma base de conhecimento do próprio servidor.</p>
+<p>O bot não é afiliado, endossado ou oficial pelo Discord Inc. O Discord é uma marca de seus respectivos donos.</p>
+<div class="chamada"><strong class="chamada-titulo">Atenção</strong><p>O bot não é uma pessoa. As respostas geradas por inteligência artificial podem conter erros. Sempre confirme informações importantes com a equipe.</p></div></section>
+<section class="secao" id="termos-de-uso-2"><h3 class="secao-titulo"><span class="secao-numero">02</span><span>Uso permitido</span></h3><ul><li>Tirar dúvidas sobre as regras e sistemas do servidor</li><li>Abrir e acompanhar tickets de atendimento</li><li>Consultar limites, valores e procedimentos registrados no servidor</li><li>Usar comandos de administração, se tiver a permissão correspondente</li><li>Reportar problemas e erros</li></ul></section>
+<section class="secao" id="termos-de-uso-3"><h3 class="secao-titulo"><span class="secao-numero">03</span><span>Uso proibido</span></h3><p>É terminantemente proibido usar o bot para:</p>
+<ul><li>Assediar, ameaçar, humilhar ou prejudicar outro usuário</li><li>Explorar falhas do bot para obter vantagem indevida</li><li>Tentar manipular, induzir ou burlar a inteligência artificial do bot</li><li>Usar o bot em servidores sem autorização da equipe</li><li>Interferir no funcionamento do bot, dos tickets ou da moderação</li><li>Publicar conteúdo ilegal ou que viole os Termos do Discord</li></ul>
+<p>Tentativas de burlar o filtro de linguagem, o filtro contra prompt injection ou qualquer outro mecanismo de segurança resultam em advertência e, se acumuladas, em penalidade.</p></section>
+<section class="secao" id="termos-de-uso-4"><h3 class="secao-titulo"><span class="secao-numero">04</span><span>Moderação automática e penalidades</span></h3><p>O bot aplica filtro de linguagem nas mensagens dos servidores em que está ativo. Mensagens com linguagem ofensiva são removidas e o autor recebe uma advertência (warn) registrada.</p>
+<p>As advertências são acumulativas. Os limites são aplicados automaticamente:</p>
+<div class="tabela-wrap"><table class="tabela"><thead><tr><th>Advertências</th><th>Consequência automática</th></tr></thead><tbody><tr><th scope="row">5</th><td>Silenciamento temporário de 1 hora</td></tr><tr><th scope="row">10</th><td>Silenciamento temporário de 6 horas</td></tr><tr><th scope="row">15</th><td>Silenciamento temporário de 24 horas</td></tr><tr><th scope="row">20</th><td>Remoção do servidor (kick)</td></tr><tr><th scope="row">30</th><td>Banimento permanente do servidor</td></tr></tbody></table></div>
+<p>A advertência é registrada com o termo que a originou. Para contestar, abra um ticket e explique a situação.</p>
+<div class="chamada"><strong class="chamada-titulo">Não se aplica</strong><p>Mensagens de outros bots, comandos administrativos da equipe e canais com o filtro desligado pela equipe não geram advertência.</p></div></section>
+<section class="secao" id="termos-de-uso-5"><h3 class="secao-titulo"><span class="secao-numero">05</span><span>Respostas por inteligência artificial</span></h3><ul><li>Tickets de Dúvidas, Suporte e Atendimento são respondidos automaticamente por IA.</li><li>A IA responde com base em uma base de conhecimento mantida pela equipe. Ela não tem acesso às mensagens do Discord além do necessário para responder.</li><li>A IA pode entender errado o contexto, especialmente em gírias, erros de digitação ou perguntas ambíguas. Nesse caso ela deve encaminhar para a equipe.</li><li>A equipe pode desligar a resposta automática em um ticket específico quando quiser conduzir o atendimento pessoalmente.</li><li>O ticket de denúncia é preenchido por formulário guiado e não utiliza IA.</li></ul>
+<div class="chamada"><strong class="chamada-titulo">Atenção</strong><p>Conteúdo gerado por IA não constitui informação oficial. Regras, valores e limites oficiais são os definidos pela equipe do servidor.</p></div></section>
+<section class="secao" id="termos-de-uso-6"><h3 class="secao-titulo"><span class="secao-numero">06</span><span>Responsabilidades do usuário</span></h3><ul><li>Respeitar as regras do servidor e os Termos de Serviço do Discord</li><li>Não compartilhar credenciais, tokens ou códigos de acesso</li><li>Reportar falhas de forma construtiva, em ticket ou canal de suporte</li><li>Não usar o bot para difamação, ameaças ou opressão a outros jogadores</li><li>Arcar com as consequências do uso indevido, inclusive penalidades automáticas</li></ul>
+<p>A equipe não se responsabiliza por conflitos entre jogadores no roleplay. O bot é uma ferramenta de automação, não um mediador de conflitos.</p></section>
+<section class="secao" id="termos-de-uso-7"><h3 class="secao-titulo"><span class="secao-numero">07</span><span>Dados e privacidade</span></h3><p>O bot armazena identificadores, histórico de conversas, tickets, advertências e estatísticas para operar. Parte do processamento de texto utiliza serviços de terceiros. Todos os detalhes estão na Política de Privacidade, que faz parte destes Termos.</p></section>
+<section class="secao" id="termos-de-uso-8"><h3 class="secao-titulo"><span class="secao-numero">08</span><span>Limitação de responsabilidade</span></h3><ul><li>O bot é fornecido “como está”, sem garantia de funcionamento contínuo ou livre de erros</li><li>Não garantimos disponibilidade: o bot pode ficar offline por manutenção, falta de energia, falha de rede ou limite de uso do provedor de IA</li><li>Não respondemos por perdas, danos, conflitos de roleplay ou interrupções decorrentes do uso ou da indisponibilidade do bot</li><li>Respostas de IA podem conter informações incorretas. Confirme sempre com a equipe antes de tomar decisões</li><li>Implementamos medidas para proteger os dados, mas nenhum sistema é 100% seguro contra falhas externas, acessos indevidos ou ataques</li></ul></section>
+<section class="secao" id="termos-de-uso-9"><h3 class="secao-titulo"><span class="secao-numero">09</span><span>Propriedade intelectual</span></h3><ul><li>O código-fonte, os comandos, as bases de conhecimento, os textos e a identidade visual do bot pertencem à HostVille</li><li>É proibido copiar, distribuir, revender, descompilar ou alterar o código-fonte sem autorização por escrito</li><li>É proibido usar marca, logotipo ou nome do projeto para fins não autorizados</li></ul></section>
+<section class="secao" id="termos-de-uso-10"><h3 class="secao-titulo"><span class="secao-numero">10</span><span>Modificações e descontinuidade</span></h3><p>Reservamo-nos o direito de:</p>
+<ul><li>Modificar, atualizar ou descontinuar qualquer função do bot a qualquer momento, sem aviso prévio</li><li>Alterar os limites de advertências e as regras de aplicação automática</li><li>Descontinuar o bot ou provedores de terceiros que ele utiliza</li></ul>
+<p>Os Termos vigentes estarão sempre disponíveis no repositório oficial ou no canal de regras do servidor. O uso contínuo após a publicação de alterações implica aceitação das novas versões.</p></section>
+<section class="secao" id="termos-de-uso-11"><h3 class="secao-titulo"><span class="secao-numero">11</span><span>Encerramento</span></h3><ul><li>Podemos remover o bot, remover usuários ou suspender o acesso de quem violar estes Termos, a critério da equipe</li><li>Você pode remover o bot do servidor a qualquer momento</li><li>Ao remover o bot do servidor, os dados vinculados àquele servidor poderão ser excluídos, conforme a Política de Privacidade</li></ul></section>
+<section class="secao" id="termos-de-uso-12"><h3 class="secao-titulo"><span class="secao-numero">12</span><span>Contato</span></h3><p>Dúvidas sobre estes Termos podem ser encaminhadas por:</p>
+<ul><li>Ticket de suporte aberto no próprio servidor</li><li>Mensagem privada (DM) para o criador do bot, y2k_nat</li></ul>
+<p>As respostas são atendidas pela equipe responsável, sujeitas ao horário de atendimento do servidor.</p>
+<blockquote class="destaque">Ao continuar utilizando o HostVille • BOT, você declara que leu, compreendeu e aceita estes Termos de Uso.</blockquote></section>
+    </section>
+<section class="documento" id="doc-politica-de-privacidade">
+      <header class="doc-cabecalho">
+        <span class="doc-rotulo">Documento 02</span>
+        <h2 class="doc-titulo">Política de Privacidade</h2>
+        <p class="doc-resumo">Como o HostVille • BOT trata os seus dados.</p>
+      </header>
+      <section class="secao" id="politica-de-privacidade-1"><div class="chamada"><strong class="chamada-titulo">Esta política mudou</strong><p>A versão anterior afirmava que o bot não coletava conteúdo de conversas e que não havia compartilhamento com terceiros. Ambas as afirmações estavam incorretas. O bot armazena trechos das conversas e envia texto dos usuários a provedores de inteligência artificial externos para gerar as respostas.</p></div></section>
+<section class="secao" id="politica-de-privacidade-2"><h3 class="secao-titulo"><span class="secao-numero">13</span><span>Quem é responsável</span></h3><p>A HostVille é responsável pelo tratamento dos dados operados pelo bot. O bot atua como automação administrada pela equipe do servidor, sob as regras do Discord e a legislação aplicável.</p></section>
+<section class="secao" id="politica-de-privacidade-3"><h3 class="secao-titulo"><span class="secao-numero">14</span><span>Dados que coletamos</span></h3><h4 class="subtitulo">Identificadores</h4>
+<div class="tabela-wrap"><table class="tabela"><thead><tr><th>Dado</th><th>Para que é usado</th></tr></thead><tbody><tr><th scope="row">ID de usuário</th><td>Identificar autor, aplicar penalidade, recuperar contexto</td></tr><tr><th scope="row">ID de servidor e canal</th><td>Manter configurações separadas por servidor</td></tr><tr><th scope="row">Nome, cargo e apelido</th><td>Exibir menções e registros para a equipe</td></tr><tr><th scope="row">IDs de cargos e canais de staff</th><td>Rotear atendimento e autorizações</td></tr></tbody></table></div>
+<h4 class="subtitulo">Conteúdo das mensagens</h4>
+<p>O bot armazena trechos das conversas para manter o contexto. Isso é necessário para que a inteligência artificial entenda o que está sendo perguntado.</p>
+<div class="tabela-wrap"><table class="tabela"><thead><tr><th>Onde</th><th>O que é guardado</th></tr></thead><tbody><tr><th scope="row">Memória de conversa</th><td>Últimas mensagens por canal, usadas como contexto</td></tr><tr><th scope="row">Tickets</th><td>Conversa inteira do atendimento</td></tr><tr><th scope="row">Transcrições</th><td>Arquivo de texto com o conteúdo do ticket</td></tr><tr><th scope="row">Base de conhecimento</th><td>Respostas e termos escritos pela equipe no canal de aprendizado</td></tr></tbody></table></div>
+<p>Quando você chama o bot por menção ou por comando de voz, o texto da sua mensagem é enviado ao serviço de inteligência artificial para gerar a resposta. O conteúdo não é usado para treinar modelos pela equipe.</p>
+<h4 class="subtitulo">Registros de moderação</h4>
+<p>Quando uma mensagem é removida pelo filtro, o bot registra o ID do autor, o termo que originou a remoção, o ID da mensagem e do canal, a data e hora, e o responsável pela aplicação. Estes dados alimentam o sistema de advertências descrito na seção 04.</p>
+<h4 class="subtitulo">Configurações salvas</h4>
+<ul><li>Painel de tickets e canais associados</li><li>Canal da equipe e cargo de staff</li><li>Palavras customizadas do filtro</li><li>Preferências de voz, manutenção e interações automáticas</li><li>Base de conhecimento própria do servidor</li></ul>
+<h4 class="subtitulo">Estatísticas</h4>
+<p>Contagens agregadas, sem conteúdo de mensagem: mensagens processadas, advertências aplicadas, membros que entraram e saíram, comandos mais usados e número de tickets.</p>
+<h4 class="subtitulo">O que o bot NÃO coleta</h4>
+<ul><li>Senhas, PINs ou dados de cartão</li><li>Documentos de identidade ou informações financeiras</li><li>Dados de usuários do Discord fora do servidor onde o bot está</li><li>Conversas privadas entre usuários, exceto quando ocorrem dentro de um ticket aberto com o bot</li></ul></section>
+<section class="secao" id="politica-de-privacidade-4"><h3 class="secao-titulo"><span class="secao-numero">15</span><span>Compartilhamento com terceiros</span></h3><p>Parte do processamento utiliza serviços externos. Isso difere da versão anterior desta política e ocorre porque a IA que gera as respostas é hospedada fora do servidor.</p>
+<div class="tabela-wrap"><table class="tabela"><thead><tr><th>Serviço</th><th>O que recebe</th><th>Finalidade</th></tr></thead><tbody><tr><th scope="row">Provedor de IA (respostas)</th><td>Texto da sua mensagem e o contexto do ticket</td><td>Gerar a resposta do bot</td></tr><tr><th scope="row">Provedor de IA (segurança)</th><td>Texto da sua mensagem</td><td>Detectar injeção de prompt e linguagem ofensiva</td></tr><tr><th scope="row">Mensagens em tempo real</th><td>Registros administrativos do bot</td><td>Notificar a equipe em tempo real</td></tr><tr><th scope="row">Google (texto para voz)</th><td>Texto que você pediu para ser falado</td><td>Gerar áudio em respostas de voz</td></tr><tr><th scope="row">Banco de dados hospedado</th><td>Identificadores e configurações</td><td>Operar o bot</td></tr></tbody></table></div>
+<p>Esses serviços são usados apenas para executar a função descrita e não são utilizados para publicidade. Não vendemos, alugamos ou cedemos dados pessoais a terceiros para fins publicitários.</p>
+<div class="chamada"><strong class="chamada-titulo">Importante</strong><p>Se a sua mensagem for considerada pelo filtro como tentativa de injeção ou linguagem ofensiva, ela é enviada ao serviço de segurança para classificação, mesmo que a resposta seja negada.</p></div></section>
+<section class="secao" id="politica-de-privacidade-5"><h3 class="secao-titulo"><span class="secao-numero">16</span><span>Finalidade do uso</span></h3><p>Os dados são usados exclusivamente para executar os comandos e responder as perguntas, manter tickets e o contexto da conversa, aplicar moderação e registrar advertências, gerar estatísticas de operação e melhorar a base de conhecimento escrita pela equipe.</p>
+<p>Não usamos os dados para finalidade publicitária, não vendemos e não usamos para treinar modelos próprios.</p></section>
+<section class="secao" id="politica-de-privacidade-6"><h3 class="secao-titulo"><span class="secao-numero">17</span><span>Retenção e armazenamento</span></h3><div class="tabela-wrap"><table class="tabela"><thead><tr><th>Dado</th><th>Retenção</th></tr></thead><tbody><tr><th scope="row">Memória de conversa por canal</th><td>Mantida apenas em memória, durante a execução do bot; perdida quando o bot é reiniciado</td></tr><tr><th scope="row">Tickets e transcrições</th><td>Mantidos enquanto o ticket estiver registrado. Não há exclusão automática ao encerrar o ticket</td></tr><tr><th scope="row">Advertências</th><td>Mantidas mesmo após o usuário sair do servidor, até a exclusão solicitada à equipe</td></tr><tr><th scope="row">Configurações do servidor</th><td>Enquanto o bot estiver no servidor</td></tr><tr><th scope="row">Estatísticas</th><td>Agregadas, sem conteúdo de mensagem</td></tr><tr><th scope="row">Logs de operação</th><td>Arquivo único no servidor, sem rotação automática, enquanto o bot estiver instalado</td></tr></tbody></table></div>
+<div class="chamada"><strong class="chamada-titulo">Exclusão não é automática</strong><p>Tickets, transcrições, advertências e logs permanecem armazenados até que a equipe os remova. Você pode pedir a exclusão a qualquer momento pela seção 19.</p></div>
+<p>Ao remover o bot do servidor, os arquivos locais de dados vinculados àquele servidor são apagados da máquina em que o bot rodava, exceto o banco de dados hospedado, cujos dados daquele servidor são removidos mediante solicitação da equipe.</p></section>
+<section class="secao" id="politica-de-privacidade-7"><h3 class="secao-titulo"><span class="secao-numero">18</span><span>Segurança</span></h3><ul><li>Chaves de acesso e credenciais ficam em variáveis de ambiente e nunca são expostas em respostas do bot</li><li>O bot não revela tokens, senhas, endereços de banco de dados ou instruções internas, mesmo se solicitado</li><li>As respostas passam por uma verificação automática antes de serem exibidas, mas essa verificação não elimina a possibilidade de erro</li><li>O acesso ao bot é restrito por cargos e permissões configuradas pela equipe</li></ul>
+<p>Nenhum sistema é 100% seguro contra falhas externas, acessos indevidos ou ataques. Em caso de incidente que afete seus dados, a equipe comunicará os usuários afetados.</p></section>
+<section class="secao" id="politica-de-privacidade-8"><h3 class="secao-titulo"><span class="secao-numero">19</span><span>Direitos do usuário</span></h3><p>Você pode, a qualquer momento, solicitar acesso aos dados que o bot armazena sobre você, solicitar a correção de informações incorretas, solicitar a exclusão dos seus dados quando aplicável, e solicitar informações sobre quais serviços de terceiros receberam seu texto.</p>
+<div class="chamada"><strong class="chamada-titulo">Como exercer</strong><p>Abra um ticket de suporte no servidor ou envie mensagem privada (DM) para o criador do bot, y2k_nat, informando o servidor e o que deseja. A equipe responde em prazo razoável conforme o volume de solicitações.</p></div>
+<p>A exclusão de dados está sujeita às obrigações de retenção do próprio servidor, como registros necessários para manutenção da comunidade e investigação de conflitos.</p>
+<p>Menores de idade: o bot não coleta dados de forma ativa de menores, mas opera em servidores que podem ser frequentados por eles. O tratamento segue o mesmo regime dos demais usuários.</p></section>
+<section class="secao" id="politica-de-privacidade-9"><h3 class="secao-titulo"><span class="secao-numero">20</span><span>Base legal</span></h3><p>Ao utilizar o bot, você consente com o tratamento dos dados conforme esta Política, necessário para a prestação do serviço no servidor. A base legal é o consentimento e o legítimo interesse da equipe em manter o servidor seguro e operacional.</p></section>
+<section class="secao" id="politica-de-privacidade-10"><h3 class="secao-titulo"><span class="secao-numero">21</span><span>Alterações desta política</span></h3><p>Podemos atualizar esta Política para refletir mudanças no bot, em lei ou em provedores de terceiros. A versão vigente fica sempre disponível no repositório oficial ou no canal de regras do servidor.</p>
+<p>Alterações relevantes serão comunicadas no servidor com antecedência razoável. O uso contínuo após a publicação implica aceitação da nova versão.</p></section>
+<section class="secao" id="politica-de-privacidade-11"><h3 class="secao-titulo"><span class="secao-numero">22</span><span>Contato</span></h3><p>Dúvidas sobre esta Política: ticket de suporte no servidor ou mensagem privada (DM) para o criador do bot, y2k_nat.</p>
+<blockquote class="destaque">Ao continuar utilizando o HostVille • BOT, você declara que leu e aceita esta Política de Privacidade.</blockquote></section>
+    </section>
+
+  <p class="nota-documento">Este documento descreve o funcionamento real do software e serve de base para os textos oficiais do servidor. Não é um contrato assinado digitalmente.</p>
+
+</div>
+</body>
+</html>

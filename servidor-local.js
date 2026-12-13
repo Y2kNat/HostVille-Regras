@@ -27,7 +27,7 @@ const handlerChat = require("./api/chat.js");
 const handlerTts = require("./api/tts.js");
 const handlerConfig = require("./api/config.js");
 
-const ARQUIVOS_PUBLICOS = new Set(["index.html", "404.html", "favicon.ico", "favicon.svg", "favicon-dark.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "maskable-512.png", "site.webmanifest"]);
+const ARQUIVOS_PUBLICOS = new Set(["index.html", "404.html", "favicon.ico", "favicon.svg", "favicon-dark.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "maskable-512.png", "site.webmanifest", "og-image.png", "documentos/termos-hostville-bot.pdf", "documentos/termos.html", "documentos/embed-documentos-legais.png"]);
 
 const TIPOS = {
   ".html": "text/html; charset=utf-8",
@@ -39,6 +39,7 @@ const TIPOS = {
   ".jpg": "image/jpeg",
   ".ico": "image/x-icon",
   ".webmanifest": "application/manifest+json",
+  ".pdf": "application/pdf",
   ".ttf": "font/ttf",
   ".md": "text/markdown; charset=utf-8"
 };

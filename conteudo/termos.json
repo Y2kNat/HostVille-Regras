@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "titulo": "Termos de Uso",
+    "subtitulo": "HostVille • BOT",
+    "resumo": "Termos de Uso e Política de Privacidade do HostVille • BOT.",
+    "introducao": "Este documento e a Política de Privacidade formam o contrato de uso do HostVille • BOT. Ao interagir com o bot você aceita ambos. Se não concorda, não utilize o bot.",
+    "pdf": "documentos/termos-hostville-bot.pdf",
+    "pdfRotulo": "Baixar PDF",
+    "nota": "Este documento descreve o funcionamento real do software e serve de base para os textos oficiais do servidor. Não é um contrato assinado digitalmente."
+  },
+  "documentos": [
+    {
+      "id": "termos-de-uso",
+      "titulo": "Termos de Uso",
+      "resumo": "As condições para usar o HostVille • BOT.",
+      "secoes": [
+        {
+          "numero": "01",
+          "titulo": "Sobre o bot",
+          "blocos": [
+            { "tipo": "texto", "texto": "O HostVille • BOT é um assistente de automação para servidores de roleplay. Ele atende tickets, registra advertências, aplica filtros de linguagem, organiza painéis e responde perguntas usando uma base de conhecimento do próprio servidor." },
+            { "tipo": "texto", "texto": "O bot não é afiliado, endossado ou oficial pelo Discord Inc. O Discord é uma marca de seus respectivos donos." },
+            { "tipo": "alerta", "titulo": "Atenção", "texto": "O bot não é uma pessoa. As respostas geradas por inteligência artificial podem conter erros. Sempre confirme informações importantes com a equipe." }
+          ]
+        },
+        {
+          "numero": "02",
+          "titulo": "Uso permitido",
+          "blocos": [
+            { "tipo": "lista", "itens": ["Tirar dúvidas sobre as regras e sistemas do servidor", "Abrir e acompanhar tickets de atendimento", "Consultar limites, valores e procedimentos registrados no servidor", "Usar comandos de administração, se tiver a permissão correspondente", "Reportar problemas e erros"] }
+          ]
+        },
+        {
+          "numero": "03",
+          "titulo": "Uso proibido",
+          "blocos": [
+            { "tipo": "texto", "texto": "É terminantemente proibido usar o bot para:" },
+            { "tipo": "lista", "itens": ["Assediar, ameaçar, humilhar ou prejudicar outro usuário", "Explorar falhas do bot para obter vantagem indevida", "Tentar manipular, induzir ou burlar a inteligência artificial do bot", "Usar o bot em servidores sem autorização da equipe", "Interferir no funcionamento do bot, dos tickets ou da moderação", "Publicar conteúdo ilegal ou que viole os Termos do Discord"] },
+            { "tipo": "texto", "texto": "Tentativas de burlar o filtro de linguagem, o filtro contra prompt injection ou qualquer outro mecanismo de segurança resultam em advertência e, se acumuladas, em penalidade." }
+          ]
+        },
+        {
+          "numero": "04",
+          "titulo": "Moderação automática e penalidades",
+          "blocos": [
+            { "tipo": "texto", "texto": "O bot aplica filtro de linguagem nas mensagens dos servidores em que está ativo. Mensagens com linguagem ofensiva são removidas e o autor recebe uma advertência (warn) registrada." },
+            { "tipo": "texto", "texto": "As advertências são acumulativas. Os limites são aplicados automaticamente:" },
+            { "tipo": "tabela", "cabecalho": ["Advertências", "Consequência automática"], "linhas": [["5", "Silenciamento temporário de 1 hora"], ["10", "Silenciamento temporário de 6 horas"], ["15", "Silenciamento temporário de 24 horas"], ["20", "Remoção do servidor (kick)"], ["30", "Banimento permanente do servidor"]] },
+            { "tipo": "texto", "texto": "A advertência é registrada com o termo que a originou. Para contestar, abra um ticket e explique a situação." },
+            { "tipo": "alerta", "titulo": "Não se aplica", "texto": "Mensagens de outros bots, comandos administrativos da equipe e canais com o filtro desligado pela equipe não geram advertência." }
+          ]
+        },
+        {
+          "numero": "05",
+          "titulo": "Respostas por inteligência artificial",
+          "blocos": [
+            { "tipo": "lista", "itens": ["Tickets de Dúvidas, Suporte e Atendimento são respondidos automaticamente por IA.", "A IA responde com base em uma base de conhecimento mantida pela equipe. Ela não tem acesso às mensagens do Discord além do necessário para responder.", "A IA pode entender errado o contexto, especialmente em gírias, erros de digitação ou perguntas ambíguas. Nesse caso ela deve encaminhar para a equipe.", "A equipe pode desligar a resposta automática em um ticket específico quando quiser conduzir o atendimento pessoalmente.", "O ticket de denúncia é preenchido por formulário guiado e não utiliza IA."] },
+            { "tipo": "alerta", "titulo": "Atenção", "texto": "Conteúdo gerado por IA não constitui informação oficial. Regras, valores e limites oficiais são os definidos pela equipe do servidor." }
+          ]
+        },
+        {
+          "numero": "06",
+          "titulo": "Responsabilidades do usuário",
+          "blocos": [
+            { "tipo": "lista", "itens": ["Respeitar as regras do servidor e os Termos de Serviço do Discord", "Não compartilhar credenciais, tokens ou códigos de acesso", "Reportar falhas de forma construtiva, em ticket ou canal de suporte", "Não usar o bot para difamação, ameaças ou opressão a outros jogadores", "Arcar com as consequências do uso indevido, inclusive penalidades automáticas"] },
+            { "tipo": "texto", "texto": "A equipe não se responsabiliza por conflitos entre jogadores no roleplay. O bot é uma ferramenta de automação, não um mediador de conflitos." }
+          ]
+        },
+        {
+          "numero": "07",
+          "titulo": "Dados e privacidade",
+          "blocos": [
+            { "tipo": "texto", "texto": "O bot armazena identificadores, histórico de conversas, tickets, advertências e estatísticas para operar. Parte do processamento de texto utiliza serviços de terceiros. Todos os detalhes estão na Política de Privacidade, que faz parte destes Termos." }
+          ]
+        },
+        {
+          "numero": "08",
+          "titulo": "Limitação de responsabilidade",
+          "blocos": [
+            { "tipo": "lista", "itens": ["O bot é fornecido “como está”, sem garantia de funcionamento contínuo ou livre de erros", "Não garantimos disponibilidade: o bot pode ficar offline por manutenção, falta de energia, falha de rede ou limite de uso do provedor de IA", "Não respondemos por perdas, danos, conflitos de roleplay ou interrupções decorrentes do uso ou da indisponibilidade do bot", "Respostas de IA podem conter informações incorretas. Confirme sempre com a equipe antes de tomar decisões", "Implementamos medidas para proteger os dados, mas nenhum sistema é 100% seguro contra falhas externas, acessos indevidos ou ataques"] }
+          ]
+        },
+        {
+          "numero": "09",
+          "titulo": "Propriedade intelectual",
+          "blocos": [
+            { "tipo": "lista", "itens": ["O código-fonte, os comandos, as bases de conhecimento, os textos e a identidade visual do bot pertencem à HostVille", "É proibido copiar, distribuir, revender, descompilar ou alterar o código-fonte sem autorização por escrito", "É proibido usar marca, logotipo ou nome do projeto para fins não autorizados"] }
+          ]
+        },
+        {
+          "numero": "10",
+          "titulo": "Modificações e descontinuidade",
+          "blocos": [
+            { "tipo": "texto", "texto": "Reservamo-nos o direito de:" },
+            { "tipo": "lista", "itens": ["Modificar, atualizar ou descontinuar qualquer função do bot a qualquer momento, sem aviso prévio", "Alterar os limites de advertências e as regras de aplicação automática", "Descontinuar o bot ou provedores de terceiros que ele utiliza"] },
+            { "tipo": "texto", "texto": "Os Termos vigentes estarão sempre disponíveis no repositório oficial ou no canal de regras do servidor. O uso contínuo após a publicação de alterações implica aceitação das novas versões." }
+          ]
+        },
+        {
+          "numero": "11",
+          "titulo": "Encerramento",
+          "blocos": [
+            { "tipo": "lista", "itens": ["Podemos remover o bot, remover usuários ou suspender o acesso de quem violar estes Termos, a critério da equipe", "Você pode remover o bot do servidor a qualquer momento", "Ao remover o bot do servidor, os dados vinculados àquele servidor poderão ser excluídos, conforme a Política de Privacidade"] }
+          ]
+        },
+        {
+          "numero": "12",
+          "titulo": "Contato",
+          "blocos": [
+            { "tipo": "texto", "texto": "Dúvidas sobre estes Termos podem ser encaminhadas por:" },
+            { "tipo": "lista", "itens": ["Ticket de suporte aberto no próprio servidor", "Mensagem privada (DM) para o criador do bot, y2k_nat"] },
+            { "tipo": "texto", "texto": "As respostas são atendidas pela equipe responsável, sujeitas ao horário de atendimento do servidor." },
+            { "tipo": "destaque", "texto": "Ao continuar utilizando o HostVille • BOT, você declara que leu, compreendeu e aceita estes Termos de Uso." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "politica-de-privacidade",
+      "titulo": "Política de Privacidade",
+      "resumo": "Como o HostVille • BOT trata os seus dados.",
+      "secoes": [
+        {
+          "numero": "",
+          "titulo": "",
+          "blocos": [
+            { "tipo": "alerta", "titulo": "Esta política mudou", "texto": "A versão anterior afirmava que o bot não coletava conteúdo de conversas e que não havia compartilhamento com terceiros. Ambas as afirmações estavam incorretas. O bot armazena trechos das conversas e envia texto dos usuários a provedores de inteligência artificial externos para gerar as respostas." }
+          ]
+        },
+        {
+          "numero": "13",
+          "titulo": "Quem é responsável",
+          "blocos": [
+            { "tipo": "texto", "texto": "A HostVille é responsável pelo tratamento dos dados operados pelo bot. O bot atua como automação administrada pela equipe do servidor, sob as regras do Discord e a legislação aplicável." }
+          ]
+        },
+        {
+          "numero": "14",
+          "titulo": "Dados que coletamos",
+          "blocos": [
+            { "tipo": "subtitulo", "texto": "Identificadores" },
+            { "tipo": "tabela", "cabecalho": ["Dado", "Para que é usado"], "linhas": [["ID de usuário", "Identificar autor, aplicar penalidade, recuperar contexto"], ["ID de servidor e canal", "Manter configurações separadas por servidor"], ["Nome, cargo e apelido", "Exibir menções e registros para a equipe"], ["IDs de cargos e canais de staff", "Rotear atendimento e autorizações"]] },
+            { "tipo": "subtitulo", "texto": "Conteúdo das mensagens" },
+            { "tipo": "texto", "texto": "O bot armazena trechos das conversas para manter o contexto. Isso é necessário para que a inteligência artificial entenda o que está sendo perguntado." },
+            { "tipo": "tabela", "cabecalho": ["Onde", "O que é guardado"], "linhas": [["Memória de conversa", "Últimas mensagens por canal, usadas como contexto"], ["Tickets", "Conversa inteira do atendimento"], ["Transcrições", "Arquivo de texto com o conteúdo do ticket"], ["Base de conhecimento", "Respostas e termos escritos pela equipe no canal de aprendizado"]] },
+            { "tipo": "texto", "texto": "Quando você chama o bot por menção ou por comando de voz, o texto da sua mensagem é enviado ao serviço de inteligência artificial para gerar a resposta. O conteúdo não é usado para treinar modelos pela equipe." },
+            { "tipo": "subtitulo", "texto": "Registros de moderação" },
+            { "tipo": "texto", "texto": "Quando uma mensagem é removida pelo filtro, o bot registra o ID do autor, o termo que originou a remoção, o ID da mensagem e do canal, a data e hora, e o responsável pela aplicação. Estes dados alimentam o sistema de advertências descrito na seção 04." },
+            { "tipo": "subtitulo", "texto": "Configurações salvas" },
+            { "tipo": "lista", "itens": ["Painel de tickets e canais associados", "Canal da equipe e cargo de staff", "Palavras customizadas do filtro", "Preferências de voz, manutenção e interações automáticas", "Base de conhecimento própria do servidor"] },
+            { "tipo": "subtitulo", "texto": "Estatísticas" },
+            { "tipo": "texto", "texto": "Contagens agregadas, sem conteúdo de mensagem: mensagens processadas, advertências aplicadas, membros que entraram e saíram, comandos mais usados e número de tickets." },
+            { "tipo": "subtitulo", "texto": "O que o bot NÃO coleta" },
+            { "tipo": "lista", "itens": ["Senhas, PINs ou dados de cartão", "Documentos de identidade ou informações financeiras", "Dados de usuários do Discord fora do servidor onde o bot está", "Conversas privadas entre usuários, exceto quando ocorrem dentro de um ticket aberto com o bot"] }
+          ]
+        },
+        {
+          "numero": "15",
+          "titulo": "Compartilhamento com terceiros",
+          "blocos": [
+            { "tipo": "texto", "texto": "Parte do processamento utiliza serviços externos. Isso difere da versão anterior desta política e ocorre porque a IA que gera as respostas é hospedada fora do servidor." },
+            { "tipo": "tabela", "cabecalho": ["Serviço", "O que recebe", "Finalidade"], "linhas": [["Provedor de IA (respostas)", "Texto da sua mensagem e o contexto do ticket", "Gerar a resposta do bot"], ["Provedor de IA (segurança)", "Texto da sua mensagem", "Detectar injeção de prompt e linguagem ofensiva"], ["Mensagens em tempo real", "Registros administrativos do bot", "Notificar a equipe em tempo real"], ["Google (texto para voz)", "Texto que você pediu para ser falado", "Gerar áudio em respostas de voz"], ["Banco de dados hospedado", "Identificadores e configurações", "Operar o bot"]] },
+            { "tipo": "texto", "texto": "Esses serviços são usados apenas para executar a função descrita e não são utilizados para publicidade. Não vendemos, alugamos ou cedemos dados pessoais a terceiros para fins publicitários." },
+            { "tipo": "alerta", "titulo": "Importante", "texto": "Se a sua mensagem for considerada pelo filtro como tentativa de injeção ou linguagem ofensiva, ela é enviada ao serviço de segurança para classificação, mesmo que a resposta seja negada." }
+          ]
+        },
+        {
+          "numero": "16",
+          "titulo": "Finalidade do uso",
+          "blocos": [
+            { "tipo": "texto", "texto": "Os dados são usados exclusivamente para executar os comandos e responder as perguntas, manter tickets e o contexto da conversa, aplicar moderação e registrar advertências, gerar estatísticas de operação e melhorar a base de conhecimento escrita pela equipe." },
+            { "tipo": "texto", "texto": "Não usamos os dados para finalidade publicitária, não vendemos e não usamos para treinar modelos próprios." }
+          ]
+        },
+        {
+          "numero": "17",
+          "titulo": "Retenção e armazenamento",
+          "blocos": [
+            { "tipo": "tabela", "cabecalho": ["Dado", "Retenção"], "linhas": [["Memória de conversa por canal", "Mantida apenas em memória, durante a execução do bot; perdida quando o bot é reiniciado"], ["Tickets e transcrições", "Mantidos enquanto o ticket estiver registrado. Não há exclusão automática ao encerrar o ticket"], ["Advertências", "Mantidas mesmo após o usuário sair do servidor, até a exclusão solicitada à equipe"], ["Configurações do servidor", "Enquanto o bot estiver no servidor"], ["Estatísticas", "Agregadas, sem conteúdo de mensagem"], ["Logs de operação", "Arquivo único no servidor, sem rotação automática, enquanto o bot estiver instalado"]] },
+            { "tipo": "alerta", "titulo": "Exclusão não é automática", "texto": "Tickets, transcrições, advertências e logs permanecem armazenados até que a equipe os remova. Você pode pedir a exclusão a qualquer momento pela seção 19." },
+            { "tipo": "texto", "texto": "Ao remover o bot do servidor, os arquivos locais de dados vinculados àquele servidor são apagados da máquina em que o bot rodava, exceto o banco de dados hospedado, cujos dados daquele servidor são removidos mediante solicitação da equipe." }
+          ]
+        },
+        {
+          "numero": "18",
+          "titulo": "Segurança",
+          "blocos": [
+            { "tipo": "lista", "itens": ["Chaves de acesso e credenciais ficam em variáveis de ambiente e nunca são expostas em respostas do bot", "O bot não revela tokens, senhas, endereços de banco de dados ou instruções internas, mesmo se solicitado", "As respostas passam por uma verificação automática antes de serem exibidas, mas essa verificação não elimina a possibilidade de erro", "O acesso ao bot é restrito por cargos e permissões configuradas pela equipe"] },
+            { "tipo": "texto", "texto": "Nenhum sistema é 100% seguro contra falhas externas, acessos indevidos ou ataques. Em caso de incidente que afete seus dados, a equipe comunicará os usuários afetados." }
+          ]
+        },
+        {
+          "numero": "19",
+          "titulo": "Direitos do usuário",
+          "blocos": [
+            { "tipo": "texto", "texto": "Você pode, a qualquer momento, solicitar acesso aos dados que o bot armazena sobre você, solicitar a correção de informações incorretas, solicitar a exclusão dos seus dados quando aplicável, e solicitar informações sobre quais serviços de terceiros receberam seu texto." },
+            { "tipo": "alerta", "titulo": "Como exercer", "texto": "Abra um ticket de suporte no servidor ou envie mensagem privada (DM) para o criador do bot, y2k_nat, informando o servidor e o que deseja. A equipe responde em prazo razoável conforme o volume de solicitações." },
+            { "tipo": "texto", "texto": "A exclusão de dados está sujeita às obrigações de retenção do próprio servidor, como registros necessários para manutenção da comunidade e investigação de conflitos." },
+            { "tipo": "texto", "texto": "Menores de idade: o bot não coleta dados de forma ativa de menores, mas opera em servidores que podem ser frequentados por eles. O tratamento segue o mesmo regime dos demais usuários." }
+          ]
+        },
+        {
+          "numero": "20",
+          "titulo": "Base legal",
+          "blocos": [
+            { "tipo": "texto", "texto": "Ao utilizar o bot, você consente com o tratamento dos dados conforme esta Política, necessário para a prestação do serviço no servidor. A base legal é o consentimento e o legítimo interesse da equipe em manter o servidor seguro e operacional." }
+          ]
+        },
+        {
+          "numero": "21",
+          "titulo": "Alterações desta política",
+          "blocos": [
+            { "tipo": "texto", "texto": "Podemos atualizar esta Política para refletir mudanças no bot, em lei ou em provedores de terceiros. A versão vigente fica sempre disponível no repositório oficial ou no canal de regras do servidor." },
+            { "tipo": "texto", "texto": "Alterações relevantes serão comunicadas no servidor com antecedência razoável. O uso contínuo após a publicação implica aceitação da nova versão." }
+          ]
+        },
+        {
+          "numero": "22",
+          "titulo": "Contato",
+          "blocos": [
+            { "tipo": "texto", "texto": "Dúvidas sobre esta Política: ticket de suporte no servidor ou mensagem privada (DM) para o criador do bot, y2k_nat." },
+            { "tipo": "destaque", "texto": "Ao continuar utilizando o HostVille • BOT, você declara que leu e aceita esta Política de Privacidade." }
+          ]
+        }
+      ]
+    }
+  ]
+}
