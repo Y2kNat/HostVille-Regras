@@ -11,7 +11,7 @@ Para testar localmente com a IA real: configure `NVIDIA_API_KEY` no `.env` e rod
 | `index.html` | Página única — serve na raiz `/` |
 | `api/chat.js` | Função Vercel: chama NVIDIA NIM e faz streaming |
 | `conhecimento/base.md` | Base de conhecimento injetada no prompt |
-| `conteudo/*.json` | Fonte original (usada por `gerar-base.py`) |
+| `conteudo/*.json` | Conteúdo do site (carregado pelo `index.html`) e da base da IA |
 | `vercel.json` | `cleanUrls`, redirects, headers |
 | `.env.example` | Modelo das variáveis |
 
@@ -39,7 +39,7 @@ git push -u origin main
 | `NVIDIA_BASE_URL` | `https://integrate.api.nvidia.com/v1` | não |
 | `IA_THINKING` | `auto` (ou `none` / `low` / `high`) | não |
 | `IA_ATIVA` | `true` (`0`/`false`/`no`/`nao` desligam; `1`/`true`/`sim`/`yes` ligam) | não |
-| `IA_MAX_TOKENS` | `500` | não |
+| `IA_MAX_TOKENS` | `4096` | não |
 | `IA_RATE_LIMIT` | `20` | não |
 | `IA_DAILY_LIMIT` | `800` | **sim, em produção** |
 | `UPSTASH_REDIS_REST_URL` | URL REST do Upstash | **sim, em produção** |

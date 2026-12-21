@@ -18,7 +18,7 @@ HostVille-Regras/
 ├── conhecimento/
 │   ├── base.md                 # base de conhecimento usada no prompt
 │   └── gerar-base.py           # regenera base.md a partir de conteudo/
-├── conteudo/                   # JSONs originais (fonte do CONTEUDO e da base)
+├── conteudo/                   # JSONs carregados pelo index.html (e usados na base)
 │   ├── regras.json
 │   ├── comandos.json
 │   └── ajuda.json
